@@ -60,8 +60,11 @@ Then continue, unless a stop condition hits.
 - Anything needs a login (Spotify, Genius, GitHub, Cloudflare, ...).
 
 ## Current state
-- 2026-12-08: the phase reorganisation is in progress on local branch `reorg/phases`, started
-  from `91e3427`. The V0 voice work (`backup-2026-12-08/codex/library-replication`, stash@{0})
-  was deliberately undone and is being restarted from scratch. Don't restore it.
-- Task K stopped with an error at `finish analyze` on 2026-12-07. It will be re-registered and
-  rerun after the reorg.
+- 2026-12-08: the phase reorganisation is done on local branch `reorg/phases` (from `91e3427`,
+  not merged). Old -> new paths: `meta/path_map.json`. Protected outputs and state are
+  byte-identical (`meta/protected_hashes.json`). `make test` = 240, the same as baseline.
+- V0 voice work (`backup-2026-12-08/codex/library-replication`, stash@{0}) was deliberately
+  undone; Task V restarts from scratch in `phase5_voice/`. Don't restore it.
+- Task K stopped with an error at `finish analyze` on 2026-12-07. Before it reruns, it must be
+  re-registered: 9 locked sources differ (`meta/README.md`), and 1 of them, the
+  `analysis_v2/ANALYSIS_PLAN.md` addendum, exists only in stash@{0}.

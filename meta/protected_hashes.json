@@ -1,0 +1,331 @@
+{
+ "description": "Protected-output hash check for the 2026-12-08 reorganisation. Full per-file manifests are local and git-ignored (meta/hashes/).",
+ "base_commit": "91e3427",
+ "targets_old_to_new": {
+  "emotion": "phase4_emotion/emotion",
+  "mvp_325": "phase3_pipeline/mvp_325",
+  "analysis_v2": "phase3_pipeline/analysis_v2",
+  "emotion_r2": "phase4_emotion/emotion_r2",
+  "library": "phase4_emotion/library",
+  "mvp": "phase3_pipeline/mvp",
+  "pilot": "phase2_onion/pilot",
+  "BATCH_REPORT.md": "phase3_pipeline/batch/BATCH_REPORT.md",
+  "docs/ATTITUDE_RESULTS.md": "phase2_onion/reference_songs/ATTITUDE_RESULTS.md",
+  "docs/MEANINGFUL_LOVE_RESULTS.md": "phase2_onion/reference_songs/MEANINGFUL_LOVE_RESULTS.md"
+ },
+ "before": {
+  "files": 43703,
+  "bytes": 46806875012,
+  "manifest_sha256": "1136f3370f42d92b94ae9620ce05483086d363dae1806367adac291150596fb7"
+ },
+ "after": {
+  "files": 43703,
+  "bytes": 46806886312,
+  "manifest_sha256": "580d20b8d3fc6521d978044cc22d0672c1fb40abeba6ce86217973a888407ac0"
+ },
+ "unchanged": 43654,
+ "missing": [],
+ "new_files": [],
+ "changed_code": [
+  {
+   "old": "emotion_r2/audio_scores_r2.py",
+   "new": "phase4_emotion/emotion_r2/audio_scores_r2.py",
+   "sha256_before": "56587e94b071ef3da90cb90de56dfa4764b20d372320bf26cab4488d091901b5",
+   "sha256_after": "5c5b74e5d9b783fde3b55f9106b2e80bd11942df88c961ca8a1d7def4289713c"
+  },
+  {
+   "old": "emotion_r2/audit.py",
+   "new": "phase4_emotion/emotion_r2/audit.py",
+   "sha256_before": "63db25facb129806817f7f90d67c47d7179860f66aa3692ff1b29ec49f0abbfd",
+   "sha256_after": "0127fff9270f422e2d7c2557873083e7794e7d9bd7daada827c8477c94958f6b"
+  },
+  {
+   "old": "emotion_r2/audit_round1_reuse.py",
+   "new": "phase4_emotion/emotion_r2/audit_round1_reuse.py",
+   "sha256_before": "41caf55fa5bf962e77fd0cdc69e8cbdaa5656816ba4b8424d9370056096d4988",
+   "sha256_after": "0c2c57c0b3c8b23e3fdafb7cad3b33c94e615a16b6260b4026f2b88bfe31a9ed"
+  },
+  {
+   "old": "emotion_r2/benchmark_v1.py",
+   "new": "phase4_emotion/emotion_r2/benchmark_v1.py",
+   "sha256_before": "5f12c81f4eee25d8a09d0e03a95fc272fb070e047c0253c828b1711afa57457c",
+   "sha256_after": "ca83f0e1cd8a5ca7c3613e1b749013feb7023e3b9e0d9b70571c9586375cadda"
+  },
+  {
+   "old": "emotion_r2/build_complete_bundle.py",
+   "new": "phase4_emotion/emotion_r2/build_complete_bundle.py",
+   "sha256_before": "391add799dd5712257251b517b939c053dbe33905a519ef16d56365764a820bf",
+   "sha256_after": "71bd3bacc4ed6efc36048af5a2f3a8d9c3587555eec5938f07086cea0355f663"
+  },
+  {
+   "old": "emotion_r2/build_digest_r2.py",
+   "new": "phase4_emotion/emotion_r2/build_digest_r2.py",
+   "sha256_before": "9a2fd115a38dc0d1f6d938febe7b40f25b489287654cd20bb44d86fc672375d8",
+   "sha256_after": "d78cafe00039d95f2c39e2313c7301396bfaa07bb1d644c6f5bcb88056c4abda"
+  },
+  {
+   "old": "emotion_r2/build_models_manifest.py",
+   "new": "phase4_emotion/emotion_r2/build_models_manifest.py",
+   "sha256_before": "af486fcd3bfa11a880ae9646a44992bbcb0e9948a3504d655ac673aff902b5c8",
+   "sha256_after": "d2028b88a45d095431cbb6547bebec9cc24fda2703164684661ebef19495c576"
+  },
+  {
+   "old": "emotion_r2/build_review_bundle.py",
+   "new": "phase4_emotion/emotion_r2/build_review_bundle.py",
+   "sha256_before": "6ce7143da145d581f4bb06b05f995282bb09ddf6efc04063b74a09bf7ae3bbfa",
+   "sha256_after": "be32491f57936523a4d606c3a6d80862d7a4e6bf4bc150f7688dc721d1956535"
+  },
+  {
+   "old": "emotion_r2/build_voice_gates.py",
+   "new": "phase4_emotion/emotion_r2/build_voice_gates.py",
+   "sha256_before": "f526584b2317ee2c61be56b93c8f93414b6d78fd642476627d399bd04b3c8e54",
+   "sha256_after": "ea0854042ef5ff00dc983ab15fb940fc09b9a08ed2d20affff41840e0ffebdb3"
+  },
+  {
+   "old": "emotion_r2/complete_analyses.py",
+   "new": "phase4_emotion/emotion_r2/complete_analyses.py",
+   "sha256_before": "030032e35fe34a49ec9f22b846aff547a50c40baebe25a723be3c4e226252634",
+   "sha256_after": "24bcbd5243213a16f3eda8c42c50a4fc68a08db8e4a6652021b905d541387421"
+  },
+  {
+   "old": "emotion_r2/compute_estimate.py",
+   "new": "phase4_emotion/emotion_r2/compute_estimate.py",
+   "sha256_before": "656fb4c6c9b8cc33560615894ffa508d8a8b9eab794aecec24f7dc48c261b737",
+   "sha256_after": "bc4322372e23eeb67708fe408f113812db27fbfba959b0d1f9d55b992bb3d578"
+  },
+  {
+   "old": "emotion_r2/compute_plan_inventory.py",
+   "new": "phase4_emotion/emotion_r2/compute_plan_inventory.py",
+   "sha256_before": "b62ab7c68a307f10087217bc66fb74267fbc5ec2057674ead02d9d7689c5df2f",
+   "sha256_after": "d7d0d80aa09c1ace5018f9ac4cf1bfdcc9224d746640ff72a6ba300afe90a560"
+  },
+  {
+   "old": "emotion_r2/display/export_readings.py",
+   "new": "phase4_emotion/emotion_r2/display/export_readings.py",
+   "sha256_before": "35986a3dfc1e05fc098eb957858b395e9b788b60711541fef2c71e983c331608",
+   "sha256_after": "bf077374bb04069642cb37efddd40f2b3f2123cf35ef2f6416bf407479203964"
+  },
+  {
+   "old": "emotion_r2/explanation_repair.py",
+   "new": "phase4_emotion/emotion_r2/explanation_repair.py",
+   "sha256_before": "85796a60edd842b8076c38eff19ec852f228a2c13a8ca6a1123446acfce19b09",
+   "sha256_after": "4a25c38a0139017d8e83d9075fcbe32312d1b3b19acc63965467412cecf1d127"
+  },
+  {
+   "old": "emotion_r2/fetch_genius_headers.py",
+   "new": "phase4_emotion/emotion_r2/fetch_genius_headers.py",
+   "sha256_before": "a1ffb356bb43655de5e8c3237a39e41a3788151a69ba5341b25e9683976cf5e7",
+   "sha256_after": "578be92a92603700a957c2fdeab942f9e1c55df4835957f5ccc48ab69522a1d0"
+  },
+  {
+   "old": "emotion_r2/finalize_data.py",
+   "new": "phase4_emotion/emotion_r2/finalize_data.py",
+   "sha256_before": "2f2ba4d5c49d73275126d06b5126b3896134d83ecac79a3c8c1b7278c06b1522",
+   "sha256_after": "a4a232caded3ec7410247edb6f757de14efab93c7703c8f2b4cb815ce353f63b"
+  },
+  {
+   "old": "emotion_r2/genius_word_recovery.py",
+   "new": "phase4_emotion/emotion_r2/genius_word_recovery.py",
+   "sha256_before": "4c38aa19fffe20bb73e80acea5e79169eebeb17d984ad121df66c735d8c6e942",
+   "sha256_after": "9a07faf69cfbb1ca66fa2dea68a9c0d8fa9500ea9b3ddeb8b3cd3b2894dc558b"
+  },
+  {
+   "old": "emotion_r2/hypotheses_r2.py",
+   "new": "phase4_emotion/emotion_r2/hypotheses_r2.py",
+   "sha256_before": "5481bb6a35236cbaadf5ae9b5817e8c073423a0edb3020660239739a5673cbbf",
+   "sha256_after": "049f7b744fa3cb109256ec758c7be9ef0085f19c2d268ebf5893d8fa983ce2cd"
+  },
+  {
+   "old": "emotion_r2/inspect_recovery.py",
+   "new": "phase4_emotion/emotion_r2/inspect_recovery.py",
+   "sha256_before": "702dda87d8a85fad638796bd2bb439dba988abd4a107bd55c843e46b5f688ff3",
+   "sha256_after": "9fa5be649a12a725d9f07b5ab4b8650fb491f6ff52192b9a58770a040568b562"
+  },
+  {
+   "old": "emotion_r2/label_cached.py",
+   "new": "phase4_emotion/emotion_r2/label_cached.py",
+   "sha256_before": "780ff0e95c0d65ee5f32a6f1ef4fcc20565e42ce86e4224d8c7cd15fecf5bca1",
+   "sha256_after": "c266eddd202c17ba1d8a7eec983ba1f7602bb422bba7d7978971040571bc55fd"
+  },
+  {
+   "old": "emotion_r2/label_provenance_audit.py",
+   "new": "phase4_emotion/emotion_r2/label_provenance_audit.py",
+   "sha256_before": "8afbea956fb833d7857853641823e4e83ec9dd1ccd54cdd1349654c91dc4f3d1",
+   "sha256_after": "171943a6d6850ad41ab3426f71376a8a12cd81228fc3a08674cb33beacce0b34"
+  },
+  {
+   "old": "emotion_r2/language_detection.py",
+   "new": "phase4_emotion/emotion_r2/language_detection.py",
+   "sha256_before": "4b4ee636a44b676db43768f5db57aaddd63fad90551c6dcc07c1a7dc9ec7b941",
+   "sha256_after": "02b77cccbeb232b018ca3e8bec555ba9ee03ecdea31cbf24077613b2d883ceb9"
+  },
+  {
+   "old": "emotion_r2/language_weighted.py",
+   "new": "phase4_emotion/emotion_r2/language_weighted.py",
+   "sha256_before": "781785ebcafae25533d6b160ce173a34fbe7d45c56a4585ec659c4c263353d1b",
+   "sha256_after": "7d44c0923ab036545600abd74882b0e928f1dbffd7c9d2d4d28b070608193c0c"
+  },
+  {
+   "old": "emotion_r2/manual_save_list.py",
+   "new": "phase4_emotion/emotion_r2/manual_save_list.py",
+   "sha256_before": "b0826b384ff852530627e9468bf0f95a895d3ad59bb355ed4e030a64c868fbca",
+   "sha256_after": "b396fa79692b92f1a1e2bd03037db85d942e5b0892e9b1d911e2951c8368fc79"
+  },
+  {
+   "old": "emotion_r2/prepare_sections.py",
+   "new": "phase4_emotion/emotion_r2/prepare_sections.py",
+   "sha256_before": "814afa563a5a67db700a9e55b14728b6c869e142a75235038cef803be3c97bff",
+   "sha256_after": "29fda3c73c4bda76e4ffdc8c45f6a268d2ebf129029ed86a855fd088bf579b03"
+  },
+  {
+   "old": "emotion_r2/prepare_statistics_r2.py",
+   "new": "phase4_emotion/emotion_r2/prepare_statistics_r2.py",
+   "sha256_before": "19f332bbbbb17204905015d06b7563c7e4be801d5c5fd6ae7fea66166df25fb0",
+   "sha256_after": "a605957860609b336b746d2527b6dd3bf43da2f66d63b7efed77393c693a6c80"
+  },
+  {
+   "old": "emotion_r2/recover_lyrics.py",
+   "new": "phase4_emotion/emotion_r2/recover_lyrics.py",
+   "sha256_before": "06f089167468c786064705f790fffef6394f31b5048d8a9548bb451e4fd97b16",
+   "sha256_after": "2e6b808220aa8841b34bd7f460f53137cacb346c4fa37f414c5b48af4ad34704"
+  },
+  {
+   "old": "emotion_r2/registration.py",
+   "new": "phase4_emotion/emotion_r2/registration.py",
+   "sha256_before": "164a861b8c1e96369e60ee07f88dbba0e531c6461dc9fe3cdb50dc492de407a5",
+   "sha256_after": "b97bc0766cb0839b0dd3b06547ee9b6a7349754beb50e42cd407428710fb1f17"
+  },
+  {
+   "old": "emotion_r2/replication/audit.py",
+   "new": "phase4_emotion/emotion_r2/replication/audit.py",
+   "sha256_before": "4540acb1c648d9654ee645a14926be57738debded68d1c5de9e5f44d67dfb516",
+   "sha256_after": "8c59ff9261bf4eb772c5552f049ff641a742a3e921d5d37052342bb3530358bd"
+  },
+  {
+   "old": "emotion_r2/replication/background.py",
+   "new": "phase4_emotion/emotion_r2/replication/background.py",
+   "sha256_before": "739cb4d2c1f8041634f67b56af6da5d4885d5657e099a492f17da818c4244e8a",
+   "sha256_after": "51f757dabe04cb068563c69c991a3420637ecd477743f957ac0a60db4f70f5cf"
+  },
+  {
+   "old": "emotion_r2/replication/controls.py",
+   "new": "phase4_emotion/emotion_r2/replication/controls.py",
+   "sha256_before": "1fc8616da6892ede5397a9e9794a82d133086ddb201712dc30b71ab5f655b875",
+   "sha256_after": "929e49dc17db5d3ffa4453bb2e921f0e93ce63bda2ef63524dd2168c2dd94dd3"
+  },
+  {
+   "old": "emotion_r2/replication/display.py",
+   "new": "phase4_emotion/emotion_r2/replication/display.py",
+   "sha256_before": "1389f772f6e1f98bdaa57713bf76281bece246e070c1e3d2f9a05980c6e4dd28",
+   "sha256_after": "6f6b148df00d2c42c37f13ac7f61c4f8bf3f49d1eae51681a0a2ef1d2d9608f7"
+  },
+  {
+   "old": "emotion_r2/replication/features.py",
+   "new": "phase4_emotion/emotion_r2/replication/features.py",
+   "sha256_before": "bb67e10bfe4f2cda685c2fc0fd55d935509be439425af801fbe017b83c0dfd3b",
+   "sha256_after": "5ebdd5c72dc71dd4c1856023391373116bf8793fd3d00cd05b5036dbde382df4"
+  },
+  {
+   "old": "emotion_r2/replication/finish.py",
+   "new": "phase4_emotion/emotion_r2/replication/finish.py",
+   "sha256_before": "bcab833ceb3a779b7f1722e87075465f95a30cc79638849bcab28e023971b9bc",
+   "sha256_after": "63a8e7b4093111bb86a858a207b32fea3cd3d6acdf4db5bf6833632d51bee354"
+  },
+  {
+   "old": "emotion_r2/replication/inputs.py",
+   "new": "phase4_emotion/emotion_r2/replication/inputs.py",
+   "sha256_before": "ddf3f488c944113e6eb4d633dfb9a03dc0d6b96b2de350ca7cc5bc0d9e94ffde",
+   "sha256_after": "b9a0de3a34bd316814b6439465b8e7660f6a8a4a372a27239c4a04baab20144c"
+  },
+  {
+   "old": "emotion_r2/replication/launch.ps1",
+   "new": "phase4_emotion/emotion_r2/replication/launch.ps1",
+   "sha256_before": "f1a5ff48dfe6554a066235a7fd78c0cd814265a7e271c6204e289e03db953b06",
+   "sha256_after": "df6bca8c69e5b9e738efe278a5128e0873d606b35347a8d820ef71a48ea05b71"
+  },
+  {
+   "old": "emotion_r2/replication/supervisor.py",
+   "new": "phase4_emotion/emotion_r2/replication/supervisor.py",
+   "sha256_before": "ff3444c016fc304f5cf30c504090f6d376b8ee1f836343acc3385aa4023bf342",
+   "sha256_after": "9722eaa3ac5e35e26578c45b3c12032ec37b1cb2be23237edd46725d9431815e"
+  },
+  {
+   "old": "emotion_r2/replication/test_controls.py",
+   "new": "phase4_emotion/emotion_r2/replication/test_controls.py",
+   "sha256_before": "e7dbac7abf33442afa895b4257f2bcc0bfc115217bad65d229f795823b83bfd6",
+   "sha256_after": "2c36f464b8fb95efa5026d89b6af1a83ebc70d0ac22ea8ef6cb375a366561501"
+  },
+  {
+   "old": "emotion_r2/replication/test_freeze.py",
+   "new": "phase4_emotion/emotion_r2/replication/test_freeze.py",
+   "sha256_before": "926314986ef5d872c98d944ecca3cc69e1e86a9345db70e81f39fd904c8d5dbd",
+   "sha256_after": "82748f2a043f7cf9756a43f47aa9cd51cc3cecffc56ccb47d472877212afedeb"
+  },
+  {
+   "old": "emotion_r2/replication/worker.py",
+   "new": "phase4_emotion/emotion_r2/replication/worker.py",
+   "sha256_before": "73297b93934d33b783851e012f19d9811b20ebcf8b2a054d96c1796399e841a2",
+   "sha256_after": "cc2a97040abfe62241da312e9ab294096940887712a14b148f16d9e8917e51a8"
+  },
+  {
+   "old": "emotion_r2/score_text_model.py",
+   "new": "phase4_emotion/emotion_r2/score_text_model.py",
+   "sha256_before": "e8450f078b6bffabb7272660528770ab133e73555b725d142d3bbf4acedacaa1",
+   "sha256_after": "599f234b3760c533b918e5efda3d84a264125c1ca6bf2fdf7549606928850f87"
+  },
+  {
+   "old": "emotion_r2/select_replication.py",
+   "new": "phase4_emotion/emotion_r2/select_replication.py",
+   "sha256_before": "4dde39b92b1b3092de80e839316f7c7ef9dfee1b7b21999b653ee8a9f885cbd9",
+   "sha256_after": "80bb9b7f0d96d17803f6e1016d3ffb13f83d27f13f8a3156f05ec14a2be394f7"
+  },
+  {
+   "old": "emotion_r2/smoke_candidates.py",
+   "new": "phase4_emotion/emotion_r2/smoke_candidates.py",
+   "sha256_before": "1b0c5dd66fa67c4918642c51026a4bc7683846bed4809f109a028065aac9b155",
+   "sha256_after": "8e75807cd41f2999442173b0a8e36c905dbb7b888c9f1b3173caa48f8405b77e"
+  },
+  {
+   "old": "emotion_r2/test_audio_stems.py",
+   "new": "phase4_emotion/emotion_r2/test_audio_stems.py",
+   "sha256_before": "d3cc2007d5f50477eee4c9310e42cc4edba8da47139fac9f8eb32f89a93d755e",
+   "sha256_after": "d5a4abf66452d80f4177ea042e59886002d1a50a606544e27a08dd6076746960"
+  },
+  {
+   "old": "emotion_r2/text_scores_r2.py",
+   "new": "phase4_emotion/emotion_r2/text_scores_r2.py",
+   "sha256_before": "b479e66a3799a3fc0ab0426234958be8324e96f8d1ed6f96de925d13bd08b96e",
+   "sha256_after": "127878db2740359fae103eaa95b26d25892579b05a4b7dc5016d9e449667bb8f"
+  },
+  {
+   "old": "emotion_r2/verify_cleanup.py",
+   "new": "phase4_emotion/emotion_r2/verify_cleanup.py",
+   "sha256_before": "9a00a80c3cd4b4382d255014ad48c6caacbb5c61008cee5b47d0ad5cba91469c",
+   "sha256_after": "355543a21bb80108a5bb5ab41b926bf85036dbe52c50b8296727c3b18e89e7b9"
+  },
+  {
+   "old": "emotion_r2/verify_final_artifacts.py",
+   "new": "phase4_emotion/emotion_r2/verify_final_artifacts.py",
+   "sha256_before": "e5120468bfe98d160a092763b8e80d749e44388c66656e3a2aad70e5c9f8d764",
+   "sha256_after": "9e9f5eb3e682163c04fea0d8e3199cf775fd7cade76e8130295ee16c338e4033"
+  },
+  {
+   "old": "emotion_r2/verify_score_checkpoints.py",
+   "new": "phase4_emotion/emotion_r2/verify_score_checkpoints.py",
+   "sha256_before": "f5d96999b593f5249f7f8c1818df55c990a859447d0153e7c01200335997e374",
+   "sha256_after": "ecd0564451c466556bbf1a794a01b34718ac4ec72d69e30020d7661b7ea4e0f6"
+  },
+  {
+   "old": "emotion_r2/write_final_report.py",
+   "new": "phase4_emotion/emotion_r2/write_final_report.py",
+   "sha256_before": "8065121eb76fa3ce46f8f34179ff1352f6c9becd1b77cea8524ff8a96f4dfab8",
+   "sha256_after": "5ab89e58ef86210a93573ce28cc9803ba43671a5ddcc0732e754e81930a6219c"
+  }
+ ],
+ "changed_non_code": [],
+ "changed_by_folder": {
+  "emotion_r2": 36,
+  "emotion_r2/display": 1,
+  "emotion_r2/replication": 12
+ }
+}
