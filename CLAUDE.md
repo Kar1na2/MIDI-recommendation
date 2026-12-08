@@ -7,9 +7,11 @@ lyric sections), then model-rated emotion in words, voice and background audio. 
 - Python: always `/home/usr/venvs/midi/bin/python`, always with `-B` (or
   `PYTHONDONTWRITEBYTECODE=1`). Protected snapshots include `__pycache__` files, so a stray
   `.pyc` write counts as a protected-hash change.
-- Data locations come from `paths.toml` only. Don't hard-code `liked-audio/`, `stems/`,
-  `outputs/` or cache paths in code.
-- Tests: `make test`, or see README.md "Tests".
+- Data locations come from `paths.toml` only (loader: `phase1_recommendation/paths.py`, Node:
+  `paths.cjs`). Don't hard-code `liked-audio/`, `stems/`, `outputs/` or cache paths in code.
+- Run modules from the repo root: `python -B -m phase3_pipeline.pipeline ...`. Frozen code that
+  does `import pipeline` needs `PYTHONPATH=phase3_pipeline` (the Makefile sets it).
+- Tests: `make test` (240 tests), `make test-all` (+12), or see README.md "Tests".
 
 ## Git rules
 - Commit locally only. Never push, open a PR, rewrite history, or touch the `pages` branch,
@@ -23,11 +25,18 @@ lyric sections), then model-rated emotion in words, voice and background audio. 
   move it with a single same-drive `mv`.
 
 ## Protected outputs (content byte-for-byte)
-`emotion/` (round 1), `mvp_325/`, `analysis_v2/`, the completed emotion round-2 325-song outputs
-(`emotion_r2/{REPORT.md,digest,scores,songs,validation}`), and the Task K replication state
-(`emotion_r2/replication/`, `library/`). Before anything touches them, hash every file. If any
-move, hash again afterwards and record old -> new paths. Never edit code inside them, even to
-fix paths.
+`phase4_emotion/emotion/` (round 1, code included), `phase3_pipeline/mvp_325/`,
+`phase3_pipeline/analysis_v2/`, the completed round-2 325-song outputs
+(`phase4_emotion/emotion_r2/{REPORT.md,digest,scores,songs,validation}`), and the Task K
+state: the non-code files in `phase4_emotion/emotion_r2/replication/` plus
+`phase4_emotion/library/`. Integrity snapshots also cover `phase3_pipeline/mvp/`,
+`phase2_onion/pilot/`, `phase3_pipeline/batch/BATCH_REPORT.md` and
+`phase2_onion/reference_songs/*_RESULTS.md`: don't edit those either. Before anything touches
+them, hash every file; if any move, hash again and record old -> new paths
+(`meta/path_map.json`, `meta/protected_hashes.json`). Never edit code in `emotion/`,
+`mvp_325/` or `analysis_v2/`, even to fix paths. Round-2 and Task K `.py`/`.ps1` tooling is
+code, not output: it may change, but a change to a registered source means Task K must be
+re-registered.
 
 ## Research rules
 - Task K no-peeking: no H1 and no chorus/verse statistics on replication (library) songs

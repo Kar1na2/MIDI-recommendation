@@ -327,7 +327,7 @@ def report():
            f'Registered pre-scoring random draw: {h1["registered_selected_count"]}; final Chorus-and-Verse qualifying songs: {original["n"]}. No replacement after failures.',
            f'\nLyric-source mix across all non-MVP IDs (including unavailable inputs): {source_mix}. Language mix: {language_mix}.',
            '\nModel checkpoint status counts: `'+__import__('json').dumps(model_counts,sort_keys=True)+'`.',
-           '\nSection-level statuses/errors and coverage are fully recorded in `replication/frozen_manifest.json`; backend examples and details remain in `library/FULL_RUN_REPORT.md` and `library/progress.json`.',
+           '\nSection-level statuses/errors and coverage are fully recorded in `replication/frozen_manifest.json`; backend examples and details remain in `'+rel_path('library','FULL_RUN_REPORT.md').as_posix()+'` and `'+rel_path('library','progress.json').as_posix()+'`.',
            '\n## H1',f'\nMedian per-song Chorus minus Verse background-arousal consensus: {original["median"]}; share above zero {original["share_above_zero"]}; one-sided Wilcoxon p {original["p"]}; 95% bootstrap CI {original["bootstrap_95_ci"]}. 10,000 bootstrap resamples, seed 20261116.',
            '\nEligibility is conditional on available local audio, completed backend stages and lyric sections; H1 additionally requires scored, proven Genius Chorus and Verse. Missing labels or scores are not manufactured, and the draw is not conditioned on label balance or effect size.',
            f'\nSensitivity excluding the preflagged near-duplicates, without redraw: n={sensitivity["n"]}, median={sensitivity["median"]}, positive share={sensitivity["share_above_zero"]}, p={sensitivity["p"]}, CI={sensitivity["bootstrap_95_ci"]}.',

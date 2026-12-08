@@ -18,7 +18,12 @@ generated/orphan branch, just the ordinary branch this content lives on.
 This directory was built as `web/` during Phase 4 and renamed to `docs/`
 verbatim (content unchanged) when Phase 5 settled on this publish target —
 every path reference in `data/DATA_LAYER.md` and the build scripts under
-`scripts/webexport/` was updated to match. `.nojekyll` sits at this
+`scripts/webexport/` was updated to match. On 2026-12-08 the repository
+reorganisation moved it from `docs/` to `phase1_recommendation/bepop_site/`
+(the `pages` branch is unaffected). The published MP3s stayed in the root
+`docs/audio/` (pending copyright remediation), so a local preview of this
+folder has no `audio/` beside it; `paths.toml` key `published_audio` names
+that folder. `.nojekyll` sits at this
 directory's root so GitHub Pages serves every file as-is (Jekyll's default
 processing otherwise ignores/mangles anything starting with `_`, which
 `data/_song_id_map.csv` does).
@@ -26,7 +31,7 @@ processing otherwise ignores/mangles anything starting with `_`, which
 ## Structure
 
 ```
-docs/
+bepop_site/            (was docs/ before 2026-12-08)
 ├── index.html          - the entire page shell (search bar, home screen, song view, analysis panel)
 ├── experiment.html     - visual report for the Meaningless Love ascending-arpeggio study
 ├── layers.html         - searchable instrumental-only disc and stem pattern explorer
@@ -57,11 +62,11 @@ from native Windows while WSL workers are writing it; use the generated JSON
 and Markdown exports for review instead.
 
 ```text
-uv run python -m scripts.instrumentals.ingest --download
-uv run python -m scripts.instrumentals.audit_sources --apply
-uv run python -m scripts.instrumentals.separate_api --watch
-uv run python -m scripts.instrumentals.analyze --watch
-uv run python -m scripts.instrumentals.export_site --write-report
+uv run python -m phase2_onion.scripts.instrumentals.ingest --download
+uv run python -m phase2_onion.scripts.instrumentals.audit_sources --apply
+uv run python -m phase2_onion.scripts.instrumentals.separate_api --watch
+uv run python -m phase2_onion.scripts.instrumentals.analyze --watch
+uv run python -m phase2_onion.scripts.instrumentals.export_site --write-report
 ```
 
 Add `--refresh-ready` to the analysis command only when intentionally rebuilding
@@ -134,26 +139,26 @@ pattern**, or it will silently stop hiding.
 ## Making a change here
 
 - **Content/data changes** (new songs, re-tuned matching): regenerate via
-  `scripts/webexport/` (see `data/DATA_LAYER.md`'s reproduce commands), not
+  `phase1_recommendation/scripts/webexport/` (see `data/DATA_LAYER.md`'s reproduce commands), not
   by hand-editing anything under `data/` or `audio/`.
 - **UI/behavior changes**: edit `index.html` / `css/styles.css` / `js/app.js`
   directly — there's nothing to compile. Open `index.html` through a local
-  static server (`python3 -m http.server` from inside `docs/`, not
+  static server (`python3 -m http.server` from inside this folder, not
   `file://`, since the `fetch()` calls for the JSON data need real HTTP) and
   reload.
 - **`js/alignment.js`**: don't hand-edit the scoring/DP logic — it's a
-  validated port of `lib/sequence_alignment.py` /
+  validated port of `phase1_recommendation/lib/sequence_alignment.py` /
   `lib/chord_similarity.py` / `lib/note_similarity.py` (see
   `DATA_LAYER.md` §6). If the Python originals change, re-port and re-run
-  `scripts/webexport/dump_validation_cases.py` +
-  `scripts/webexport/run_js_validation.mjs` before trusting the new version.
+  `phase1_recommendation/scripts/webexport/dump_validation_cases.py` +
+  `phase1_recommendation/scripts/webexport/run_js_validation.mjs` before trusting the new version.
 - **CDN dependency**: `wavesurfer.js` is pinned to `7.12.12` in
   `index.html`'s two `<script>` tags (core + Regions plugin, both loaded as
   UMD builds exposing the globals `WaveSurfer` and `WaveSurfer.Regions`).
   Bump the version in both tags together if you ever need to; nothing else
   in this repo references that version number.
 - **Arpeggio experiment excerpts**: regenerate the report page's MIDI note
-  windows with `uv run python scripts/webexport/build_arpeggio_experiment_page_data.py`.
+  windows with `uv run python phase1_recommendation/scripts/webexport/build_arpeggio_experiment_page_data.py`.
   The Debussy reference MIDI is an ignored local experiment input; it is only
   needed for regeneration because the committed JSON already contains the
   rendered excerpt data.

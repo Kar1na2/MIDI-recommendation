@@ -1,3 +1,5 @@
+# Moved to phase1_recommendation/archive/ on 2026-12-08; run it from the repo root:
+#   make -f phase1_recommendation/archive/Makefile.legacy <target>
 # Thin runner for the pipeline scripts under scripts/ and lib/.
 #
 # Every script is a real Python module now (scripts/<stage>/<name>.py or
@@ -31,130 +33,130 @@
 
 # --- separation ---
 separate-stems:
-	uv run python -m scripts.separation.separate_stems $(ARGS)
+	uv run python -m phase1_recommendation.scripts.separation.separate_stems $(ARGS)
 
 # --- transcription ---
 .PHONY: transcribe-transformer analyze-midi-patterns evaluate-amt finetune-amt test-amt
 AMT_PYTHON ?= output/amt/env/bin/python
 
 transcribe-transformer:
-	$(AMT_PYTHON) -m scripts.amt.transcribe $(ARGS)
+	$(AMT_PYTHON) -m phase2_onion.scripts.amt.transcribe $(ARGS)
 
 analyze-midi-patterns:
-	$(AMT_PYTHON) -m scripts.amt.midi_patterns $(ARGS)
+	$(AMT_PYTHON) -m phase2_onion.scripts.amt.midi_patterns $(ARGS)
 
 evaluate-amt:
-	$(AMT_PYTHON) -m scripts.amt.evaluate $(ARGS)
+	$(AMT_PYTHON) -m phase2_onion.scripts.amt.evaluate $(ARGS)
 
 finetune-amt:
-	$(AMT_PYTHON) -m scripts.amt.finetune $(ARGS)
+	$(AMT_PYTHON) -m phase2_onion.scripts.amt.finetune $(ARGS)
 
 test-amt:
 	$(AMT_PYTHON) -m unittest scripts.amt.test_amt -v
 
 transcribe-harmonic:
-	uv run python -m scripts.transcription.transcribe_harmonic $(ARGS)
+	uv run python -m phase1_recommendation.scripts.transcription.transcribe_harmonic $(ARGS)
 
 transcribe-drums:
-	tools/adtlib-env/bin/python -m scripts.transcription.transcribe_drums $(ARGS)
+	tools/adtlib-env/bin/python -m phase1_recommendation.scripts.transcription.transcribe_drums $(ARGS)
 
 merge-stems:
-	uv run python -m scripts.transcription.merge_stems $(ARGS)
+	uv run python -m phase1_recommendation.scripts.transcription.merge_stems $(ARGS)
 
 inspect-basic-pitch-npz:
-	uv run python -m scripts.transcription.inspect_basic_pitch_npz $(ARGS)
+	uv run python -m phase1_recommendation.scripts.transcription.inspect_basic_pitch_npz $(ARGS)
 
 # --- chords (extraction/tagging/ranking) ---
 extract-chords:
-	uv run python -m scripts.chords.extract_chords $(ARGS)
+	uv run python -m phase1_recommendation.scripts.chords.extract_chords $(ARGS)
 
 tag-chord-tones:
-	uv run python -m lib.tag_chord_tones $(ARGS)
+	uv run python -m phase1_recommendation.lib.tag_chord_tones $(ARGS)
 
 rank-review-candidates:
-	uv run python -m scripts.chords.rank_review_candidates $(ARGS)
+	uv run python -m phase1_recommendation.scripts.chords.rank_review_candidates $(ARGS)
 
 inspect-range:
-	uv run python -m lib.inspect_range $(ARGS)
+	uv run python -m phase1_recommendation.lib.inspect_range $(ARGS)
 
 # --- correction (manual + Chordino-guided auto-correction + verification) ---
 correct-notes:
-	uv run python -m scripts.correction.correct_notes $(ARGS)
+	uv run python -m phase1_recommendation.scripts.correction.correct_notes $(ARGS)
 
 correct-octave-duplicates:
-	uv run python -m scripts.correction.correct_octave_duplicates $(ARGS)
+	uv run python -m phase1_recommendation.scripts.correction.correct_octave_duplicates $(ARGS)
 
 compare-chord-tone-rates:
-	uv run python -m scripts.correction.compare_chord_tone_rates $(ARGS)
+	uv run python -m phase1_recommendation.scripts.correction.compare_chord_tone_rates $(ARGS)
 
 compare-corrections:
-	uv run python -m scripts.correction.compare_corrections $(ARGS)
+	uv run python -m phase1_recommendation.scripts.correction.compare_corrections $(ARGS)
 
 summarize-corrections:
-	uv run python -m scripts.correction.summarize_corrections $(ARGS)
+	uv run python -m phase1_recommendation.scripts.correction.summarize_corrections $(ARGS)
 
 # --- evaluation ---
 evaluate-transcription:
-	uv run python -m scripts.evaluation.evaluate_transcription $(ARGS)
+	uv run python -m phase1_recommendation.scripts.evaluation.evaluate_transcription $(ARGS)
 
 select-eval-sample:
-	uv run python -m scripts.evaluation.select_eval_sample $(ARGS)
+	uv run python -m phase1_recommendation.scripts.evaluation.select_eval_sample $(ARGS)
 
 select-anchor-excerpts:
-	uv run python -m scripts.evaluation.select_anchor_excerpts $(ARGS)
+	uv run python -m phase1_recommendation.scripts.evaluation.select_anchor_excerpts $(ARGS)
 
 # --- export ---
 export-note-events:
-	uv run python -m scripts.export.export_note_events $(ARGS)
+	uv run python -m phase1_recommendation.scripts.export.export_note_events $(ARGS)
 
 # --- analysis (Phase 3A: chord progressions, Phase 3B: note/melodic intervals) ---
 # All read-only against output/ and write only into output/analysis/ - see
 # output/analysis/CHORD_ANALYSIS_DESIGN.md and NOTE_ANALYSIS_DESIGN.md.
 build-chord-vocabulary:
-	uv run python -m scripts.analysis.build_chord_vocabulary $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.build_chord_vocabulary $(ARGS)
 
 build-chord-sequences:
-	uv run python -m scripts.analysis.build_chord_sequences $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.build_chord_sequences $(ARGS)
 
 mine-ngrams:
-	uv run python -m scripts.analysis.mine_ngrams $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.mine_ngrams $(ARGS)
 
 validate-alignment-sample:
-	uv run python -m scripts.analysis.validate_alignment_sample $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.validate_alignment_sample $(ARGS)
 
 run-alignment:
-	uv run python -m scripts.analysis.run_alignment $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.run_alignment $(ARGS)
 
 recompute-significance:
-	uv run python -m scripts.analysis.recompute_significance $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.recompute_significance $(ARGS)
 
 extract-motifs:
-	uv run python -m scripts.analysis.extract_motifs $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.extract_motifs $(ARGS)
 
 build-note-sequences:
-	uv run python -m scripts.analysis.build_note_sequences $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.build_note_sequences $(ARGS)
 
 build-alignment-candidates:
-	uv run python -m scripts.analysis.build_alignment_candidates $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.build_alignment_candidates $(ARGS)
 
 build-analysis-database:
-	uv run python -m scripts.analysis.build_analysis_database $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.build_analysis_database $(ARGS)
 
 generate-corpus-report:
-	uv run python -m scripts.analysis.generate_corpus_report $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.generate_corpus_report $(ARGS)
 
 validate-note-alignment-sample:
-	uv run python -m scripts.analysis.validate_note_alignment_sample $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.validate_note_alignment_sample $(ARGS)
 
 run-note-alignment:
-	uv run python -m scripts.analysis.run_note_alignment $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.run_note_alignment $(ARGS)
 
 compute-note-corpus-z:
-	uv run python -m scripts.analysis.compute_note_corpus_z $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.compute_note_corpus_z $(ARGS)
 
 extract-note-motifs:
-	uv run python -m scripts.analysis.extract_note_motifs $(ARGS)
+	uv run python -m phase1_recommendation.scripts.analysis.extract_note_motifs $(ARGS)
 
 # --- analysis (Phase 3C: cycle-grid compression and cross-song patterns) ---
 analyze-tidal-patterns:
-	python3 -m scripts.analysis.analyze_tidal_patterns $(ARGS)
+	python3 -m phase1_recommendation.scripts.analysis.analyze_tidal_patterns $(ARGS)

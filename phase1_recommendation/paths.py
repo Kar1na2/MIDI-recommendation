@@ -52,6 +52,8 @@ def remap(old):
         if before.endswith('/'):
             if old.startswith(before):
                 return after + old[len(before):]
+            if old == before[:-1]:  # the folder itself, named without a trailing slash
+                return after[:-1]
         elif old == before:
             return after
     return old
@@ -81,6 +83,8 @@ def unremap(new):
         if after.endswith('/'):
             if new.startswith(after):
                 return before + new[len(after):]
+            if new == after[:-1]:
+                return before[:-1]
         elif new == after:
             return before
     return new

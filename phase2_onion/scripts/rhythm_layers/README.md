@@ -2,7 +2,7 @@
 
 This feature keeps vocal form separate from instrumental pattern analysis. It does not train a classifier or compare songs with one another.
 
-The local player lives in `preview/rhythm-layers/`. Production remains in `docs/` until the review is approved.
+The local player lives in `preview/rhythm-layers/` (paths.toml key `rhythm_preview`). Production remains in the bepop site (`phase1_recommendation/bepop_site/`, `docs/` before 2026-12-08) until the review is approved.
 
 ## Files
 
@@ -24,12 +24,12 @@ The local player lives in `preview/rhythm-layers/`. Production remains in `docs/
 Run analysis in the repository's WSL `.venv` with its existing librosa, NumPy, SciPy, SoundFile, Numba, PyTorch, and CUDA setup. The optional lyric-alignment additions are `stable-ts==2.19.1`, `beautifulsoup4`, and `rapidfuzz`. The default aligner is Whisper large-v3. `serve_preview.py` uses only the Python standard library and can run from Windows.
 
 ```sh
-.venv/bin/python -m scripts.rhythm_layers.fetch_lyrics --limit 3
-.venv/bin/python -m scripts.rhythm_layers.align_vocals --limit 3
-.venv/bin/python -m scripts.rhythm_layers.build_preview --samples
-python -m scripts.rhythm_layers.serve_preview
-node scripts/rhythm_layers/test_player.cjs
-.venv/bin/python -m scripts.rhythm_layers.diagnose_other
+.venv/bin/python -m phase2_onion.scripts.rhythm_layers.fetch_lyrics --limit 3
+.venv/bin/python -m phase2_onion.scripts.rhythm_layers.align_vocals --limit 3
+.venv/bin/python -m phase2_onion.scripts.rhythm_layers.build_preview --samples
+python -m phase2_onion.scripts.rhythm_layers.serve_preview
+node phase2_onion/scripts/rhythm_layers/test_player.cjs
+.venv/bin/python -m phase2_onion.scripts.rhythm_layers.diagnose_other
 ```
 
 Use `--track-id <Spotify ID>` to inspect one recording. Fetch/alignment scripts retain their local indexes; `--force` refreshes a selected record. `build_preview --resume` reuses sanitized per-track results; omit `--resume` after changing methodology or inputs. Without `--samples` or `--limit`, the builder attempts the catalog, recording missing inputs explicitly. Missing lyric sources remain pending; it does not invent section names or assign another version's lyrics.

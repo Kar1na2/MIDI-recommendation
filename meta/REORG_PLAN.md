@@ -15,6 +15,12 @@ stash@{0}, is used only as context and is not restored.
   whole-directory renames on the same drive. No byte inside them changes, including their code. All
   of `emotion_r2/` and the v1-snapshot inputs `mvp/`, `pilot/`, `BATCH_REPORT.md`,
   `docs/{ATTITUDE,MEANINGFUL_LOVE}_RESULTS.md` were hashed too.
+  *Correction during execution (2026-12-08):* the sentence above contradicted section 7.5, which edits
+  Task K's code (`audit.py`, `controls.py`, `supervisor.py`, ...) so the supervisor and resume work
+  after the move, as the brief requires. As executed, the protected Task K *state* is the non-code
+  files in `emotion_r2/replication/` plus `library/`; those, `emotion/` (code included), `mvp_325/`,
+  `analysis_v2/` and the round-2 outputs are byte-identical. The `.py`/`.ps1` files that changed are
+  listed in `meta/protected_hashes.json` for the user to confirm.
 - **Media rule:** no audio, stem, lyric text or model weight becomes tracked or visible to git.
   Ignored media that already sit inside a moved directory (e.g. `emotion/stems`,
   `emotion_r2/replication/stems`, model caches) move with it in a single `mv` and stay ignored; this
