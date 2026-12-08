@@ -58,14 +58,15 @@ onion phase dates and is assigned to phase 3 per the brief. Below the 10% stop t
 ## 4. Target layout
 ```
 README.md CLAUDE.md paths.toml Makefile pyproject.toml uv.lock .gitignore .python-version
-phase1_recommendation/  archive/ lib/ scripts/ ground_truth/ ground_truth_anchor/ tools/ bepop_site/ history/ reports/ ROADMAP.md paths.py
+phase1_recommendation/  archive/ lib/ scripts/ ground_truth/ ground_truth_anchor/ bepop_site/ history/ reports/ ROADMAP.md paths.py
 phase2_onion/           scripts/{amt,midi_pipeline,rhythm_layers,instrumentals} instrumental_audio_host/ tools/ pilot/ annotations/ reference_songs/ legacy_audit/ history/ ONION_PILOT_REPORT.md
 phase3_pipeline/        pipeline/ tests/ tools/ frontend/ batch/ mvp/ mvp_325/ analysis_v2/ songs.yaml requirements-whisperx.txt REPORT_SCHEMA.md
 phase4_emotion/         emotion/ emotion_r2/ library/
 phase5_voice/           README.md
 meta/                   README.md path_map.json protected_hashes.json REPO_STATE.md (hashes/ local, ignored)
 stays at root (ignored data, located via paths.toml): liked-audio/ audio/ k-indie/ stems/ midi/ merged/ chords/ corrected/
-  output/ outputs/ run-logs/ preview/ instrumentals/ data/; docs/audio/ (pending remediation);
+  output/ outputs/ run-logs/ preview/ instrumentals/ data/; tools/ (local toolchain builds: ADTLib venv,
+  Python 3.7 base, Vamp build + plugins); docs/audio/ (pending remediation);
   worktrees onion-site/ and frontend/scratch/ (pages-deploy)
 ```
 Each phase dir has a README.md and an `__init__.py`. Imports become explicit, e.g.
@@ -198,12 +199,12 @@ Deeper content travels with its parent. Data dirs that stay at root are listed o
 | `tests/` | 28 (11/1/16) | 0.4 MB | 2026-11-22 | phase3_pipeline/tests/ | pipeline/onion/MVP/library backend tests (144) |
 | `tests/__pycache__/` | 16 (0/0/16) | 0.3 MB | - | phase3_pipeline/tests/__pycache__/ | travels with parent |
 | `tests/fixtures/` | 1 (0/1/0) | 0.0 MB | - | phase3_pipeline/tests/fixtures/ | travels with parent |
-| `tools/` | 25373 (1/17/25355) | 1.0 GB | 2026-09-05 | split (rows below) | split by file: build envs -> phase1, onion tools -> phase2, MVP tools -> phase3 |
+| `tools/` | 25373 (1/17/25355) | 1.0 GB | 2026-09-05 | split (rows below) | split by file: onion tools -> phase2, MVP tools -> phase3; local toolchain builds stay |
 | `tools/__pycache__/` | 14 (0/0/14) | 0.3 MB | - | **delete** (to removed folder) | bytecode cache of the split tools/ dir (ignored, regenerable) |
-| `tools/adtlib-env/` | 15833 (0/0/15833) | 810.3 MB | - | phase1_recommendation/tools/adtlib-env/ | Python 3.7 ADTLib drum env (ignored build) |
-| `tools/python3.7-base/` | 9196 (0/0/9196) | 217.5 MB | - | phase1_recommendation/tools/python3.7-base/ | Python 3.7 base for ADTLib (ignored build) |
-| `tools/vamp-build/` | 310 (1/0/309) | 4.8 MB | 2026-09-05 | phase1_recommendation/tools/vamp-build/ | Chordino/NNLS Vamp build notes (README tracked) |
-| `tools/vamp-plugins/` | 3 (0/0/3) | 0.4 MB | - | phase1_recommendation/tools/vamp-plugins/ | built Vamp plugins (ignored) |
+| `tools/adtlib-env/` | 15833 (0/0/15833) | 810.3 MB | - | stays | Python 3.7 ADTLib drum env: local toolchain build kept at root (2026-12-08 correction: venv shebangs/symlinks and CMake caches embed absolute `tools/` paths, so moving broke the ADTLib venv) |
+| `tools/python3.7-base/` | 9196 (0/0/9196) | 217.5 MB | - | stays | Python 3.7 base for ADTLib: local toolchain build kept at root (2026-12-08 correction: venv shebangs/symlinks and CMake caches embed absolute `tools/` paths, so moving broke the ADTLib venv) |
+| `tools/vamp-build/` | 310 (1/0/309) | 4.8 MB | 2026-09-05 | stays | Chordino/NNLS Vamp build (README tracked): local toolchain build kept at root (2026-12-08 correction: venv shebangs/symlinks and CMake caches embed absolute `tools/` paths, so moving broke the ADTLib venv) |
+| `tools/vamp-plugins/` | 3 (0/0/3) | 0.4 MB | - | stays | built Vamp plugins: local toolchain build kept at root (2026-12-08 correction: venv shebangs/symlinks and CMake caches embed absolute `tools/` paths, so moving broke the ADTLib venv) |
 | `uv.lock` | 1 (1/0/0) | 0.3 MB | 2026-11-22 | stays | root config |
 
 Single root files: `README.md`, `CLAUDE.md`, `Makefile`, `pyproject.toml`, `uv.lock`, `.gitignore`,
@@ -211,7 +212,8 @@ Single root files: `README.md`, `CLAUDE.md`, `Makefile`, `pyproject.toml`, `uv.l
 `phase3_pipeline/`. `BATCH_REPORT.md` goes to `phase3_pipeline/batch/` and `ONION_PILOT_REPORT.md` to
 `phase2_onion/`. Section 6 covers the remaining `.md` files.
 
-`tools/` split by file: `adtlib-env/ python3.7-base/ vamp-build/ vamp-plugins/` -> phase 1.
+`tools/` split by file: `adtlib-env/ python3.7-base/ vamp-build/ vamp-plugins/` stay at root (local builds with
+absolute paths inside).
 `refresh_attitude_lyrics refresh_attitude_results meaningful_love_sources write_meaningful_love_report
 preflight_check followup_regression onion_gate write_onion_gate_report select_onion_pilot
 run_onion_pilot export_onion rework_pilot_lyrics rework_pilot_ring2 write_onion_pilot_report_final`
@@ -306,7 +308,7 @@ Not listed individually: 31 per-song digest cards under `emotion*/digest/cards/`
 | `scripts/midi_pipeline/requirements-review.txt` | XLSX authoring; Mido is already part of the project's MIDI environment. | 2026-11-05 | none | phase2_onion/scripts/midi_pipeline/requirements-review.txt |
 | `scripts/midi_pipeline/requirements-wsl-tested.txt` | Tested in WSL CPython 3.11.14 using the existing project venv through | 2026-11-05 | docs: docs/history/MIDI_FIRST_MIGRATION.md | phase2_onion/scripts/midi_pipeline/requirements-wsl-tested.txt |
 | `scripts/rhythm_layers/README.md` | Rhythm + vocal-form review | 2026-11-05 | code: (name too generic to grep) | phase2_onion/scripts/rhythm_layers/README.md |
-| `tools/vamp-build/README.md` | Building Chordino (NNLS-Chroma) without sonic-annotator | 2026-09-05 | code: (name too generic to grep) | phase1_recommendation/tools/vamp-build/README.md |
+| `tools/vamp-build/README.md` | Building Chordino (NNLS-Chroma) without sonic-annotator | 2026-09-05 | code: (name too generic to grep) | stays (`tools/vamp-build/README.md`) |
 
 ## 7. Code changes needed
 1. **`paths.toml` + `phase1_recommendation/paths.py`** (`ROOT`, `path(key)`): data (`liked_audio`,

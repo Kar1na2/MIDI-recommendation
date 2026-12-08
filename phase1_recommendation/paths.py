@@ -6,19 +6,24 @@ instead of hard-coding them. Phase 1 holds it because every later phase may impo
 from functools import lru_cache
 import json
 from pathlib import Path
-import tomllib
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
-with (ROOT / 'paths.toml').open('rb') as _f:
-    _RAW = tomllib.load(_f)
-
+# paths.toml uses only flat `key = "value"` entries under [tables]. A strict parser for that
+# subset (shared with paths.cjs) keeps this importable from every venv, including the
+# Python 3.7 ADTLib env, which has no tomllib. Anything else in the file is an error.
 PATHS = {}
-for _table in _RAW.values():
-    for _key, _value in _table.items():
-        if _key in PATHS:
-            raise KeyError(f'duplicate key {_key!r} in paths.toml')
-        PATHS[_key] = _value
+for _raw in (ROOT / 'paths.toml').read_text(encoding='utf-8').splitlines():
+    _line = re.sub(r'\s+#.*$', '', _raw).strip()
+    if not _line or _line.startswith('#') or _line.startswith('['):
+        continue
+    _m = re.match(r'^([A-Za-z0-9_]+)\s*=\s*"([^"]*)"$', _line)
+    if not _m:
+        raise ValueError('paths.toml: cannot parse line: ' + _raw)
+    if _m.group(1) in PATHS:
+        raise KeyError('duplicate key {!r} in paths.toml'.format(_m.group(1)))
+    PATHS[_m.group(1)] = _m.group(2)
 
 
 def repo_path(key, *parts):
@@ -26,7 +31,7 @@ def repo_path(key, *parts):
     try:
         value = PATHS[key]
     except KeyError:
-        raise KeyError(f'{key!r} is not defined in paths.toml') from None
+        raise KeyError('{!r} is not defined in paths.toml'.format(key)) from None
     base = Path(value)
     return (base if base.is_absolute() else ROOT / base).joinpath(*parts)
 

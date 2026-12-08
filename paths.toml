@@ -51,8 +51,8 @@ liked_songs_json = "phase1_recommendation/archive/liked_songs.json"     # Spotif
 k_indie_songs_json = "phase1_recommendation/archive/K-indie_songs.json"
 
 [tools]
-adtlib_python = "phase1_recommendation/tools/adtlib-env/bin/python"
-vamp_plugins = "phase1_recommendation/tools/vamp-plugins"
+adtlib_python = "tools/adtlib-env/bin/python"   # local build, stays at root: absolute paths are baked into the venv
+vamp_plugins = "tools/vamp-plugins"             # local Chordino/NNLS build (see tools/vamp-build/README.md)
 
 [export]
 frontend = "phase3_pipeline/frontend"                    # local review app; emotion display data is written into it

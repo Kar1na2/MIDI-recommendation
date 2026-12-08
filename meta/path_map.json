@@ -28,26 +28,6 @@
    "reason": "anchor excerpts for transcription evaluation (2026-09-05; media ignored)"
   },
   {
-   "old": "tools/adtlib-env/",
-   "new": "phase1_recommendation/tools/adtlib-env/",
-   "reason": "Python 3.7 ADTLib drum env (ignored build)"
-  },
-  {
-   "old": "tools/python3.7-base/",
-   "new": "phase1_recommendation/tools/python3.7-base/",
-   "reason": "Python 3.7 base for ADTLib (ignored build)"
-  },
-  {
-   "old": "tools/vamp-build/",
-   "new": "phase1_recommendation/tools/vamp-build/",
-   "reason": "Chordino/NNLS Vamp build notes (README tracked)"
-  },
-  {
-   "old": "tools/vamp-plugins/",
-   "new": "phase1_recommendation/tools/vamp-plugins/",
-   "reason": "built Vamp plugins (ignored)"
-  },
-  {
    "old": "docs/",
    "new": "phase1_recommendation/bepop_site/",
    "reason": "bepop static site: similarity UI (875026a, 2026-09-14) + phase-2 experiment/layer pages; docs/data travels with it"
@@ -523,6 +503,22 @@
   {
    "path": "frontend/scratch/",
    "reason": "holds the pages-deploy worktree of branch pages + V0 history-rewrite scratch (ignored)"
+  },
+  {
+   "path": "tools/adtlib-env/",
+   "reason": "Python 3.7 ADTLib drum env: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/python3.7-base/",
+   "reason": "Python 3.7 base for ADTLib: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/vamp-build/",
+   "reason": "Chordino/NNLS Vamp build (README tracked): local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/vamp-plugins/",
+   "reason": "built Vamp plugins: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
   }
  ]
 }
