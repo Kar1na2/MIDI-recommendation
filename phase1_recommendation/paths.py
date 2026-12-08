@@ -1,0 +1,52 @@
+"""Repository paths: the one loader for /paths.toml and /meta/path_map.json.
+
+Every phase imports locations from here (`from phase1_recommendation.paths import ROOT, path`)
+instead of hard-coding them. Phase 1 holds it because every later phase may import from it.
+"""
+from functools import lru_cache
+import json
+from pathlib import Path
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+
+with (ROOT / 'paths.toml').open('rb') as _f:
+    _RAW = tomllib.load(_f)
+
+PATHS = {}
+for _table in _RAW.values():
+    for _key, _value in _table.items():
+        if _key in PATHS:
+            raise KeyError(f'duplicate key {_key!r} in paths.toml')
+        PATHS[_key] = _value
+
+
+def path(key, *parts):
+    """Absolute Path for a paths.toml key, optionally joined with sub-parts."""
+    try:
+        value = PATHS[key]
+    except KeyError:
+        raise KeyError(f'{key!r} is not defined in paths.toml') from None
+    base = Path(value)
+    return (base if base.is_absolute() else ROOT / base).joinpath(*parts)
+
+
+@lru_cache(maxsize=None)
+def _moves():
+    data = json.loads(path('path_map').read_text(encoding='utf-8'))
+    pairs = [(m['old'], m['new']) for m in data['moves']]
+    # Paths that deliberately stayed (e.g. docs/audio/ under the moved docs/) map to themselves.
+    pairs += [(u['path'], u['path']) for u in data['unchanged']]
+    return sorted(pairs, key=lambda m: -len(m[0]))
+
+
+def remap(old):
+    """Map a pre-reorg repo-relative path (as recorded in snapshots before 2026-12-08) to today's."""
+    old = str(old).replace('\\', '/')
+    for before, after in _moves():
+        if before.endswith('/'):
+            if old.startswith(before):
+                return after + old[len(before):]
+        elif old == before:
+            return after
+    return old

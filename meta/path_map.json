@@ -1,0 +1,528 @@
+{
+ "description": "Old -> new repo-relative paths of the 2026-12-08 phase reorganisation (branch reorg/phases, base 91e3427). Entries ending in \"/\" are directory prefixes; the longest matching prefix wins. phase1_recommendation.paths.remap() applies this map, e.g. to the repo-relative names inside protected snapshots such as analysis_v2/v1_snapshot.json.",
+ "base_commit": "91e3427",
+ "moves": [
+  {
+   "old": "archive/",
+   "new": "phase1_recommendation/archive/",
+   "reason": "Spotify liked/playlist import, YouTube download, v0 Basic Pitch prototype (2026-07-23..10-30)"
+  },
+  {
+   "old": "lib/",
+   "new": "phase1_recommendation/lib/",
+   "reason": "chord/note similarity + alignment library (77b4e49, 2026-09-13)"
+  },
+  {
+   "old": "scripts/",
+   "new": "phase1_recommendation/scripts/",
+   "reason": "v1 stage scripts: separation, transcription, chords, correction, export, evaluation, analysis, webexport (77b4e49)"
+  },
+  {
+   "old": "ground_truth/",
+   "new": "phase1_recommendation/ground_truth/",
+   "reason": "hand-labelled transcription ground truth (2026-09-05)"
+  },
+  {
+   "old": "ground_truth_anchor/",
+   "new": "phase1_recommendation/ground_truth_anchor/",
+   "reason": "anchor excerpts for transcription evaluation (2026-09-05; media ignored)"
+  },
+  {
+   "old": "tools/adtlib-env/",
+   "new": "phase1_recommendation/tools/adtlib-env/",
+   "reason": "Python 3.7 ADTLib drum env (ignored build)"
+  },
+  {
+   "old": "tools/python3.7-base/",
+   "new": "phase1_recommendation/tools/python3.7-base/",
+   "reason": "Python 3.7 base for ADTLib (ignored build)"
+  },
+  {
+   "old": "tools/vamp-build/",
+   "new": "phase1_recommendation/tools/vamp-build/",
+   "reason": "Chordino/NNLS Vamp build notes (README tracked)"
+  },
+  {
+   "old": "tools/vamp-plugins/",
+   "new": "phase1_recommendation/tools/vamp-plugins/",
+   "reason": "built Vamp plugins (ignored)"
+  },
+  {
+   "old": "docs/",
+   "new": "phase1_recommendation/bepop_site/",
+   "reason": "bepop static site: similarity UI (875026a, 2026-09-14) + phase-2 experiment/layer pages; docs/data travels with it"
+  },
+  {
+   "old": "docs/history/LIKED_SONGS_IMPORT_NOTES.md",
+   "new": "phase1_recommendation/history/LIKED_SONGS_IMPORT_NOTES.md",
+   "reason": "1,128-song liked import notes (78c514b)"
+  },
+  {
+   "old": "LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md",
+   "new": "phase1_recommendation/reports/LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md",
+   "reason": "phase-1 corpus results; written by scripts/analysis/generate_corpus_report.py"
+  },
+  {
+   "old": "ROADMAP.md",
+   "new": "phase1_recommendation/ROADMAP.md",
+   "reason": "phase-1 product roadmap (2026-10-07), incl. rights-cleanup plan"
+  },
+  {
+   "old": "scripts/amt/",
+   "new": "phase2_onion/scripts/amt/",
+   "reason": "YourMT3 AMT experiment (2026-11-05, legacy-pipelines tag)"
+  },
+  {
+   "old": "scripts/midi_pipeline/",
+   "new": "phase2_onion/scripts/midi_pipeline/",
+   "reason": "MIDI-first migration experiment (2026-11-05)"
+  },
+  {
+   "old": "scripts/rhythm_layers/",
+   "new": "phase2_onion/scripts/rhythm_layers/",
+   "reason": "rhythm-harmony layer preview (2026-11-04/05)"
+  },
+  {
+   "old": "scripts/instrumentals/",
+   "new": "phase2_onion/scripts/instrumentals/",
+   "reason": "instrumental layer explorer pipeline (acf076c, 2026-11-03)"
+  },
+  {
+   "old": "instrumental-audio-host/",
+   "new": "phase2_onion/instrumental_audio_host/",
+   "reason": "Cloudflare Worker hosting instrumental previews (2026-11-03/04); renamed to an identifier"
+  },
+  {
+   "old": "annotations/",
+   "new": "phase2_onion/annotations/",
+   "reason": "hand listening notes moved out of rhythm_layers (2026-11-04)"
+  },
+  {
+   "old": "pilot/",
+   "new": "phase2_onion/pilot/",
+   "reason": "25-song onion pilot state and reworks (2026-11-07; v1-snapshot inputs)"
+  },
+  {
+   "old": "ONION_PILOT_REPORT.md",
+   "new": "phase2_onion/ONION_PILOT_REPORT.md",
+   "reason": "onion pilot results; written by tools/write_onion_pilot_report_final.py"
+  },
+  {
+   "old": "docs/ATTITUDE_RESULTS.md",
+   "new": "phase2_onion/reference_songs/ATTITUDE_RESULTS.md",
+   "reason": "ATTITUDE reference-song run (2026-11-07; v1-snapshot input)"
+  },
+  {
+   "old": "docs/MEANINGFUL_LOVE_RESULTS.md",
+   "new": "phase2_onion/reference_songs/MEANINGFUL_LOVE_RESULTS.md",
+   "reason": "Silo reference-song run (2026-11-07; v1-snapshot input)"
+  },
+  {
+   "old": "docs/ATTITUDE_DIAGNOSTICS.png",
+   "new": "phase2_onion/reference_songs/ATTITUDE_DIAGNOSTICS.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/ATTITUDE_PARAGRAPHS.png",
+   "new": "phase2_onion/reference_songs/ATTITUDE_PARAGRAPHS.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/attitude_pipeline_results.png",
+   "new": "phase2_onion/reference_songs/attitude_pipeline_results.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/PIPELINE_HISTORY.md",
+   "new": "phase2_onion/legacy_audit/PIPELINE_HISTORY.md",
+   "reason": "audit of v0-v2 pipelines before the new pipeline (eb8d891, 2026-11-05)"
+  },
+  {
+   "old": "docs/LEGACY_INVENTORY.json",
+   "new": "phase2_onion/legacy_audit/LEGACY_INVENTORY.json",
+   "reason": "file/hash inventory behind PIPELINE_HISTORY.md"
+  },
+  {
+   "old": "docs/LEGACY_REMOVALS.json",
+   "new": "phase2_onion/legacy_audit/LEGACY_REMOVALS.json",
+   "reason": "removal list from the same audit"
+  },
+  {
+   "old": "docs/history/",
+   "new": "phase2_onion/history/",
+   "reason": "AMT / MIDI-first experiment write-ups (2026-11-05)"
+  },
+  {
+   "old": "tools/refresh_attitude_lyrics.py",
+   "new": "phase2_onion/tools/refresh_attitude_lyrics.py",
+   "reason": "reference-song tool (2026-11-06)"
+  },
+  {
+   "old": "tools/refresh_attitude_results.py",
+   "new": "phase2_onion/tools/refresh_attitude_results.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/meaningful_love_sources.py",
+   "new": "phase2_onion/tools/meaningful_love_sources.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/write_meaningful_love_report.py",
+   "new": "phase2_onion/tools/write_meaningful_love_report.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/preflight_check.py",
+   "new": "phase2_onion/tools/preflight_check.py",
+   "reason": "onion pilot preflight (2026-11-07)"
+  },
+  {
+   "old": "tools/followup_regression.py",
+   "new": "phase2_onion/tools/followup_regression.py",
+   "reason": "onion follow-up regression (2026-11-07)"
+  },
+  {
+   "old": "tools/onion_gate.py",
+   "new": "phase2_onion/tools/onion_gate.py",
+   "reason": "onion gate 1 (2026-11-07)"
+  },
+  {
+   "old": "tools/write_onion_gate_report.py",
+   "new": "phase2_onion/tools/write_onion_gate_report.py",
+   "reason": "onion gate report (2026-11-07)"
+  },
+  {
+   "old": "tools/select_onion_pilot.py",
+   "new": "phase2_onion/tools/select_onion_pilot.py",
+   "reason": "onion pilot selection (2026-11-07)"
+  },
+  {
+   "old": "tools/run_onion_pilot.py",
+   "new": "phase2_onion/tools/run_onion_pilot.py",
+   "reason": "onion pilot runner (2026-11-07)"
+  },
+  {
+   "old": "tools/export_onion.py",
+   "new": "phase2_onion/tools/export_onion.py",
+   "reason": "onion site export (2026-11-07)"
+  },
+  {
+   "old": "tools/rework_pilot_lyrics.py",
+   "new": "phase2_onion/tools/rework_pilot_lyrics.py",
+   "reason": "pilot lyric rework (2026-11-07)"
+  },
+  {
+   "old": "tools/rework_pilot_ring2.py",
+   "new": "phase2_onion/tools/rework_pilot_ring2.py",
+   "reason": "pilot ring-2 rework (2026-11-07)"
+  },
+  {
+   "old": "tools/write_onion_pilot_report_final.py",
+   "new": "phase2_onion/tools/write_onion_pilot_report_final.py",
+   "reason": "onion pilot report writer (2026-11-07)"
+  },
+  {
+   "old": "pipeline/",
+   "new": "phase3_pipeline/pipeline/",
+   "reason": "beat-grid rhythm + lyric-section pipeline package (2026-11-05..10; tracked 75a8327)"
+  },
+  {
+   "old": "tests/",
+   "new": "phase3_pipeline/tests/",
+   "reason": "pipeline/onion/MVP/library backend tests (144)"
+  },
+  {
+   "old": "tools/mvp_inspect.py",
+   "new": "phase3_pipeline/tools/mvp_inspect.py",
+   "reason": "MVP environment probe (2026-11-07)"
+  },
+  {
+   "old": "tools/whisperx_probe.py",
+   "new": "phase3_pipeline/tools/whisperx_probe.py",
+   "reason": "WhisperX fallback probe (2026-11-07)"
+  },
+  {
+   "old": "tools/final_backend_checks.py",
+   "new": "phase3_pipeline/tools/final_backend_checks.py",
+   "reason": "MVP backend checks (2026-11-07)"
+  },
+  {
+   "old": "frontend/",
+   "new": "phase3_pipeline/frontend/",
+   "reason": "local review app + pages exporter (2026-11-10; emotion lanes added 2026-11-21); scratch/ stays"
+  },
+  {
+   "old": "batch/",
+   "new": "phase3_pipeline/batch/",
+   "reason": "full-library batch state (2026-11-07/08)"
+  },
+  {
+   "old": "BATCH_REPORT.md",
+   "new": "phase3_pipeline/batch/BATCH_REPORT.md",
+   "reason": "batch report; written by pipeline/batch_report.py (v1-snapshot input)"
+  },
+  {
+   "old": "mvp/",
+   "new": "phase3_pipeline/mvp/",
+   "reason": "MVP random-300 run state and report (2026-11-09; v1-snapshot input)"
+  },
+  {
+   "old": "mvp_325/",
+   "new": "phase3_pipeline/mvp_325/",
+   "reason": "MVP-325 (300 random + 25 pilot) - PROTECTED"
+  },
+  {
+   "old": "analysis_v2/",
+   "new": "phase3_pipeline/analysis_v2/",
+   "reason": "registered alignment test (9630443, 2026-11-10) - PROTECTED"
+  },
+  {
+   "old": "songs.yaml",
+   "new": "phase3_pipeline/songs.yaml",
+   "reason": "per-song pipeline inputs read by pipeline/config.py"
+  },
+  {
+   "old": "requirements-whisperx.txt",
+   "new": "phase3_pipeline/requirements-whisperx.txt",
+   "reason": "pins for the separate WhisperX venv, read by pipeline/__main__.py"
+  },
+  {
+   "old": "docs/REPORT_SCHEMA.md",
+   "new": "phase3_pipeline/REPORT_SCHEMA.md",
+   "reason": "joined song report schema (2026-11-05)"
+  },
+  {
+   "old": "emotion/",
+   "new": "phase4_emotion/emotion/",
+   "reason": "emotion round 1 (1a086f4, 2026-11-12) - PROTECTED"
+  },
+  {
+   "old": "emotion_r2/",
+   "new": "phase4_emotion/emotion_r2/",
+   "reason": "emotion round 2 + Task K replication + display (e812719..91e3427)"
+  },
+  {
+   "old": "library/",
+   "new": "phase4_emotion/library/",
+   "reason": "Task K backend library pass state (2026-11-22..24)"
+  },
+  {
+   "old": "docs/REPO_STATE.md",
+   "new": "meta/REPO_STATE.md",
+   "reason": "unresolved publication/history decisions; read by emotion_r2 review-bundle builders"
+  }
+ ],
+ "removed": [
+  {
+   "old": "PROJECT_OVERVIEW.md",
+   "how": "git rm",
+   "reason": "superseded: ROADMAP.md says it supersedes it; built-work summary folded into phase1 README"
+  },
+  {
+   "old": "PIPELINE_MAP.md",
+   "how": "git rm",
+   "reason": "stale 2026-09-12 operational snapshot; folded into phase1 README (code mentions are comments only)"
+  },
+  {
+   "old": "RUN_REPORT_2026-09-12.md",
+   "how": "git rm",
+   "reason": "stale run report; numbers folded into phase1 README"
+  },
+  {
+   "old": "REPOSITORY_GUIDE.md",
+   "how": "git rm",
+   "reason": "superseded by README, phase READMEs and paths.toml"
+  },
+  {
+   "old": "REPRODUCIBILITY.md",
+   "how": "git rm",
+   "reason": "folded into README (setup/tests) and phase3/phase4 READMEs (methodology limits)"
+  },
+  {
+   "old": "docs/history/README_legacy.md",
+   "how": "git rm",
+   "reason": "superseded legacy README (already archived copy)"
+  },
+  {
+   "old": "docs/history/REPOSITORY_GUIDE_legacy.md",
+   "how": "git rm",
+   "reason": "superseded legacy guide (already archived copy)"
+  },
+  {
+   "old": "PUBLICATION_REVIEW.md",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "stale local review list of pre-reorg paths for a publication commit that was never made"
+  },
+  {
+   "old": "docs/RETIRED_PAGES.md",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "stale note on pages retired from the pages branch; summarised in phase3 README"
+  },
+  {
+   "old": "docs/app.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "untracked copy of the 2026-11-10 pages homepage; tracked on branch pages (dc638a1) and regenerated by frontend/export_site.mjs"
+  },
+  {
+   "old": "docs/model.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/player.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/styles.css",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/summaries.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/app-data/",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "generated export data duplicated on branch pages; not read by any code"
+  },
+  {
+   "old": "tools/__pycache__/",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "bytecode cache of the split tools/ dir (ignored, regenerable)"
+  }
+ ],
+ "unchanged": [
+  {
+   "path": "README.md",
+   "reason": "root README (rewritten in Phase 4)"
+  },
+  {
+   "path": "CLAUDE.md",
+   "reason": "root working rules"
+  },
+  {
+   "path": "Makefile",
+   "reason": "root config"
+  },
+  {
+   "path": "pyproject.toml",
+   "reason": "root config"
+  },
+  {
+   "path": "uv.lock",
+   "reason": "root config"
+  },
+  {
+   "path": ".gitignore",
+   "reason": "root config"
+  },
+  {
+   "path": ".python-version",
+   "reason": "root config"
+  },
+  {
+   "path": ".claude/",
+   "reason": "Claude Code project settings (tool config)"
+  },
+  {
+   "path": ".env",
+   "reason": "local credentials, ignored"
+  },
+  {
+   "path": ".cache",
+   "reason": "local Spotify token cache, ignored"
+  },
+  {
+   "path": ".spotify-cache-liked",
+   "reason": "local Spotify token cache, ignored; importer default --cache-path"
+  },
+  {
+   "path": ".venv/",
+   "reason": "local environment, ignored"
+  },
+  {
+   "path": ".uv-cache-codex/",
+   "reason": "package cache, ignored"
+  },
+  {
+   "path": ".pytest_cache/",
+   "reason": "test cache, ignored"
+  },
+  {
+   "path": ".codex-attachments/",
+   "reason": "prompt attachments, ignored"
+  },
+  {
+   "path": "liked-audio/",
+   "reason": "source MP3s (6.7 GB, ignored); paths.toml liked_audio"
+  },
+  {
+   "path": "audio/",
+   "reason": "original 68-song audio (ignored); paths.toml audio"
+  },
+  {
+   "path": "k-indie/",
+   "reason": "K-indie playlist audio (ignored); paths.toml k_indie"
+  },
+  {
+   "path": "stems/",
+   "reason": "v1 Demucs stems (162 GB, ignored); paths.toml stems"
+  },
+  {
+   "path": "midi/",
+   "reason": "v1 Basic Pitch/ADTLib MIDI (ignored); paths.toml midi"
+  },
+  {
+   "path": "merged/",
+   "reason": "v1 merged MIDI (ignored); paths.toml merged"
+  },
+  {
+   "path": "chords/",
+   "reason": "v1 Chordino output (ignored); paths.toml chords"
+  },
+  {
+   "path": "corrected/",
+   "reason": "v1 corrected MIDI (ignored); paths.toml corrected"
+  },
+  {
+   "path": "output/",
+   "reason": "v1/v1b/v1c generated analysis (8.4 GB, ignored); paths.toml legacy_output"
+  },
+  {
+   "path": "outputs/",
+   "reason": "per-song pipeline outputs (192 GB, ignored; v1-snapshot inputs); paths.toml outputs"
+  },
+  {
+   "path": "run-logs/",
+   "reason": "v1 run logs (ignored); paths.toml run_logs"
+  },
+  {
+   "path": "preview/",
+   "reason": "rhythm-layer preview output (ignored); paths.toml rhythm_preview"
+  },
+  {
+   "path": "instrumentals/",
+   "reason": "instrumental catalog audio/stems (21.6 GB, ignored) + its source_overrides.json; paths.toml instrumentals"
+  },
+  {
+   "path": "data/",
+   "reason": "Genius API/HTML caches and queue (cache); paths.toml genius_cache"
+  },
+  {
+   "path": "docs/audio/",
+   "reason": "tracked published audio: PENDING COPYRIGHT REMEDIATION, left exactly in place"
+  },
+  {
+   "path": "onion-site/",
+   "reason": "separate git worktree of branch onion-home (registered with a Windows path)"
+  },
+  {
+   "path": "frontend/scratch/",
+   "reason": "holds the pages-deploy worktree of branch pages + V0 history-rewrite scratch (ignored)"
+  }
+ ]
+}

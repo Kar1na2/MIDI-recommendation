@@ -1,0 +1,64 @@
+# Single source of truth for data, state, cache and export locations.
+# Values are repo-relative unless absolute. Python reads this through
+# phase1_recommendation/paths.py; Node through phase3_pipeline/frontend/paths.mjs.
+# Keys are unique across tables. A missing key is an error, never a fallback.
+
+[data]  # large, git-ignored inputs left in place at the repo root
+liked_audio = "liked-audio"            # Spotify liked-songs MP3s (phase 1 import)
+audio = "audio"                        # original 68-song corpus audio
+k_indie = "k-indie"                    # K-indie playlist audio
+published_audio = "docs/audio"         # tracked MP3s: pending copyright remediation
+stems = "stems"                        # v1 Demucs stems
+midi = "midi"                          # v1 Basic Pitch / ADTLib MIDI
+merged = "merged"                      # v1 merged MIDI
+chords = "chords"                      # v1 Chordino output
+corrected = "corrected"                # v1 corrected MIDI
+legacy_output = "output"               # v1/v1b/v1c generated analysis
+run_logs = "run-logs"                  # v1 run logs
+rhythm_preview = "preview/rhythm-layers"
+instrumentals = "instrumentals"        # instrumental catalog audio/stems
+genius_cache = "data"                  # Genius API/HTML caches + queue
+outputs = "outputs"                    # per-song pipeline outputs (phase 3+)
+
+[state]  # run state and protected outputs
+pilot = "phase2_onion/pilot"
+batch = "phase3_pipeline/batch"
+mvp = "phase3_pipeline/mvp"
+mvp_325 = "phase3_pipeline/mvp_325"
+analysis_v2 = "phase3_pipeline/analysis_v2"
+emotion = "phase4_emotion/emotion"
+emotion_r2 = "phase4_emotion/emotion_r2"
+replication = "phase4_emotion/emotion_r2/replication"
+library = "phase4_emotion/library"
+
+[caches]  # model caches (ignored) inside their phase dirs
+emotion_model_cache = "phase4_emotion/emotion/model_cache"
+emotion_r2_model_cache = "phase4_emotion/emotion_r2/model_cache"
+emotion_vendor = "phase4_emotion/emotion/vendor"
+emotion_r2_vendor = "phase4_emotion/emotion_r2/vendor"
+emotion_r2_scratch = "phase4_emotion/emotion_r2/scratch"
+analysis_v2_model_cache = "phase3_pipeline/analysis_v2/model_cache"
+library_model_cache = "phase4_emotion/library/model_cache"
+
+[config]
+songs_yaml = "phase3_pipeline/songs.yaml"
+whisperx_requirements = "phase3_pipeline/requirements-whisperx.txt"
+annotations = "phase2_onion/annotations"
+ground_truth = "phase1_recommendation/ground_truth"
+ground_truth_anchor = "phase1_recommendation/ground_truth_anchor"
+path_map = "meta/path_map.json"
+
+[tools]
+adtlib_python = "phase1_recommendation/tools/adtlib-env/bin/python"
+vamp_plugins = "phase1_recommendation/tools/vamp-plugins"
+
+[export]
+bepop_site = "phase1_recommendation/bepop_site"          # 2026-09 static site (pages /docs source of that era)
+site_export = "phase3_pipeline/frontend/site-export"     # output of frontend/export_site.mjs
+pages_worktree = "frontend/scratch/pages-deploy"         # worktree of branch `pages` (do not touch from WSL)
+
+[reports]
+corpus_report = "phase1_recommendation/reports/LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md"
+onion_pilot_report = "phase2_onion/ONION_PILOT_REPORT.md"
+reference_songs = "phase2_onion/reference_songs"
+batch_report = "phase3_pipeline/batch/BATCH_REPORT.md"
