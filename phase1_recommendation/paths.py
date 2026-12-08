@@ -50,3 +50,9 @@ def remap(old):
         elif old == before:
             return after
     return old
+
+
+def link_from(from_file, key, *parts):
+    """POSIX relative path from from_file's folder to a paths.toml location, for Markdown links."""
+    import os
+    return Path(os.path.relpath(repo_path(key, *parts), Path(from_file).resolve().parent)).as_posix()
