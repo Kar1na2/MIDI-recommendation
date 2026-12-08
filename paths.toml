@@ -47,6 +47,8 @@ annotations = "phase2_onion/annotations"
 ground_truth = "phase1_recommendation/ground_truth"
 ground_truth_anchor = "phase1_recommendation/ground_truth_anchor"
 path_map = "meta/path_map.json"
+repo_state = "meta/REPO_STATE.md"
+pipeline_compat = "phase3_pipeline"   # parent of pipeline/: on sys.path only for frozen code that does `import pipeline`
 liked_songs_json = "phase1_recommendation/archive/liked_songs.json"     # Spotify liked-songs export (ignored)
 k_indie_songs_json = "phase1_recommendation/archive/K-indie_songs.json"
 
