@@ -14,7 +14,7 @@ from pathlib import Path
 DB = repo_path('instrumentals', 'catalog.sqlite')
 DATA = repo_path('bepop_site', 'data', 'instrumentals')
 SONG_OUTPUT = DATA / "songs"
-UPLOAD_CSV = ROOT / "instrumental-audio-host/upload_manifest.csv"
+UPLOAD_CSV = repo_path("instrumental_audio_host", "upload_manifest.csv")
 REPORT = repo_path('legacy_output', 'analysis/INSTRUMENTAL_PATTERN_ANALYSIS_REPORT.md')
 FILES = {"instrumental": ("original.mp3", "audio/mpeg"),
          "bass": ("bass.wav", "audio/wav"), "drums": ("drums.wav", "audio/wav"),

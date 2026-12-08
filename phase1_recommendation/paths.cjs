@@ -21,4 +21,11 @@ function repoPath(key, ...parts) {
   return path.join(path.isAbsolute(base) ? base : path.join(ROOT, base), ...parts);
 }
 
-module.exports = { ROOT, PATHS, repoPath };
+// Repo-relative form, for code that joins it onto a substitute root (test fixtures).
+function relPath(key, ...parts) {
+  if (!(key in PATHS)) throw new Error(`${JSON.stringify(key)} is not defined in paths.toml`);
+  if (path.isAbsolute(PATHS[key])) throw new Error(`${JSON.stringify(key)} is absolute in paths.toml`);
+  return path.join(PATHS[key], ...parts);
+}
+
+module.exports = { ROOT, PATHS, repoPath, relPath };

@@ -339,7 +339,7 @@ class Phase3CInspectionTests(unittest.TestCase):
 
 class EnforcementTests(unittest.TestCase):
     def test_forbidden_imports_are_blocked_even_when_installed(self):
-        for name in ("basic_pitch", "basic_pitch.inference", "scripts.rhythm_layers.patterns", "scripts.amt.transcribe"):
+        for name in ("basic_pitch", "basic_pitch.inference", "phase2_onion.scripts.rhythm_layers.patterns", "phase2_onion.scripts.amt.transcribe"):
             with self.subTest(name=name), self.assertRaisesRegex(ImportError, "Forbidden"):
                 importlib.import_module(name)
 

@@ -26,10 +26,10 @@ def main():
     base = (config.get("audio_base_url") or "").rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("Configure an HTTPS audio_base_url before checking the host.")
-    with (ROOT / "instrumental-audio-host/upload_manifest.csv").open(encoding="utf-8", newline="") as stream:
+    with repo_path("instrumental_audio_host", "upload_manifest.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     all_rows = rows
-    verification_path = ROOT / "instrumental-audio-host/verification.json"
+    verification_path = repo_path("instrumental_audio_host", "verification.json")
     previous_failures = []
     if args.retry_failures:
         previous = json.loads(verification_path.read_text(encoding="utf-8"))

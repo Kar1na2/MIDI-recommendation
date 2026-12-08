@@ -29,8 +29,8 @@ def inventory():
     """Use ID-indexed exports and files; never open the live SQLite catalog."""
     manifest = read_json(repo_path('bepop_site', 'data', 'instrumentals/manifest.json'))
     originals = {}
-    for directory in ("audio", "k-indie", "liked-audio"):
-        for path in (ROOT / directory).glob("*.mp3"):
+    for key in ("audio", "k_indie", "liked_audio"):
+        for path in repo_path(key).glob("*.mp3"):
             match = re.search(r"\[([A-Za-z0-9]{22})\]$", path.stem)
             if match:
                 originals[match[1]] = path.relative_to(ROOT).as_posix()
@@ -52,7 +52,7 @@ def inventory():
         if path.is_dir() and match:
             stem_dirs[match[1]] = path
     dedicated = {}
-    with (ROOT / "instrumental-audio-host/upload_manifest.csv").open(encoding="utf-8", newline="") as stream:
+    with repo_path("instrumental_audio_host", "upload_manifest.csv").open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             part = Path(row["object_key"]).stem
             if part in PARTS:

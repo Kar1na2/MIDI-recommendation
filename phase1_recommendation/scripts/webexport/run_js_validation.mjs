@@ -12,11 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   bestTranspositionAlignment, smithWaterman, intervalSubstitutionScore,
-} from '../../docs/js/alignment.js';
+} from '../../bepop_site/js/alignment.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const repoRoot = join(__dirname, '..', '..');
-const casesPath = join(repoRoot, 'scripts/webexport/_validation_cases.json');
+const casesPath = join(__dirname, '_validation_cases.json');
 const { gap_penalty: gapPenalty, cases } = JSON.parse(readFileSync(casesPath, 'utf-8'));
 
 const SCORE_TOL = 1e-6;

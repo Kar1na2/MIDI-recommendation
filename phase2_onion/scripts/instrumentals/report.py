@@ -31,7 +31,7 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
             checked_at = verification.get("checked_at", "").split("T", 1)[0]
             if issue_count:
                 verification_note = (f" A host check on {checked_at} verified **{verified:,}/{total_verified:,}** objects; "
-                                     f"**{issue_count:,}** need a retry. See `instrumental-audio-host/verification.json`.")
+                                     f"**{issue_count:,}** need a retry. See `phase2_onion/instrumental_audio_host/verification.json`.")
             else:
                 verification_note = (f" A full host check on {checked_at} confirmed all **{verified:,}** objects "
                                      "have the expected size and audio type, support byte ranges, and allow page access.")
@@ -68,9 +68,9 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
         f"- Audio objects included in the hosting upload list: **{len(upload_rows):,} files**, totaling **{audio_bytes / (1024 ** 3):.2f} GiB** ({audio_bytes:,} bytes).",
         f"- Estimated R2 Standard storage component at the current Cloudflare list rate, after the 10 GB-month free allowance: **about ${monthly_charge:.2f}/month** for this captured inventory. This excludes any future growth and rounds differently from the provider's billing calculation.",
         "",
-        (f"The separate audio host is configured in this export: **{main_previews:,} songs** have original MP3 preview links, and **{len(ready):,} songs** have the three isolated WAV preview links. The combined view uses the original MP3 from the existing library; the three WAVs come from instrumental separation. Tracks missing the original MP3 can still play their stems. The Cloudflare Worker/R2 setup and upload inventory are in [`instrumental-audio-host/`](../../instrumental-audio-host/). The GitHub Pages interface remains separate.{verification_note}"
+        (f"The separate audio host is configured in this export: **{main_previews:,} songs** have original MP3 preview links, and **{len(ready):,} songs** have the three isolated WAV preview links. The combined view uses the original MP3 from the existing library; the three WAVs come from instrumental separation. Tracks missing the original MP3 can still play their stems. The Cloudflare Worker/R2 setup and upload inventory are in [`phase2_onion/instrumental_audio_host/`](../../phase2_onion/instrumental_audio_host/). The GitHub Pages interface remains separate.{verification_note}"
          if host_configured else
-         "The public page can only play previews after an audio host URL is configured and the listed files have been uploaded. The combined view uses the original MP3 from the existing library; the three WAVs come from instrumental separation. Tracks missing that original MP3 can still play their stems after hosting. The read-only Cloudflare Worker/R2 setup is in [`instrumental-audio-host/`](../../instrumental-audio-host/); no audio host URL is configured in this export. The GitHub Pages interface remains separate."),
+         "The public page can only play previews after an audio host URL is configured and the listed files have been uploaded. The combined view uses the original MP3 from the existing library; the three WAVs come from instrumental separation. Tracks missing that original MP3 can still play their stems after hosting. The read-only Cloudflare Worker/R2 setup is in [`phase2_onion/instrumental_audio_host/`](../../phase2_onion/instrumental_audio_host/); no audio host URL is configured in this export. The GitHub Pages interface remains separate."),
         "",
         "## Pattern observations", "",
     ]
@@ -118,7 +118,7 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
     for status, count in sorted(failures.items()):
         lines += [f"- **{status}: {count:,}** — {remedies[status]}"]
     if statuses.get("ready", 0) and any(row["status"] == "ready" and not row["audio_host_configured"] for row in manifest_rows):
-        lines.append(f"- **awaiting audio host: {statuses['ready']:,} analyzed track(s)** — deploy the reviewed Worker, create the R2 bucket, upload verified entries from `instrumental-audio-host/upload_manifest.csv`, set `INSTRUMENTAL_AUDIO_BASE_URL`, and rebuild the page. Until then, the static page will show a clear preview-unavailable state rather than a dead URL.")
+        lines.append(f"- **awaiting audio host: {statuses['ready']:,} analyzed track(s)** — deploy the reviewed Worker, create the R2 bucket, upload verified entries from `phase2_onion/instrumental_audio_host/upload_manifest.csv`, set `INSTRUMENTAL_AUDIO_BASE_URL`, and rebuild the page. Until then, the static page will show a clear preview-unavailable state rather than a dead URL.")
     if not failures:
         lines.append("- No per-song source, separation, or analysis failures were recorded in this export.")
 

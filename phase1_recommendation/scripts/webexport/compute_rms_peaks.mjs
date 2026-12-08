@@ -40,11 +40,11 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import paths from '../../paths.cjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DOCS = path.resolve(__dirname, '..', '..', 'docs');
-const AUDIO_DIR = path.join(DOCS, 'audio');
-const SONGS_DIR = path.join(DOCS, 'data', 'songs');
+const AUDIO_DIR = paths.repoPath('published_audio');
+const SONGS_DIR = paths.repoPath('bepop_site', 'data', 'songs');
 
 const RMS_BUCKETS = 2000; // resolution of the stored waveform array
 const SAMPLE_RATE = 22050; // plenty for RMS bucketing; not used for playback

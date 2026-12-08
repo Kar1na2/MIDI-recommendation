@@ -59,6 +59,7 @@ frontend = "phase3_pipeline/frontend"                    # local review app; emo
 bepop_site = "phase1_recommendation/bepop_site"          # 2026-09 static site (pages /docs source of that era)
 site_export = "phase3_pipeline/frontend/site-export"     # output of frontend/export_site.mjs
 instrumental_audio_host = "phase2_onion/instrumental_audio_host"  # Cloudflare worker + verification.json for instrumental previews
+frontend_scratch = "frontend/scratch"                     # ignored scratch beside the pages-deploy worktree (stays)
 pages_worktree = "frontend/scratch/pages-deploy"         # worktree of branch `pages` (do not touch from WSL)
 
 [reports]

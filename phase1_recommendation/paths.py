@@ -61,3 +61,26 @@ def link_from(from_file, key, *parts):
     """POSIX relative path from from_file's folder to a paths.toml location, for Markdown links."""
     import os
     return Path(os.path.relpath(repo_path(key, *parts), Path(from_file).resolve().parent)).as_posix()
+
+
+def rel_path(key, *parts):
+    """Repo-relative Path for a paths.toml key. Modules that tests re-root by patching their
+    module-level ROOT use `ROOT / rel_path(key)` so the patch still redirects them."""
+    value = Path(PATHS[key]) if key in PATHS else None
+    if value is None:
+        raise KeyError('{!r} is not defined in paths.toml'.format(key))
+    if value.is_absolute():
+        raise ValueError('{!r} is absolute in paths.toml; it has no repo-relative form'.format(key))
+    return value.joinpath(*parts)
+
+
+def unremap(new):
+    """Inverse of remap(): today's repo-relative path -> its pre-2026-12-08 name."""
+    new = str(new).replace('\\', '/')
+    for before, after in sorted(_moves(), key=lambda m: -len(m[1])):
+        if after.endswith('/'):
+            if new.startswith(after):
+                return before + new[len(after):]
+        elif new == after:
+            return before
+    return new

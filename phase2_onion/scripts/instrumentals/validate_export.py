@@ -25,7 +25,7 @@ for p in songs:
     if v['instrumental']['preview']['file']!='original.mp3': problems.append((p.name,'preview'))
     if set(d.get('audio',{}))!={'instrumental','bass','drums','other'}: problems.append((p.name,'audio'))
 print('structure problems',len(problems),problems[:5])
-rows=list(csv.DictReader(open('instrumental-audio-host/upload_manifest.csv',encoding='utf-8')))
+rows=list(csv.DictReader(open(repo_path('instrumental_audio_host','upload_manifest.csv'),encoding='utf-8')))
 print('upload rows',len(rows),'unique keys',len({r['object_key'] for r in rows}))
 print('missing files',sum(1 for r in rows if not Path(r['local_path']).is_file()))
 print('byte mismatches',sum(1 for r in rows if int(r['bytes'])!=Path(r['local_path']).stat().st_size))

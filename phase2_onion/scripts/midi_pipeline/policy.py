@@ -2,8 +2,8 @@
 import importlib.abc
 import sys
 
-FORBIDDEN = ("basic_pitch", "scripts.transcription", "scripts.amt", "scripts.rhythm_layers",
-             "scripts.analysis", "lib.note_similarity")
+FORBIDDEN = ("basic_pitch", "phase1_recommendation.scripts.transcription", "phase2_onion.scripts.amt", "phase2_onion.scripts.rhythm_layers",
+             "phase1_recommendation.scripts.analysis", "phase1_recommendation.lib.note_similarity")
 
 
 def forbidden(name):
