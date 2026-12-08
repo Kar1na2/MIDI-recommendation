@@ -1,6 +1,6 @@
 """Repository paths: the one loader for /paths.toml and /meta/path_map.json.
 
-Every phase imports locations from here (`from phase1_recommendation.paths import ROOT, path`)
+Every phase imports locations from here (`from phase1_recommendation.paths import ROOT, repo_path`)
 instead of hard-coding them. Phase 1 holds it because every later phase may import from it.
 """
 from functools import lru_cache
@@ -21,7 +21,7 @@ for _table in _RAW.values():
         PATHS[_key] = _value
 
 
-def path(key, *parts):
+def repo_path(key, *parts):
     """Absolute Path for a paths.toml key, optionally joined with sub-parts."""
     try:
         value = PATHS[key]
@@ -33,7 +33,7 @@ def path(key, *parts):
 
 @lru_cache(maxsize=None)
 def _moves():
-    data = json.loads(path('path_map').read_text(encoding='utf-8'))
+    data = json.loads(repo_path('path_map').read_text(encoding='utf-8'))
     pairs = [(m['old'], m['new']) for m in data['moves']]
     # Paths that deliberately stayed (e.g. docs/audio/ under the moved docs/) map to themselves.
     pairs += [(u['path'], u['path']) for u in data['unchanged']]

@@ -13,13 +13,13 @@ __pycache__/
 .cache
 .spotify-cache*
 /liked-audio/
-/archive/liked_songs.json
+/phase1_recommendation/archive/liked_songs.json
 /run-logs/
-tools/adtlib-env/
-tools/python3.7-base/
-tools/vamp-build/vamp-plugin-sdk/
-tools/vamp-build/nnls-chroma/
-tools/vamp-plugins/
+/phase1_recommendation/tools/adtlib-env/
+/phase1_recommendation/tools/python3.7-base/
+/phase1_recommendation/tools/vamp-build/vamp-plugin-sdk/
+/phase1_recommendation/tools/vamp-build/nnls-chroma/
+/phase1_recommendation/tools/vamp-plugins/
 /chords/
 /corrected/
 # Exception: the analysis design docs under output/analysis/ are authored
@@ -48,8 +48,8 @@ tools/vamp-plugins/
 !/output/analysis/arpeggio_experiment/
 /output/analysis/arpeggio_experiment/*
 !/output/analysis/arpeggio_experiment/REPORT.md
-ground_truth_anchor/*/*.wav
-ground_truth_anchor/*/*.mid
+/phase1_recommendation/ground_truth_anchor/*/*.wav
+/phase1_recommendation/ground_truth_anchor/*/*.mid
 
 # Generated local review catalog. Private lyrics/models remain under output/.
 /preview/rhythm-layers/data.json
@@ -57,7 +57,7 @@ ground_truth_anchor/*/*.mid
 
 # Retired outputs stay on disk, including authored historical review artifacts.
 /output/
-/docs/data/
+/phase1_recommendation/bepop_site/data/
 /preview/rhythm-layers/
 /instrumentals/audio/
 /instrumentals/stems/

@@ -47,12 +47,15 @@ annotations = "phase2_onion/annotations"
 ground_truth = "phase1_recommendation/ground_truth"
 ground_truth_anchor = "phase1_recommendation/ground_truth_anchor"
 path_map = "meta/path_map.json"
+liked_songs_json = "phase1_recommendation/archive/liked_songs.json"     # Spotify liked-songs export (ignored)
+k_indie_songs_json = "phase1_recommendation/archive/K-indie_songs.json"
 
 [tools]
 adtlib_python = "phase1_recommendation/tools/adtlib-env/bin/python"
 vamp_plugins = "phase1_recommendation/tools/vamp-plugins"
 
 [export]
+frontend = "phase3_pipeline/frontend"                    # local review app; emotion display data is written into it
 bepop_site = "phase1_recommendation/bepop_site"          # 2026-09 static site (pages /docs source of that era)
 site_export = "phase3_pipeline/frontend/site-export"     # output of frontend/export_site.mjs
 pages_worktree = "frontend/scratch/pages-deploy"         # worktree of branch `pages` (do not touch from WSL)
@@ -62,3 +65,4 @@ corpus_report = "phase1_recommendation/reports/LIKED_SONGS_ANALYSIS_REPORT_2026-
 onion_pilot_report = "phase2_onion/ONION_PILOT_REPORT.md"
 reference_songs = "phase2_onion/reference_songs"
 batch_report = "phase3_pipeline/batch/BATCH_REPORT.md"
+
