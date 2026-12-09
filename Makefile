@@ -17,7 +17,8 @@ run:
 diagnose:
 	$(PYTHON) -m phase3_pipeline.pipeline diagnose $(ARGS)
 
-# The same five suites as before the 2026-12-08 reorganisation (baseline 144 + 17 + 37 + 2 + 40).
+# The same five suites as before the 2026-12-08 reorganisation: 144 + 17 + 22 + 2 + 40 = 225
+# (round 2 was 37 before Task K and its 15 tests were removed on 2026-12-08).
 test:
 	@mkdir -p "$(NUMBA_CACHE_DIR)" "$(XDG_CACHE_HOME)"
 	$(PYTHON) -B -m unittest discover -s phase3_pipeline/tests -v

@@ -28,8 +28,7 @@ mvp_325 = "phase3_pipeline/mvp_325"
 analysis_v2 = "phase3_pipeline/analysis_v2"
 emotion = "phase4_emotion/emotion"
 emotion_r2 = "phase4_emotion/emotion_r2"
-replication = "phase4_emotion/emotion_r2/replication"
-library = "phase4_emotion/library"
+library = "library"   # full-library runner state (phase3_pipeline/pipeline/library.py); created by a run. Task K state was removed 2026-12-08.
 
 [caches]  # model caches (ignored) inside their phase dirs
 emotion_model_cache = "phase4_emotion/emotion/model_cache"
@@ -38,7 +37,6 @@ emotion_vendor = "phase4_emotion/emotion/vendor"
 emotion_r2_vendor = "phase4_emotion/emotion_r2/vendor"
 emotion_r2_scratch = "phase4_emotion/emotion_r2/scratch"
 analysis_v2_model_cache = "phase3_pipeline/analysis_v2/model_cache"
-library_model_cache = "phase4_emotion/library/model_cache"
 
 [config]
 songs_yaml = "phase3_pipeline/songs.yaml"

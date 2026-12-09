@@ -11,7 +11,7 @@ lyric sections), then model-rated emotion in words, voice and background audio. 
   `paths.cjs`). Don't hard-code `liked-audio/`, `stems/`, `outputs/` or cache paths in code.
 - Run modules from the repo root: `python -B -m phase3_pipeline.pipeline ...`. Frozen code that
   does `import pipeline` needs `PYTHONPATH=phase3_pipeline` (the Makefile sets it).
-- Tests: `make test` (240 tests), `make test-all` (+12), or see README.md "Tests".
+- Tests: `make test` (225 tests), `make test-all` (+12), or see README.md "Tests".
 
 ## Git rules
 - Commit locally only. Never push, open a PR, rewrite history, or touch the `pages` branch,
@@ -26,17 +26,13 @@ lyric sections), then model-rated emotion in words, voice and background audio. 
 
 ## Protected outputs (content byte-for-byte)
 `phase4_emotion/emotion/` (round 1, code included), `phase3_pipeline/mvp_325/`,
-`phase3_pipeline/analysis_v2/`, the completed round-2 325-song outputs
-(`phase4_emotion/emotion_r2/{REPORT.md,digest,scores,songs,validation}`), and the Task K
-state: the non-code files in `phase4_emotion/emotion_r2/replication/` plus
-`phase4_emotion/library/`. Integrity snapshots also cover `phase3_pipeline/mvp/`,
+`phase3_pipeline/analysis_v2/`, and the completed round-2 325-song outputs
+(`phase4_emotion/emotion_r2/{REPORT.md,digest,scores,songs,validation}`). Integrity snapshots also cover `phase3_pipeline/mvp/`,
 `phase2_onion/pilot/`, `phase3_pipeline/batch/BATCH_REPORT.md` and
 `phase2_onion/reference_songs/*_RESULTS.md`: don't edit those either. Before anything touches
 them, hash every file; if any move, hash again and record old -> new paths
 (`meta/path_map.json`, `meta/protected_hashes.json`). Never edit code in `emotion/`,
-`mvp_325/` or `analysis_v2/`, even to fix paths. Round-2 and Task K `.py`/`.ps1` tooling is
-code, not output: it may change, but a change to a registered source means Task K must be
-re-registered.
+`mvp_325/` or `analysis_v2/`, even to fix paths. Round-2 `.py` tooling is code, not output.
 
 ## Research rules
 - Task K no-peeking: no H1 and no chorus/verse statistics on replication (library) songs
@@ -61,10 +57,14 @@ Then continue, unless a stop condition hits.
 
 ## Current state
 - 2026-12-08: the phase reorganisation is done on local branch `reorg/phases` (from `91e3427`,
-  not merged). Old -> new paths: `meta/path_map.json`. Protected outputs and state are
-  byte-identical (`meta/protected_hashes.json`). `make test` = 240, the same as baseline.
+  not merged). Old -> new paths: `meta/path_map.json`. Protected outputs are byte-identical
+  (`meta/protected_hashes.json`). `make test` = 225: the baseline 240 minus Task K's 15 tests.
+- Phases end at the last completed one, phase 4 (emotion models on the 325-song MVP). Task K
+  (the library replication) is the next, incomplete phase and will be rewritten from scratch.
+  Its code, docs and run state were removed on 2026-12-08: tracked files with `git rm`, state
+  moved to `MIDI-recommendation-removed-2026-12-08/`. Its per-song backend results stay in
+  `outputs/`; the library runner (`phase3_pipeline/pipeline/library.py`) stays.
 - V0 voice work (`backup-2026-12-08/codex/library-replication`, stash@{0}) was deliberately
-  undone; Task V restarts from scratch in `phase5_voice/`. Don't restore it.
-- Task K stopped with an error at `finish analyze` on 2026-12-07. Before it reruns, it must be
-  re-registered: 9 locked sources differ (`meta/README.md`), and 1 of them, the
-  `analysis_v2/ANALYSIS_PLAN.md` addendum, exists only in stash@{0}.
+  undone and will restart from scratch; it has no folder yet. Don't restore it.
+- `stash@{0}` also holds an uncommitted 2026-11-10 addendum to
+  `phase3_pipeline/analysis_v2/ANALYSIS_PLAN.md`; it is not on this branch.

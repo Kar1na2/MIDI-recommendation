@@ -280,12 +280,7 @@
   {
    "old": "emotion_r2/",
    "new": "phase4_emotion/emotion_r2/",
-   "reason": "emotion round 2 + Task K replication + display (e812719..91e3427)"
-  },
-  {
-   "old": "library/",
-   "new": "phase4_emotion/library/",
-   "reason": "Task K backend library pass state (2026-11-22..24)"
+   "reason": "emotion round 2 + display (e812719..7484df2, 2026-11-21/22); Task K parts removed 2026-12-08"
   },
   {
    "old": "docs/REPO_STATE.md",
@@ -373,6 +368,41 @@
    "old": "tools/__pycache__/",
    "how": "moved to MIDI-recommendation-removed-2026-12-08/",
    "reason": "bytecode cache of the split tools/ dir (ignored, regenerable)"
+  },
+  {
+   "old": "emotion_r2/replication/",
+   "how": "git rm (26 tracked) + mv of untracked/ignored state to the removed-files folder",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/REPLICATION_NOTES.md",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/REPLICATION_PROGRESS.md",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/replication_development_snapshot.json",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/select_replication.py",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/replication_sample.json",
+   "how": "mv to the removed-files folder (untracked)",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "library/",
+   "how": "mv to the removed-files folder (untracked run state); paths.toml key `library` points at root library/ again",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch); per-song outputs stay in outputs/"
   }
  ],
  "unchanged": [

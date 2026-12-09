@@ -47,7 +47,8 @@ node phase3_pipeline/frontend/server.mjs                         # Windows Node;
 
 ## Results
 - Full-library batch: stopped for the MVP at 86 done, 1 failed, 941 remaining of 1,028
-  (`batch/BATCH_REPORT.md`, 2026-11-08). The remainder ran later as the phase-4 library pass.
+  (`batch/BATCH_REPORT.md`, 2026-11-08). The rest of the library was processed later by
+  `pipeline/library.py` for Task K; those per-song results are in `outputs/`.
 - MVP-300 (seed 20261107; 260 eligible songs): pooled boundary agreement 0.513 against a null
   of 0.471, permutation p 0.000999 (1,000 shuffles), median per-song lift 0.0433: "Lyric and
   rhythmic boundaries align more than chance" (`mvp/MVP_REPORT.md`).
@@ -59,7 +60,9 @@ node phase3_pipeline/frontend/server.mjs                         # Windows Node;
   (`analysis_v2/REPORT.md`).
 
 ## Unfinished
-- Pass 2 routing for the full library is on hold (`phase4_emotion/library/FULL_RUN_REPORT.md`).
+- Pass 2 routing for the rest of the library was on hold and never run. The library runner's
+  state folder (`paths.toml` key `library`, root `library/`) doesn't exist until a run creates
+  it; the earlier run state was removed with Task K on 2026-12-08.
 - `mvp_325/` and `analysis_v2/` are protected and frozen. Their scripts compute the repo root as
   their parent folder, which is now `phase3_pipeline/`, so they don't run in place. Their
   outputs are complete and readable. They import `pipeline` as a top-level name, so the

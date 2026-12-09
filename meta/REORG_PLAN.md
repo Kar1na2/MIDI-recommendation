@@ -1,5 +1,12 @@
 # REORG_PLAN.md: phase reorganisation (2026-12-08)
 
+> **Change after execution (2026-12-08, the user's decision):** the folders end at the last
+> completed phase, phase 4 (emotion models on the 325-song MVP). Task K, the next and
+> incomplete phase, will be rewritten from scratch, so its code, docs and run state were removed
+> (`meta/README.md`, "Task K removed"), and the `phase5_voice/` placeholder was dropped. Where
+> this plan still mentions Task K inside `phase4_emotion/`, `library/` there, or `phase5_voice/`,
+> it describes the state before that change.
+
 Branch `reorg/phases`, started from `91e3427` (the user's choice, 2026-12-08). The V0 voice work
 undone that morning, at tag `backup-2026-12-08/codex/library-replication` (`f8c3344`) and in
 stash@{0}, is used only as context and is not restored.
