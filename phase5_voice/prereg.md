@@ -223,6 +223,62 @@ pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
 - Gate 1 sample: 10 songs drawn (numpy seed 20261209) from the English cohort songs that
   have voice-track MIDI notes (83 of 118 in the inventory), 3 random words each.
 
+### 5b. L1 implementation details (fixed 2026-12-10 KST, before any L1 alignment or feature output exists)
+
+These fill items section 5 leaves open. None changes a threshold or rule above.
+- Text and windows: the lyric text is the phase-4 round-2 section text, rebuilt with the
+  round-1 rule (`phase4_emotion/emotion/prepare_inputs.py:recover`): lines whose recorded
+  onset lies in [section start, section end). A rebuilt section is used only if its sha256
+  equals `text_sha256` in `emotion_r2/songs/<id>/sections.json`; mismatches are counted and
+  skipped, never patched. Sections with `has_text` false are not aligned.
+  - Text from `whisperx.json`: each line is aligned inside its WhisperX window
+    [start_s - 0.25 s, end_s + 0.25 s], clipped to the midpoints of the gaps to the
+    neighbouring lines and to the section bounds.
+  - Text from LRCLIB synced lines: the whole section text is aligned inside the section window
+    (LRC line starts are not used as windows).
+- Tokens: lower-case; characters outside the MMS_FA dictionary (a-z and ') are removed; a
+  word left empty (digits, symbols) is "unalignable", counted, and treated as dropped in the
+  40% stop rule. Digits are not spelled out.
+- Confidence: mean over the word's aligned non-blank frames of the CTC posterior of the
+  aligned token (torchaudio TokenSpan scores, length-weighted). Drop if < 0.50.
+- Beat position: time -> continuous beat index by linear interpolation between consecutive
+  beats of `select_grid(beats.json data, 'auto')` (`phase3_pipeline/pipeline/beats.py`).
+  Words before the first or after the last beat are dropped and counted ("off grid").
+  Position in bar = beat index minus the bar's first beat index, using the grid's bars.
+- Metrical strength: the onset is snapped to the nearest 32nd note (1/8 beat). Strength 1.0
+  at beat 1 of a bar; 0.75 at beat 3 only in bars of 4 beats; 0.5 at other beats; 0.25 at
+  8th offbeats; 0.125 at 16ths; 0 at odd 32nds.
+- Stress: CMUdict first pronunciation; a syllable is stressed if its vowel has primary
+  stress (1). Words missing from CMUdict (pyphen syllables) get the first syllable stressed;
+  their count is reported.
+- Meter-only expectation per line (aligned span = first kept word onset to last kept word
+  end; only kept words enter): syllable slots evenly spaced over the span; a word's expected
+  onset = its first syllable's slot, snapped to the nearest beat (strength >= 0.5) if that
+  syllable is stressed; expected end = expected onset + n_syllables x slot length; expected
+  rest after = next word's expected onset - expected end (0 for the line's last word).
+  Deviations = observed - expected for onset (beats), metrical strength, duration (beats)
+  and rest after (beats). Consequence stated now: the line-final rest-after deviation equals
+  the observed line-final rest.
+- Labels: words valence = `consensus.words_valence`, background arousal =
+  `consensus.background_arousal` (each the mean of the three model z-scores, checked equal to
+  1e-15 on the 118 songs); missing when fewer than 3 channels exist.
+- Text features: spaCy en_core_web_sm 3.8.0 (POS, dependency clause boundaries, sentence
+  split over the section's lines joined with newlines). Content words: NOUN, PROPN, VERB,
+  ADJ, ADV, NUM, INTJ. Negation: not, n't, no, never, nothing, nobody, none, neither, nor,
+  nowhere, without. Contrast: but, yet, though, although, however, instead, still, except,
+  whereas, unless. Rhyme: line-final word whose CMUdict phones from the last stressed vowel
+  match another line-final word within 4 lines of the same section.
+- Gate 1: the 10 songs are drawn with `numpy.random.default_rng(20261209).choice` (no
+  replacement) from the sorted track ids of English cohort songs that keep >= 3 words and have
+  voice-track MIDI notes (track named `voice`); 3 kept words per song with the same generator.
+  A sampled word passes if (a) the verifier, recomputing from `beats.json` and the word's
+  aligned onset with its own code, gets the stored beat position within 0.01 beat, and (b) a
+  voice-track MIDI note onset lies within one 16th note (0.25 beat, measured on the same
+  grid) of that position. Gate 1 passes if >= 27 of 30 words pass. Each failure is listed with
+  its reason.
+- Protected inputs read by L1 (phase-3 outputs incl. `stems/vocals.wav`, phase-4 round-2
+  section files) are sha256-hashed before and after; any change stops the phase.
+
 ## 6. Task K confirmation set (Full)
 
 - Membership: the Task K (library) songs whose backend and all registered scoring stages are

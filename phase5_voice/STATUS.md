@@ -1,13 +1,14 @@
-STATUS Lite L0 Setup - done, waiting to start L1 Features (updated 2026-12-10 00:34 KST)
-Now: L0 finished; next step is L1 "word re-alignment on vocal stems" (~3-4 h GPU+CPU) once the next thread starts.
-1. Current phase: L0 Setup (1 of 8) - done
+STATUS Lite L1 Features - 2026-12-10 01:05 KST
+Now: L1 step 1 of 6, "registering L1 details + building word re-alignment" (~1.5 h, then alignment run ~2-3 h GPU)
+1. Current phase: L1 Features (2 of 8)
 2. Done in this phase:
-   - Gate 0 PASS, Kokoro-82M: E_dur 0.110, E_pause 0.197 (limit 0.20), verified (phase5_voice/phase0/VERIFY_L0.md)
-   - inventory: 118 English vocal songs usable after re-alignment (phase5_voice/inventory/summary.json)
-   - prereg.md Lite + Full committed (f52b4df, b9a5b91, 9260180)
-   - survey: phase5_voice/phase0/c_survey_backbones.md
+   - prereg.md section 5b: L1 implementation details registered before any alignment output
+   - feature venv /home/usr/venvs/voice-feat (spaCy 3.8 + en_core_web_sm 3.8.0, cmudict, pyphen)
 3. Left in this phase:
-   - owner approvals (backbone, baseline, corpus, prominence set)
-4. ETA: this phase done 2026-12-10 00:45 KST (high, gate verified); Lite 2026-12-13; Full 2026-12-23
+   - re-align words on vocal stems (MMS_FA), confidence drop (stop if > 40%)
+   - rhythm features, meter-only expectation, deviations
+   - text features, section labels, line/section aggregates
+   - Gate 1 (30 words, 10 songs) + independent verifier; report; commit
+4. ETA: this phase 2026-12-11 12:00 KST (med confidence, alignment speed on sung audio not yet measured); Lite 2026-12-13; Full 2026-12-23
 Gates: L0 pass . L1 pending . L2 pending . L3 pending . F1 pending . F2 pending . F3 pending . F4 pending | Task K: 724/728 (final analysis stopped), ETA blocked on owner
-Blocked on me: Task K restore vs rewrite; approvals listed in phase5_voice.md L0 report
+Blocked on me: none for L1 (owner approvals from L0 still pending, not blocking)
