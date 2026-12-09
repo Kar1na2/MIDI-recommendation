@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Batch-run Demucs (htdemucs_ft, 4-stem) over every mp3 in audio/, k-indie/,
-and liked-audio/,
-writing stems to stems/<song_name>/{drums,bass,other,vocals}.wav.
+Batch-run Demucs (htdemucs_ft, 4-stem) over every mp3 in the paths.toml
+`corpus_audio`, `k_indie` and `liked_audio` folders, writing stems to
+`stems`/<song_name>/{drums,bass,other,vocals}.wav.
 
-Resumable: a song is skipped if stems/<song_name>/ already has all four
+Resumable: a song is skipped if its stems folder already has all four
 stem files, so a re-run after a crash only redoes what's missing.
 
-Failures are logged to stems/_failures.log (one line per failure) instead
-of aborting the batch.
+Failures are logged to `phase1_logs`/separate_stems_failures.log (one line per
+failure; the stems folder holds audio only) instead of aborting the batch.
 
 Uses the GPU if available, falls back to CPU with a warning.
 
@@ -28,9 +28,9 @@ from pathlib import Path
 
 MODEL = "htdemucs_ft"
 STEMS = ("drums", "bass", "other", "vocals")
-SOURCE_DIRS = ["audio", "k-indie", "liked-audio"]
+SOURCE_DIRS = [repo_path('corpus_audio'), repo_path('k_indie'), repo_path('liked_audio')]
 OUTPUT_ROOT = repo_path('stems')
-FAILURE_LOG = OUTPUT_ROOT / "_failures.log"
+FAILURE_LOG = repo_path('phase1_logs', 'separate_stems_failures.log')
 DEMUCS_TMP = OUTPUT_ROOT / ".demucs_tmp"  # scratch dir demucs writes into before we move results into place
 
 
@@ -45,7 +45,7 @@ def gpu_available() -> bool:
 def collect_songs():
     """Sorted list of (song_name, source_path), deduped by song_name (first match wins).
 
-    audio/ and k-indie/ share a bunch of identical files (same song, two folders);
+    corpus_audio and k_indie share a bunch of identical files (same song, two folders);
     we only need to separate each unique song once. Dedup + the resumability check
     below both key off song_name, so a duplicate is naturally skipped.
     """

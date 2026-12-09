@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Phase 3B significance step: adds a corpus-relative ("row-normalized")
-z-score to output/analysis/note_similarity_matrix.csv - the note-domain
+z-score to phase1_recommendation/data/output/analysis/note_similarity_matrix.csv - the note-domain
 analog of Phase 3A's scripts/analysis/recompute_significance.py, but with
 an extra correction this domain needed that chords didn't. See
-output/analysis/NOTE_ANALYSIS_DESIGN.md section 7 for the full story;
+phase1_recommendation/data/output/analysis/NOTE_ANALYSIS_DESIGN.md section 7 for the full story;
 short version below.
 
 **Naive attempt (copy Phase 3A's formula directly) failed a sanity check.**
@@ -63,14 +63,14 @@ not a confirmed borrowing").
     corpus_z_b    = (residual_AB - mean(B's residuals vs all others)) / std(...)
     corpus_z      = mean(corpus_z_a, corpus_z_b)
 
-Reads:  output/analysis/note_similarity_matrix.csv (must exist - run
-        run_note_alignment.py first), output/analysis/note_sequences.csv
+Reads:  phase1_recommendation/data/output/analysis/note_similarity_matrix.csv (must exist - run
+        run_note_alignment.py first), phase1_recommendation/data/output/analysis/note_sequences.csv
         (for per-song interval entropy)
-Writes: output/analysis/note_similarity_matrix.csv in place (adds
+Writes: phase1_recommendation/data/output/analysis/note_similarity_matrix.csv in place (adds
         len_regression_residual, corpus_z_a, corpus_z_b, corpus_z columns)
 
 Usage:
-    python -m scripts.analysis.compute_note_corpus_z
+    python -m phase1_recommendation.scripts.analysis.compute_note_corpus_z
 """
 from phase1_recommendation.paths import repo_path
 import csv

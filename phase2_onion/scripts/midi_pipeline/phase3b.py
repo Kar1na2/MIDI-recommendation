@@ -111,7 +111,7 @@ def report_markdown(review):
         f"- Audio-verified notes: {len(review.get('verified_audio_notes', []))}",
         f"- Confirmed audio-clock anchors: {len(review['alignment'].get('anchors', []))}",
         "",
-        "Edit `manual-comparison.json` or use the annotation controls in `report.html`; export the form data and place it at `external/manual-comparison.json` before rebuilding this report. Keep screenshots under `external/screenshots/`. Then run `output/amt/env/bin/python -B -m scripts.midi_pipeline.phase3b update` in WSL.", "",
+        "Edit `manual-comparison.json` or use the annotation controls in `report.html`; export the form data and place it at `external/manual-comparison.json` before rebuilding this report. Keep screenshots under `external/screenshots/`. Then run `phase2_onion/data/amt/env/bin/python -B -m phase2_onion.scripts.midi_pipeline.phase3b update` in WSL.", "",
     ]
     return "\n".join(lines)
 

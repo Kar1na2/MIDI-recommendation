@@ -15,7 +15,7 @@ clear the threshold."
 Usage:
     make inspect-basic-pitch-npz ARGS="path/to/song_basic_pitch_model_output.npz --start 12.30 --end 14.10"
     # or directly:
-    uv run python -m scripts.transcription.inspect_basic_pitch_npz \
+    uv run python -m phase1_recommendation.scripts.transcription.inspect_basic_pitch_npz \
         path/to/song_basic_pitch_model_output.npz --start 12.30 --end 14.10
 
 Run this inside the same environment basic-pitch is installed in (the main

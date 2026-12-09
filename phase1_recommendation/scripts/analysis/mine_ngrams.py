@@ -15,11 +15,11 @@ are already contiguous in time by construction (see build_chord_sequences.py),
 so a bigram here always represents two chords that were harmonically
 adjacent, not two chords separated by an untranscribed gap.
 
-Reads:  output/analysis/chord_sequences.csv
-Writes: output/analysis/chord_ngrams.csv
+Reads:  phase1_recommendation/data/output/analysis/chord_sequences.csv
+Writes: phase1_recommendation/data/output/analysis/chord_ngrams.csv
 
 Usage:
-    python -m scripts.analysis.mine_ngrams
+    python -m phase1_recommendation.scripts.analysis.mine_ngrams
 """
 from phase1_recommendation.paths import repo_path
 import csv

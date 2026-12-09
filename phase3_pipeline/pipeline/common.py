@@ -127,6 +127,10 @@ def load_songs(manifest):
     for row in rows:
         if not isinstance(row, dict):
             raise StageError("Every manifest entry must be a mapping")
+        if row.get("audio_file") and not row.get("audio_path"):
+            # Library songs name only the MP3; its folder comes from paths.toml (liked_audio).
+            from phase1_recommendation.paths import repo_path
+            row["audio_path"] = str(repo_path("liked_audio", row["audio_file"]))
         for key in ("id", "audio_path", "artist", "title"):
             if not isinstance(row.get(key), str) or not row[key].strip():
                 raise StageError(f"Manifest entry requires nonempty {key}")

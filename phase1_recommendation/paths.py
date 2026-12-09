@@ -1,4 +1,4 @@
-"""Repository paths: the one loader for /paths.toml and /meta/path_map.json.
+"""Repository paths: the one loader for /paths.toml and the reorganisation path map.
 
 Every phase imports locations from here (`from phase1_recommendation.paths import ROOT, repo_path`)
 instead of hard-coding them. Phase 1 holds it because every later phase may import from it.
@@ -36,27 +36,61 @@ def repo_path(key, *parts):
     return (base if base.is_absolute() else ROOT / base).joinpath(*parts)
 
 
-@lru_cache(maxsize=None)
-def _moves():
-    data = json.loads(repo_path('path_map').read_text(encoding='utf-8'))
-    pairs = [(m['old'], m['new']) for m in data['moves']]
-    # Paths that deliberately stayed (e.g. docs/audio/ under the moved docs/) map to themselves.
-    pairs += [(u['path'], u['path']) for u in data['unchanged']]
+def _pass_pairs(record):
+    pairs = [(m['old'], m['new']) for m in record['moves']]
+    # Paths that deliberately stayed (e.g. docs/audio/ in the first pass) map to themselves.
+    pairs += [(u['path'], u['path']) for u in record['unchanged']]
     return sorted(pairs, key=lambda m: -len(m[0]))
 
 
-def remap(old):
-    """Map a pre-reorg repo-relative path (as recorded in snapshots before 2026-12-08) to today's."""
-    old = str(old).replace('\\', '/')
-    for before, after in _moves():
+@lru_cache(maxsize=None)
+def _passes():
+    """The reorganisations in order: 2026-12-08 (top-level moves/unchanged), then 2026-12-09."""
+    data = json.loads(repo_path('path_map').read_text(encoding='utf-8'))
+    return [_pass_pairs(data), _pass_pairs(data['second_pass'])]
+
+
+def _apply(path, pairs, forward=True):
+    for before, after in (pairs if forward else sorted(pairs, key=lambda m: -len(m[1]))):
+        if not forward:
+            before, after = after, before
         if before.endswith('/'):
-            if old.startswith(before):
-                return after + old[len(before):]
-            if old == before[:-1]:  # the folder itself, named without a trailing slash
+            if path.startswith(before):
+                return after + path[len(before):]
+            if path == before[:-1]:  # the folder itself, named without a trailing slash
                 return after[:-1]
-        elif old == before:
+        elif path == before:
             return after
+    return path
+
+
+def remap(old):
+    """Map a pre-reorg repo-relative path (as recorded in snapshots before 2026-12-08) to today's.
+
+    Both reorganisations apply in order, so a name recorded before 2026-12-08 resolves to its
+    current location. Use remap_since_first() for names recorded between the two passes.
+    """
+    old = str(old).replace('\\', '/')
+    for pairs in _passes():
+        old = _apply(old, pairs)
     return old
+
+
+def remap_since_first(path):
+    """Map a repo-relative path recorded between the 2026-12-08 and 2026-12-09 passes to today's."""
+    return _apply(str(path).replace('\\', '/'), _passes()[1])
+
+
+def current_path(recorded):
+    """Today's absolute Path for an absolute path recorded under the repository root before the
+    reorganisations (e.g. tuning.json source_audio_path '/mnt/d/.../liked-audio/x.mp3').
+    A path outside the repository is returned unchanged."""
+    recorded = Path(recorded)
+    try:
+        rel = recorded.relative_to(ROOT)
+    except ValueError:
+        return recorded
+    return ROOT / remap(rel.as_posix())
 
 
 def link_from(from_file, key, *parts):
@@ -79,12 +113,6 @@ def rel_path(key, *parts):
 def unremap(new):
     """Inverse of remap(): today's repo-relative path -> its pre-2026-12-08 name."""
     new = str(new).replace('\\', '/')
-    for before, after in sorted(_moves(), key=lambda m: -len(m[1])):
-        if after.endswith('/'):
-            if new.startswith(after):
-                return before + new[len(after):]
-            if new == after[:-1]:
-                return before[:-1]
-        elif new == after:
-            return before
+    for pairs in reversed(_passes()):
+        new = _apply(new, pairs, forward=False)
     return new

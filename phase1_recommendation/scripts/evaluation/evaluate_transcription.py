@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Score merged/<song>.mid against hand-labeled ground truth in
+Score phase1_recommendation/data/merged/<song>.mid against hand-labeled ground truth in
 ground_truth/<song_name>/{other,bass,drums}.csv, using mir_eval's onset and
 note-transcription metrics, broken down per stem so you can see which
 transcription stage (Basic Pitch for other/bass, ADTLib for drums) is the
@@ -69,7 +69,7 @@ def load_sample_songs():
 
 def get_estimated_notes(song_name: str, stem: str):
     """(onsets, intervals[n,2], pitches_midi) for the `stem`-named instrument
-    track in merged/<song>.mid, or None if that track/file isn't there."""
+    track in phase1_recommendation/data/merged/<song>.mid, or None if that track/file isn't there."""
     merged_path = MERGED_ROOT / f"{song_name}.mid"
     if not merged_path.exists():
         return None
@@ -95,7 +95,7 @@ def score_stem(song_name: str, stem: str, onset_window: float, pitch_tolerance: 
 
     est = get_estimated_notes(song_name, stem)
     if est is None:
-        return {"error": f"no '{stem}' track in merged/{song_name}.mid"}
+        return {"error": f"no '{stem}' track in {song_name}.mid under paths.toml merged"}
     est_onsets, est_intervals, est_pitches_midi = est
 
     result = {"n_gt_onsets": len(gt_rows), "n_est_onsets": len(est_onsets)}

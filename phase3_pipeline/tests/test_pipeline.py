@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from phase1_recommendation.paths import rel_path
 from phase3_pipeline.pipeline.beats import build_grid, compare_bar_grids, grid_steps, regularize_grid
 from phase3_pipeline.pipeline.common import Note, StageError, ModelUnavailable, read, save
 from phase3_pipeline.pipeline.genius import normalize_header, parse_html, fetch as genius_fetch
@@ -107,13 +108,14 @@ class GeniusTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             html = '<div data-lyrics-container="true">[Verse]<br>Text</div>'
             root = Path(folder)
-            data = root / "data" / "genius_html"
+            data = root / rel_path("genius_cache", "genius_html")
             data.mkdir(parents=True)
             original_cwd = Path.cwd()
             try:
                 import os
                 os.chdir(root)
                 with patch.dict("os.environ", {"GENIUS_ACCESS_TOKEN": "test-token"}), \
+                     patch("phase3_pipeline.pipeline.genius.ROOT", root), \
                      patch("phase3_pipeline.pipeline.genius._api_url", side_effect=[
                          "https://genius.com/First-lyrics", "https://genius.com/Second-lyrics"]), \
                      patch("phase3_pipeline.pipeline.genius._request_page", return_value=html) as get:

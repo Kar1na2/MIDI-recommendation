@@ -1,11 +1,11 @@
 """Separate downloaded instrumental files into bass, drums, and other stems.
 
-Outputs stay under instrumentals/stems and are never mixed with the original
+Outputs stay under audio/separated/instrumentals (paths.toml instrumental_stems) and are never mixed with the original
 song corpus. Demucs' vocal residual is intentionally not published.
 """
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import argparse
 import json
 import shutil
@@ -33,7 +33,7 @@ def finalize(track, produced):
     if not all((produced / f"{part}.wav").is_file() for part in (*PARTS, "vocals")):
         raise RuntimeError("Demucs returned without the complete four-stem output")
 
-    target = LIBRARY / "stems" / track["track_id"]
+    target = repo_path('instrumental_stems', track["track_id"])
     target.mkdir(parents=True, exist_ok=True)
     assets = []
     source_duration = float(track["duration"] or 0)
@@ -65,14 +65,14 @@ def finalize(track, produced):
 
 
 def separate_batch(tracks, device):
-    work = LIBRARY / ".partial" / "separation"
+    work = repo_path('instrumental_stems', ".partial", "separation")
     for track in tracks:
         produced = work / MODEL / track["track_id"]
         if produced.exists():
             shutil.rmtree(produced)
     work.mkdir(parents=True, exist_ok=True)
     command = [sys.executable, "-m", "demucs", "-n", MODEL, "-d", device,
-               "-o", str(work), *(str(ROOT / track["mp3_path"]) for track in tracks)]
+               "-o", str(work), *(str(ROOT / remap(track["mp3_path"])) for track in tracks)]
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError((result.stderr or result.stdout or "Demucs failed")[-2500:])
@@ -102,7 +102,7 @@ def main():
         with db_connect() as db:
             rows = db.execute("SELECT track_id,part,path FROM assets WHERE part IN ('bass','drums','other') ORDER BY track_id,part").fetchall()
             for row in rows:
-                wav = ROOT / row["path"]
+                wav = ROOT / remap(row["path"])
                 temporary = wav.with_name("." + wav.stem + ".preview.wav")
                 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-ar", "22050", "-ac", "1", "-c:a", "pcm_s16le", str(temporary)], check=True)
                 info = sf.info(temporary)
@@ -152,8 +152,8 @@ def main():
                     print(f"Batch failed ({type(batch_error).__name__}); retrying its {len(batch)} song(s) individually", flush=True)
                     for track in batch:
                         try:
-                            source = ROOT / track["mp3_path"]
-                            work = LIBRARY / ".partial" / "separation"
+                            source = ROOT / remap(track["mp3_path"])
+                            work = repo_path('instrumental_stems', ".partial", "separation")
                             work.mkdir(parents=True, exist_ok=True)
                             result = subprocess.run([sys.executable, "-m", "demucs", "-n", MODEL, "-d", device,
                                                      "-o", str(work), str(source)], capture_output=True, text=True)

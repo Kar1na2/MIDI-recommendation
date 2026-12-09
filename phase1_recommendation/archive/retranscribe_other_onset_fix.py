@@ -4,7 +4,7 @@ One-off Stage 3 script for the "other" onset-threshold fix (see
 transcribe_harmonic.py's STEM_THRESHOLDS / DEFAULT_ONSET_THRESHOLD comment
 for the diagnosis). Re-transcribes the "other" stem ONLY, for every song
 under stems/, using the new onset_threshold=0.45 (STEM_THRESHOLDS["other"]),
-overwriting midi/<song_name>/other.mid.
+overwriting phase1_recommendation/data/midi/<song_name>/other.mid.
 
 Does NOT touch bass.mid or drums.mid - those keep whatever thresholds/output
 they already have.
@@ -23,16 +23,16 @@ just a note-count comparison) - a note count can coincidentally match while
 individual notes differ.
 
 Resumable: a song already recorded in the results CSV from a previous run of
-THIS script is skipped (distinct from the normal midi/<song>/other.mid
+THIS script is skipped (distinct from the normal phase1_recommendation/data/midi/<song>/other.mid
 existence check, which would look "done" even for the pre-fix version).
 Failures are logged to midi/_failures_harmonic.log (same log
 transcribe_harmonic.py uses, since it's the same underlying failure mode).
 
 Usage (from the repo root):
-    python3 -m scripts.transcription.retranscribe_other_onset_fix                    # everything
-    python3 -m scripts.transcription.retranscribe_other_onset_fix --limit 3          # smoke test
-    python3 -m scripts.transcription.retranscribe_other_onset_fix --dry-run          # list only
-    python3 -m scripts.transcription.retranscribe_other_onset_fix --retry-failed     # clear harmonic failure log entries for 'other' and retry
+    python3 -m phase1_recommendation.scripts.transcription.retranscribe_other_onset_fix                    # everything
+    python3 -m phase1_recommendation.scripts.transcription.retranscribe_other_onset_fix --limit 3          # smoke test
+    python3 -m phase1_recommendation.scripts.transcription.retranscribe_other_onset_fix --dry-run          # list only
+    python3 -m phase1_recommendation.scripts.transcription.retranscribe_other_onset_fix --retry-failed     # clear harmonic failure log entries for 'other' and retry
 """
 import argparse
 import csv

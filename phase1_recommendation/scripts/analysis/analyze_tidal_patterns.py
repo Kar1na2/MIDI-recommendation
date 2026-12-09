@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Explore cycle-grid repetition and cross-song patterns across MIDI stems.
 
-Reads merged/<song>.mid and writes only to output/analysis/tidal_patterns/.
+Reads phase1_recommendation/data/merged/<song>.mid and writes only to phase1_recommendation/data/output/analysis/tidal_patterns/.
 For each of the 7 non-empty stem combinations, records a zlib compression
 ratio and mines transposition-invariant two-bar fingerprints on a 16th-note
 grid. The fingerprints preserve stem identity and onset; melodic pitches are
@@ -10,7 +10,7 @@ class. Tempo is estimated from the MIDI note onsets and normalized to 60-180
 BPM (half-time correction above that range). This is an exploratory metric,
 not a verified transcription-accuracy score.
 
-Run: python -m scripts.analysis.analyze_tidal_patterns
+Run: python -m phase1_recommendation.scripts.analysis.analyze_tidal_patterns
 """
 from __future__ import annotations
 

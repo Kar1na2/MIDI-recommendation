@@ -3,7 +3,7 @@
 Phase 3B step: Smith-Waterman local alignment of retained candidate pairs of
 songs' melodic-interval sequences, using the
 calibration validated in scripts/analysis/validate_note_alignment_sample.py
-(see output/analysis/NOTE_ANALYSIS_DESIGN.md for the full design history).
+(see phase1_recommendation/data/output/analysis/NOTE_ANALYSIS_DESIGN.md for the full design history).
 
 Two deliberate departures from Phase 3A's scripts/analysis/run_alignment.py,
 both justified in the design doc rather than assumed:
@@ -45,17 +45,17 @@ For the expanded liked-library run, build_alignment_candidates supplies the
 same kind of seed-and-extend shortlist that the earlier design identified as
 the next scale step. --all-pairs remains available for historical reproduction.
 
-Reads:  output/analysis/note_sequences.csv
-Writes: output/analysis/note_similarity_matrix.csv (streamed, flushed after
+Reads:  phase1_recommendation/data/output/analysis/note_sequences.csv
+Writes: phase1_recommendation/data/output/analysis/note_similarity_matrix.csv (streamed, flushed after
         every row; rerun overwrites, no resume/skip - same convention as
         Phase 3A's run_alignment.py)
 
 Usage:
-    python -m scripts.analysis.run_note_alignment --dry-run
-    python -m scripts.analysis.run_note_alignment --limit 20     # smoke test
-    python -m scripts.analysis.run_note_alignment --workers 8    # parallel full run
-    python -m scripts.analysis.run_note_alignment                # full corpus
-    python -m scripts.analysis.run_note_alignment --all-pairs   # historical quadratic run
+    python -m phase1_recommendation.scripts.analysis.run_note_alignment --dry-run
+    python -m phase1_recommendation.scripts.analysis.run_note_alignment --limit 20     # smoke test
+    python -m phase1_recommendation.scripts.analysis.run_note_alignment --workers 8    # parallel full run
+    python -m phase1_recommendation.scripts.analysis.run_note_alignment                # full corpus
+    python -m phase1_recommendation.scripts.analysis.run_note_alignment --all-pairs   # historical quadratic run
 """
 from phase1_recommendation.paths import repo_path
 import argparse

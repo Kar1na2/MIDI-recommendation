@@ -5,11 +5,13 @@ import subprocess
 import sys
 import tempfile
 
+from phase1_recommendation.paths import repo_path
 from ..common import ModelUnavailable, Note
 
 
 class YourMT3Backend:
-    def __init__(self, device="cpu", python=None, root="output/amt/yourmt3"):
+    def __init__(self, device="cpu", python=None, root=None):
+        root = repo_path('amt_output', 'yourmt3') if root is None else root  # paths.toml amt_output
         self.device, self.python, self.root = device, python or sys.executable, str(Path(root).resolve())
         self.warnings = []
 

@@ -3,7 +3,7 @@
 Before/after consistency check for correct_notes.py's stuck_pitch
 auto-correction: re-runs the same chord-tone tagging logic tag_chord_tones.py
 used on merged/ (chord_tone / non_chord_tone / no_chord_data, by Chordino
-segment pitch-class membership), but against corrected/<song>.mid's "other"
+segment pitch-class membership), but against phase1_recommendation/data/corrected/<song>.mid's "other"
 track instead - then compares the two tag distributions, per song and
 corpus-wide.
 
@@ -12,7 +12,7 @@ ground_truth/ or ground_truth_anchor/). It's a consistency check that the
 correction actually did what it was supposed to: move notes that were
 non_chord_tone against the Chordino read into chord tones. The retagging
 here is fully independent of correct_notes.py's own bookkeeping - it
-re-derives chord-segment membership from chords/<song>/other_chordnotes.csv
+re-derives chord-segment membership from phase1_recommendation/data/chords/<song>/other_chordnotes.csv
 from scratch, rather than trusting the changelog's recorded
 chord_segment_pitchclasses column - so a passing result here is a real
 second opinion, not a restatement of what the correction script already
@@ -21,27 +21,27 @@ non_chord_tone rate should be very low but is not automatically zero - see
 "skipped_pitch_collision" in correct_notes.py, and note that correct_notes.py
 only ever auto-corrects the narrow stuck_pitch pattern - every other
 non_chord_tone note is deliberately left as-is, sent to
-corrected/<song>_proposals.csv for human review instead of being corrected
+phase1_recommendation/data/corrected/<song>_proposals.csv for human review instead of being corrected
 here.)
 
 Two phases:
 
-1. Retagging: for every song with a corrected/<song>.mid (i.e. it had >=1
-   correction applied - a song with zero corrections has no corrected/<song>.mid
+1. Retagging: for every song with a phase1_recommendation/data/corrected/<song>.mid (i.e. it had >=1
+   correction applied - a song with zero corrections has no phase1_recommendation/data/corrected/<song>.mid
    at all, and trivially has identical before/after stats), calls
-   tag_chord_tones.tag_one() against corrected/<song>.mid instead of
-   merged/<song>.mid, writing corrected/<song>_note_tags.csv (a sidecar next
-   to corrected/<song>.mid and _changelog.csv, parallel to how
-   chords/<song>/other_note_tags.csv sits next to other_chordnotes.csv).
+   tag_chord_tones.tag_one() against phase1_recommendation/data/corrected/<song>.mid instead of
+   phase1_recommendation/data/merged/<song>.mid, writing phase1_recommendation/data/corrected/<song>_note_tags.csv (a sidecar next
+   to phase1_recommendation/data/corrected/<song>.mid and _changelog.csv, parallel to how
+   phase1_recommendation/data/chords/<song>/other_note_tags.csv sits next to other_chordnotes.csv).
    Resumable like the rest of the pipeline: skipped if that file is already
-   newer than both corrected/<song>.mid and the chordnotes CSV. Failures go
-   to corrected/_before_after_failures.log.
+   newer than both phase1_recommendation/data/corrected/<song>.mid and the chordnotes CSV. Failures go
+   to phase1_recommendation/data/corrected/_before_after_failures.log.
 
-2. Comparison: reads chords/<song>/other_note_tags.csv ("before") and
-   corrected/<song>_note_tags.csv if it exists, else the same "before" file
+2. Comparison: reads phase1_recommendation/data/chords/<song>/other_note_tags.csv ("before") and
+   phase1_recommendation/data/corrected/<song>_note_tags.csv if it exists, else the same "before" file
    again for a zero-correction song ("after"), computes the chord_tone /
    non_chord_tone / no_chord_data rate for each, and writes one row per song
-   plus corpus-wide totals to corrected/_before_after_comparison.csv.
+   plus corpus-wide totals to phase1_recommendation/data/corrected/_before_after_comparison.csv.
 
    Any song whose AFTER non_chord_tone rate is still above --watch-threshold
    (default 15%) is flagged "watch", and above --high-threshold (default
@@ -72,7 +72,7 @@ MERGED_ROOT = repo_path('merged')
 CHORDS_ROOT = repo_path('chords')
 CORRECTED_ROOT = repo_path('corrected')
 CHANGELOG_SUFFIX = "_changelog.csv"
-AFTER_TAGS_SUFFIX = "_note_tags.csv"  # corrected/<song>_note_tags.csv
+AFTER_TAGS_SUFFIX = "_note_tags.csv"  # phase1_recommendation/data/corrected/<song>_note_tags.csv
 
 FAILURE_LOG = CORRECTED_ROOT / "_before_after_failures.log"
 COMPARISON_CSV = CORRECTED_ROOT / "_before_after_comparison.csv"
@@ -125,9 +125,9 @@ def failed_songs() -> set:
 
 def retag_jobs(songs: list):
     """(song_name, corrected_path, chordnotes_path, after_tags_path) for
-    every song that HAS a corrected/<song>.mid (i.e. >=1 correction was
+    every song that HAS a phase1_recommendation/data/corrected/<song>.mid (i.e. >=1 correction was
     applied) and whose after-tags file is missing or stale. A song with no
-    corrected/<song>.mid needs no retagging - its after stats are identical
+    phase1_recommendation/data/corrected/<song>.mid needs no retagging - its after stats are identical
     to its before stats by definition (nothing was written to correct it)."""
     jobs = []
     for song_name in songs:
@@ -296,12 +296,12 @@ def main():
 
     songs = eligible_songs()
     if not songs:
-        print("No eligible songs found (need merged/<song>.mid, chords/<song>/other_note_tags.csv, "
-              "chords/<song>/other_chordnotes.csv, and corrected/<song>_changelog.csv). "
+        print("No eligible songs found (need phase1_recommendation/data/merged/<song>.mid, phase1_recommendation/data/chords/<song>/other_note_tags.csv, "
+              "phase1_recommendation/data/chords/<song>/other_chordnotes.csv, and phase1_recommendation/data/corrected/<song>_changelog.csv). "
               "Run tag_chord_tones.py and correct_notes.py first.")
         return
 
-    # --- Phase 1: retag corrected/<song>.mid for every song that has one ---
+    # --- Phase 1: retag phase1_recommendation/data/corrected/<song>.mid for every song that has one ---
     jobs = retag_jobs(songs)
     print(f"{len(songs)} eligible song(s), {len(jobs)} need retagging"
           + (" [DRY RUN]" if args.dry_run else "") + ".")

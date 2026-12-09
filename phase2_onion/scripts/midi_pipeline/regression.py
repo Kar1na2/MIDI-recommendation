@@ -40,7 +40,7 @@ def main():
             save(args.output / "results.json", results)
     else:
         original = repo_path('liked_audio') / f"Silo - meaningful love - instrumental [{TRACK_ID}].mp3"
-        stem_root = repo_path('instrumentals', 'stems') / TRACK_ID
+        stem_root = repo_path('instrumental_stems', TRACK_ID)
         # Compare every stem; do not infer that Other owns every pitched note.
         cases = [(original, "original-mix", "none", 0., 24.)]
         cases += [(stem_root / f"{stem}.wav", f"dedicated-{stem}",

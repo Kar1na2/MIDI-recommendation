@@ -14,18 +14,18 @@ that publishes the soundsoftware.ac.uk downloads) and calls it directly from
 Python via the `vamp` PyPI package (a thin ctypes host for Vamp plugins) -
 same underlying plugin, same `chordnotes` output, no `sonic-annotator`
 binary or system package involved. This mirrors the existing
-`tools/adtlib-env` precedent in this repo (built ADTLib's TF1.15/Python 3.7
+`phase1_recommendation/tools/adtlib-env` precedent in this repo (built ADTLib's TF1.15/Python 3.7
 stack from source rather than fight a broken PyPI/apt path).
 
 Both `vamp-plugin-sdk/` (cloned source + CMake build dir) and
 `nnls-chroma/` (cloned source) under this directory, plus the compiled
-`tools/vamp-plugins/nnls-chroma.so` one level up, are gitignored - rebuild
+`phase1_recommendation/tools/vamp-plugins/nnls-chroma.so` one level up, are gitignored - rebuild
 with the steps below if this ever needs to be reproduced elsewhere.
 
 ## Rebuild steps
 
 ```bash
-cd tools/vamp-build
+cd phase1_recommendation/tools/vamp-build
 
 # 1. vamp-plugin-sdk: just need the static libs (vamp-sdk, vamp-hostsdk),
 #    not the example plugins/hosts/RDF generator. Note: its CMakeLists.txt
@@ -62,14 +62,14 @@ cp vamp-build/nnls-chroma/nnls-chroma.so vamp-plugins/
 ## Verifying
 
 ```bash
-cd ../..   # project root
-VAMP_PATH="$(pwd)/tools/vamp-plugins" uv run python3 -c "
+cd ../../..   # project root
+VAMP_PATH="$(pwd)/phase1_recommendation/tools/vamp-plugins" uv run python3 -c "
 import vamp
 print(vamp.list_plugins())              # expect nnls-chroma:chordino among these
 print(vamp.get_outputs_of('nnls-chroma:chordino'))  # expect 'chordnotes' among these
 "
 ```
 
-`extract_chords.py` sets `VAMP_PATH` itself (pointing at `tools/vamp-plugins/`
+`extract_chords.py` sets `VAMP_PATH` itself (pointing at `phase1_recommendation/tools/vamp-plugins/`
 relative to its own location), so no manual env var is needed for normal use -
 this is just for checking the build worked.

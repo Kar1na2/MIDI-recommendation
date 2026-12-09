@@ -158,7 +158,7 @@ def import_csv_table(db: sqlite3.Connection, table: str, path: Path, converters)
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--songs", type=Path, default=repo_path('liked_songs_json'))
-    parser.add_argument("--manifest", type=Path, default=repo_path('liked_audio', 'download_manifest.json'))
+    parser.add_argument("--manifest", type=Path, default=repo_path('download_records', 'download_manifest.json'))
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     args = parser.parse_args()
 

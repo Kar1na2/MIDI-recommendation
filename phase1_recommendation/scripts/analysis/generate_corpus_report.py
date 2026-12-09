@@ -60,7 +60,7 @@ def main() -> None:
     chord_pairs = rows(repo_path('legacy_output', 'analysis/chord_similarity_matrix.csv'))
     note_pairs = rows(repo_path('legacy_output', 'analysis/note_similarity_matrix.csv'))
     metadata_path = repo_path('liked_songs_json')
-    manifest_path = repo_path('liked_audio', 'download_manifest.json')
+    manifest_path = repo_path('download_records', 'download_manifest.json')
     liked_tracks = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else []
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     download_status = Counter(record.get("status", "unresolved") for record in manifest.values())

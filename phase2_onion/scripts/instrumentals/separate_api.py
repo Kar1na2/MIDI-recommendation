@@ -4,7 +4,7 @@ The model is loaded once; only compact preview WAVs are written to disk.
 """
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import argparse
 import sqlite3
 import time
@@ -26,7 +26,7 @@ def connect():
 
 
 def separate_one(track, separator):
-    original, separated = separator.separate_audio_file(ROOT / track["mp3_path"])
+    original, separated = separator.separate_audio_file(ROOT / remap(track["mp3_path"]))
     source_sr = int(separator.samplerate)
     duration = original.shape[-1] / source_sr
     if abs(duration - float(track["duration"])) > 0.25:
@@ -36,7 +36,7 @@ def separate_one(track, separator):
     mono_stems = {part: separated[part].detach().cpu().numpy().mean(axis=0) for part in STEMS}
     largest_peak = max(float(np.max(np.abs(wave))) for wave in mono_stems.values())
     scale = min(1.0, 0.99 / max(largest_peak, 1e-8))
-    target = repo_path('instrumentals', 'stems') / track["track_id"]
+    target = repo_path('instrumental_stems', track["track_id"])
     target.mkdir(parents=True, exist_ok=True)
     assets = []
     for part in STEMS:
@@ -65,7 +65,7 @@ def reuse_identical_audio(track):
         candidates = db.execute("SELECT track_id FROM tracks WHERE sha256=? AND track_id!=? AND status IN ('separated','ready') ORDER BY track_id", (track["sha256"], track["track_id"])).fetchall()
         for candidate in candidates:
             rows = db.execute("SELECT part,path,duration,bytes FROM assets WHERE track_id=? AND part IN ('bass','drums','other')", (candidate["track_id"],)).fetchall()
-            if len(rows) != 3 or not all((ROOT / row["path"]).is_file() and abs(float(row["duration"]) - float(track["duration"])) <= 0.25 for row in rows):
+            if len(rows) != 3 or not all((ROOT / remap(row["path"])).is_file() and abs(float(row["duration"]) - float(track["duration"])) <= 0.25 for row in rows):
                 continue
             db.executemany("INSERT INTO assets(track_id,part,path,duration,bytes) VALUES(?,?,?,?,?) ON CONFLICT(track_id,part) DO UPDATE SET path=excluded.path,duration=excluded.duration,bytes=excluded.bytes",
                            [(track["track_id"], row["part"], row["path"], row["duration"], row["bytes"]) for row in rows])

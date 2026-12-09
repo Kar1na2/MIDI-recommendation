@@ -1,7 +1,7 @@
 """Resolve instrumental recordings for the saved Spotify library into a separate database.
 
-python -m scripts.instrumentals.ingest --pinned-only --download
-python -m scripts.instrumentals.ingest --workers 4 --download
+python -m phase2_onion.scripts.instrumentals.ingest --pinned-only --download
+python -m phase2_onion.scripts.instrumentals.ingest --workers 4 --download
 No original mix is silently substituted for a missing instrumental.
 """
 from __future__ import annotations
@@ -125,16 +125,16 @@ def resolve(song, override, download, cached=None, search_count=20):
             url="https://www.youtube.com/watch?v="+entry["id"]
             result.update(status="source_found",source_url=url,source_title=entry.get("title"),match_score=round(score,4),candidates_json=json.dumps(choices,ensure_ascii=False),reason=None)
         if not download: return result
-        final=LIBRARY/"audio"/(key+".mp3")
+        final=repo_path('instrumental_audio', key+".mp3")
         final.parent.mkdir(parents=True,exist_ok=True)
         # Successful records are skipped in main. A fresh attempt always replaces
         # its MP3 only after download succeeds, so a changed source can never
         # inherit bytes from an earlier rejected match.
         opts=ydl_options()
-        opts.update({"format":"bestaudio/best","outtmpl":str(LIBRARY/".partial"/key/"source.%(ext)s"),
+        opts.update({"format":"bestaudio/best","outtmpl":str(repo_path('instrumental_audio', ".partial", key, "source.%(ext)s")),
                      "postprocessors":[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"192"}]})
         with yt_dlp.YoutubeDL(opts) as ydl: ydl.download([url])
-        partial=LIBRARY/".partial"/key/"source.mp3"
+        partial=repo_path('instrumental_audio', ".partial", key, "source.mp3")
         if not partial.is_file(): raise RuntimeError("Downloader returned without an MP3 file")
         partial.replace(final)
         duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(final)],text=True).strip())

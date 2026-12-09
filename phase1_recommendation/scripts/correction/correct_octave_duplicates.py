@@ -42,18 +42,18 @@ pattern, so there's no equally-confident automatic fix for it yet - left
 as-is for now, flagged as a follow-up needing its own investigation).
 
 Track identification, per-song safety assertion that no other track was
-touched, and the corrected/<song>.mid / failure-log conventions all mirror
+touched, and the phase1_recommendation/data/corrected/<song>.mid / failure-log conventions all mirror
 correct_notes.py directly (see that file's docstring) - this is the same
 kind of narrow, explicit, auditable pass, just a different pattern.
 
-Reads corrected/<song>.mid if correct_notes.py already produced one for
-this song (chaining on top of its stuck-pitch fixes), else merged/<song>.mid
+Reads phase1_recommendation/data/corrected/<song>.mid if correct_notes.py already produced one for
+this song (chaining on top of its stuck-pitch fixes), else phase1_recommendation/data/merged/<song>.mid
 - same fallback export_note_events.py already uses. Always (re)writes
-corrected/<song>.mid if >=1 duplicate was removed, whichever of the two it
+phase1_recommendation/data/corrected/<song>.mid if >=1 duplicate was removed, whichever of the two it
 read from.
 
 Output per song:
-    corrected/<song>.mid                        - only (re)written if >=1
+    phase1_recommendation/data/corrected/<song>.mid                        - only (re)written if >=1
                                                     octave-duplicate was
                                                     actually removed; every
                                                     other track passes
@@ -69,7 +69,7 @@ Output per song:
                                                     doesn't need a
                                                     was_corrected flag the
                                                     way a *moved* note does.
-    corrected/<song>_octave_duplicate_log.csv   - always written (even
+    phase1_recommendation/data/corrected/<song>_octave_duplicate_log.csv   - always written (even
                                                     empty/header-only):
                                                     removed_onset,
                                                     removed_pitch,
@@ -80,7 +80,7 @@ Output per song:
                                                     octaves_apart. Pure audit
                                                     trail, not read by any
                                                     later pipeline stage.
-    corrected/_correct_octave_duplicates_review_candidates.csv
+    phase1_recommendation/data/corrected/_correct_octave_duplicates_review_candidates.csv
                                                  - always written: exact-
                                                     octave-multiple pairs
                                                     that were NOT auto-
@@ -92,7 +92,7 @@ Output per song:
                                                     only, same spirit as
                                                     correct_notes.py's
                                                     _proposals.csv.
-    corrected/_correct_octave_duplicates_failures.log
+    phase1_recommendation/data/corrected/_correct_octave_duplicates_failures.log
                                                  - one line per skipped song.
 
 Usage (from the repo root; ARGS is forwarded as CLI flags):
@@ -304,12 +304,12 @@ def main():
 
     songs = collect_songs()
     if not songs:
-        print(f"No merged/*.mid found under {MERGED_ROOT}/.")
+        print(f"No phase1_recommendation/data/merged/*.mid found under {MERGED_ROOT}/.")
         return
     if args.song:
         songs = [s for s in songs if s == args.song]
         if not songs:
-            print(f"ERROR: no merged/{args.song}.mid found.", file=sys.stderr)
+            print(f"ERROR: no {MERGED_ROOT / (args.song + '.mid')} found.", file=sys.stderr)
             sys.exit(1)
     if args.limit:
         songs = songs[:args.limit]

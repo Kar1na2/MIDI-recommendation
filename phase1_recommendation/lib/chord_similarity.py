@@ -5,7 +5,7 @@ Chord-specific substitution scoring for the generic alignment engine
 it is intentionally kept separate from sequence_alignment.py so that module
 stays alphabet-agnostic for Phase 3B reuse.
 
-See output/analysis/CHORD_ANALYSIS_DESIGN.md section 4 for the full
+See phase1_recommendation/data/output/analysis/CHORD_ANALYSIS_DESIGN.md section 4 for the full
 rationale and the numbers behind the constants below. Short version:
 
 - Two canonical chords (forte_class strings, e.g. "3-11B") are compared by
@@ -36,7 +36,7 @@ other - the corpus-frequency-weighted EXPECTED Jaccard overlap between two
 0.5. A local-alignment score function needs the expected score of a random
 pairing to be negative (the same requirement behind e.g. BLOSUM matrices in
 bioinformatics) or the DP has no incentive to stop extending. CORPUS_MEAN_JACCARD
-below is that measured constant (from output/analysis/chord_sequences.csv,
+below is that measured constant (from phase1_recommendation/data/output/analysis/chord_sequences.csv,
 computed once - see scripts/analysis/validate_alignment_sample.py's
 calibration check - and then fixed here rather than recomputed at import
 time, so this module stays import-safe and reusable without a live corpus
@@ -111,7 +111,7 @@ def chord_substitution_score(forte_class_a: str, forte_class_b: str) -> float:
 # and deliberately lives here, not in sequence_alignment.py.
 ROOT_BONUS = 3.0             # additive bonus when root_pc matches exactly (after transposition)
 CORPUS_ROOT_MATCH_PROB = 0.0856  # P(two independently drawn segments share a root_pc), measured
-                                  # once from output/analysis/chord_sequences.csv (close to the
+                                  # once from phase1_recommendation/data/output/analysis/chord_sequences.csv (close to the
                                   # uniform 1/12 = 0.0833 - root usage is fairly even corpus-wide)
 _ROOT_BIAS_MARGIN = 0.15
 # Correction subtracted from every compound score so E[compound score] under

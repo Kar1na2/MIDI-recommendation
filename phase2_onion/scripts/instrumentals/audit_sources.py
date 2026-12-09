@@ -28,7 +28,7 @@ def main():
                 reason = "The selected source title identifies a substituted cover or arrangement (" + ", ".join(bad) + "). Find a source that preserves the original song's instrumental arrangement."
                 db.execute("UPDATE tracks SET status='source_review_required',reason=? WHERE track_id=?", (reason, row["track_id"]))
                 db.execute("DELETE FROM analysis WHERE track_id=?", (row["track_id"],))
-                output = repo_path('bepop_site', 'data', 'instrumentals/songs') / f"{row['track_id']}.json"
+                output = repo_path('instrumental_layers', 'songs') / f"{row['track_id']}.json"
                 output.unlink(missing_ok=True)
         print(f"{len(flagged)} source(s) flagged; {'applied' if args.apply else 'read-only review'}", flush=True)
 

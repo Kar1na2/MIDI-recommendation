@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 3A step 5: motif-variation extraction. For song pairs whose alignment
-(output/analysis/chord_similarity_matrix.csv) scored above a significance
+(phase1_recommendation/data/output/analysis/chord_similarity_matrix.csv) scored above a significance
 threshold, re-run the alignment to recover the actual matched region -
 which chords lined up, where they diverge - with real timestamps, so a
 human can go listen to the claimed match rather than trust a bare score.
@@ -19,16 +19,16 @@ replaced) permutation measure. --top-n additionally caps how many pairs
 get written (default 30) so the deliverable stays human-reviewable rather
 than dumping every pair that clears the bar.
 
-Reads:  output/analysis/chord_similarity_matrix.csv (must exist - run
+Reads:  phase1_recommendation/data/output/analysis/chord_similarity_matrix.csv (must exist - run
         run_alignment.py first)
-        output/analysis/chord_sequences.csv (for timestamps + original,
+        phase1_recommendation/data/output/analysis/chord_sequences.csv (for timestamps + original,
         unshifted root_pc)
-Writes: output/analysis/chord_motif_variations.csv - one row per aligned
+Writes: phase1_recommendation/data/output/analysis/chord_motif_variations.csv - one row per aligned
         position within each qualifying pair's matched region.
 
 Usage:
-    python -m scripts.analysis.extract_motifs
-    python -m scripts.analysis.extract_motifs --z-threshold 4 --top-n 15
+    python -m phase1_recommendation.scripts.analysis.extract_motifs
+    python -m phase1_recommendation.scripts.analysis.extract_motifs --z-threshold 4 --top-n 15
 """
 from phase1_recommendation.paths import repo_path
 import argparse

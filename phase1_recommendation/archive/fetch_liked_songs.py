@@ -10,8 +10,9 @@ Setup:
        export SPOTIPY_CLIENT_SECRET='your_client_secret'
        export SPOTIPY_REDIRECT_URI='http://127.0.0.1:8888/callback'
 
-Usage:
-  python fetch_liked_songs.py [--output liked_songs.json]
+Usage (from the repository root):
+  python -B -m phase1_recommendation.archive.fetch_liked_songs [--output PATH]
+  (default output: paths.toml liked_songs_json)
 
 On first run, a browser window opens for Spotify login. After that,
 credentials are cached locally in the path passed by --cache-path.
@@ -25,6 +26,8 @@ from pathlib import Path
 
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+
+from phase1_recommendation.paths import repo_path
 
 
 SCOPE = "user-library-read"
@@ -103,8 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description="Fetch Spotify liked songs")
     parser.add_argument(
         "--output", "-o",
-        default="liked_songs.json",
-        help="Output JSON file path (default: liked_songs.json)",
+        default=str(repo_path('liked_songs_json')),
+        help="Output JSON file path (default: paths.toml liked_songs_json)",
     )
     parser.add_argument(
         "--cache-path",

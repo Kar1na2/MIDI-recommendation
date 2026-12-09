@@ -9,15 +9,15 @@ auto-correction before moving on to alignment.
 
 Per note, prints:
     - onset time
-    - original pitch (merged/<song>.mid, read fresh - never mutated here)
-    - corrected pitch (corrected/<song>.mid), or "unchanged" if
+    - original pitch (phase1_recommendation/data/merged/<song>.mid, read fresh - never mutated here)
+    - corrected pitch (phase1_recommendation/data/corrected/<song>.mid), or "unchanged" if
       correct_notes.py didn't touch this note (either it wasn't
       non_chord_tone, or it was left for human review in
-      corrected/<song>_proposals.csv instead)
+      phase1_recommendation/data/corrected/<song>_proposals.csv instead)
     - the active chord segment's pitch classes (from
-      chords/<song>/other_note_tags.csv, tag_chord_tones.py's output)
+      phase1_recommendation/data/chords/<song>/other_note_tags.csv, tag_chord_tones.py's output)
     - the correction type if corrected (currently only stuck_pitch - see
-      correct_notes.py), from corrected/<song>_changelog.csv
+      correct_notes.py), from phase1_recommendation/data/corrected/<song>_changelog.csv
     - whether the pitch actually being used (corrected if corrected, else
       original) is a chord tone - for a corrected note this should ALWAYS
       be true by construction (that's the entire point of the snap); a
@@ -88,7 +88,7 @@ def discover_songs():
 
 
 def load_changelog(song_name: str):
-    """corrected/<song>_changelog.csv -> list of rows with typed fields.
+    """phase1_recommendation/data/corrected/<song>_changelog.csv -> list of rows with typed fields.
     Empty list for a song with no corrections (the file still exists,
     header-only)."""
     path = CORRECTED_ROOT / f"{song_name}{CHANGELOG_SUFFIX}"
@@ -134,7 +134,7 @@ def find_other_instrument(midi, path: Path):
 
 
 def load_corrected_notes(corrected_path: Path, expected_count: int):
-    """corrected/<song>.mid's "other"-track notes, in the same canonical
+    """phase1_recommendation/data/corrected/<song>.mid's "other"-track notes, in the same canonical
     order match_notes_to_tags() uses for merged/ (so index i lines up with
     pairs[i] from that function) - safe because correct_notes.py never
     adds, removes, or reorders notes, only changes pitch in place. Raises
@@ -151,11 +151,11 @@ def load_corrected_notes(corrected_path: Path, expected_count: int):
 
 
 def build_records(song_name: str):
-    """One dict per note in merged/<song>.mid's "other" track, in
+    """One dict per note in phase1_recommendation/data/merged/<song>.mid's "other" track, in
     chronological order, joining: merged/ (original pitch), corrected/
     (corrected pitch, or None if that song had zero corrections and
-    corrected/<song>.mid was never written), the changelog row (if any), and
-    the chord-tone tag/segment from chords/<song>/other_note_tags.csv.
+    phase1_recommendation/data/corrected/<song>.mid was never written), the changelog row (if any), and
+    the chord-tone tag/segment from phase1_recommendation/data/chords/<song>/other_note_tags.csv.
 
     Returns (records, changelog_rows).
     """

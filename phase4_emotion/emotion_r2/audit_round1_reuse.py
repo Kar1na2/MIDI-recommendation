@@ -1,6 +1,6 @@
 """Verify round-one M1/M2 input hashes for the registered sample only."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for file-mode runs
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, current_path, repo_path
 import collections,csv,hashlib,json,sys
 from pathlib import Path
 if sys.executable!='/home/usr/venvs/midi/bin/python': raise RuntimeError('Wrong interpreter')
@@ -23,7 +23,7 @@ for i,song in enumerate(songs,1):
         expected=hashlib.sha256(b+stem_hash.encode()).hexdigest()
         record['m2']='verified' if cached.get('status')=='complete' and cached.get('input_sha256')==expected else 'cache_missing_or_hash_mismatch'
         try:
-            audio=Path(sources[tid]['audio_path']).resolve()
+            audio=current_path(sources[tid]['audio_path']).resolve()
             if not audio.is_relative_to((repo_path('liked_audio')).resolve()) or not audio.is_file():raise FileNotFoundError('registered source audio')
             audio_hash=sha(audio);cached=read(repo_path('emotion', 'scratch/m1')/f'{tid}.json')
             expected=hashlib.sha256(b+stem_hash.encode()+audio_hash.encode()).hexdigest()

@@ -21,7 +21,7 @@ explicit = [
     'phase3_pipeline/analysis_v2/v1_snapshot.json', 'phase3_pipeline/mvp_325/snapshot.json', 'phase3_pipeline/mvp_325/summary.csv',
     'phase4_emotion/emotion/sections.csv', 'phase4_emotion/emotion/validation/trust.json', 'phase4_emotion/emotion/stat_methods.py',
     'phase4_emotion/emotion/aggregate_scores.py', 'phase4_emotion/emotion/audio_frames.py', 'phase4_emotion/emotion/voice_model.py',
-    'meta/REPO_STATE.md', 'phase4_emotion/emotion_r2/round1_reuse_audit.json',
+    'phase4_emotion/REPO_STATE.md', 'phase4_emotion/emotion_r2/round1_reuse_audit.json',
     'phase4_emotion/emotion_r2/voice_gate_validation.json', 'phase4_emotion/emotion_r2/v3_real_smoke.json',
     'phase4_emotion/emotion_r2/language_weighted_summary.json', 'phase4_emotion/emotion_r2/language_revision_audit.json',
     'phase4_emotion/emotion_r2/language.csv', 'phase4_emotion/emotion_r2/genius_word_recovery.json',

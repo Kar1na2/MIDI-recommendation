@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Merge midi/<song_name>/{other,bass,drums}.mid into a single multi-track file
-at merged/<song_name>.mid, one instrument track per source stem.
+Merge phase1_recommendation/data/midi/<song_name>/{other,bass,drums}.mid into a single multi-track file
+at phase1_recommendation/data/merged/<song_name>.mid, one instrument track per source stem.
 
 - "drums" -> is_drum=True, program=0 (GM "Standard Kit" - program numbers on
   the drum channel select a kit, not a melodic instrument, so this is correct,
@@ -15,7 +15,7 @@ Each track is also named after its stem for easy identification.
 A song is merged as soon as at least one of its three stems has been
 transcribed - tracks for stems that aren't transcribed yet are simply left
 out (and reported as "missing" in the summary), not blocked on. Resumable:
-a song is skipped once merged/<song>.mid exists, reflects all 3 stems, and
+a song is skipped once phase1_recommendation/data/merged/<song>.mid exists, reflects all 3 stems, and
 is newer than all of them; a song with fewer than 3 stems available is
 always re-merged (cheap) in case more have landed since the last run.
 
@@ -50,7 +50,7 @@ GM_PROGRAM = {"bass": 33}  # Electric Bass (finger); "drums" is handled separate
 
 
 def collect_jobs():
-    """(song_name, song_dir, [stems present]) for every midi/<song>/ with at least one stem .mid."""
+    """(song_name, song_dir, [stems present]) for every phase1_recommendation/data/midi/<song>/ with at least one stem .mid."""
     jobs = []
     if not MIDI_ROOT.is_dir():
         return jobs
@@ -128,7 +128,7 @@ def main():
     parser.add_argument("--retry-failed", action="store_true",
                          help="Clear the failure log first so previously-failed songs are attempted again")
     parser.add_argument("--check", action="store_true",
-                         help="Skip merging - just re-run the sanity-check summary over existing merged/*.mid files")
+                         help="Skip merging - just re-run the sanity-check summary over existing phase1_recommendation/data/merged/*.mid files")
     args = parser.parse_args()
 
     if args.check:

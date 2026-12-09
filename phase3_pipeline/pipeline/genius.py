@@ -9,6 +9,7 @@ import threading
 import time
 from urllib.parse import urlparse
 
+from phase1_recommendation.paths import ROOT, rel_path
 from .common import StageError, atomic_write_bytes, read, save, fingerprint
 
 
@@ -74,13 +75,13 @@ def parse_html(html):
 
 
 def _manual_paths(song):
-    root = Path("data/genius_html")
+    root = ROOT / rel_path('genius_cache', 'genius_html')
     return [(song.get("genius_url"), root / f"{song['id']}.html", False),
             (song.get("genius_url_romanized"), root / f"{song['id']}.romanized.html", True)]
 
 
 def _cache_path(song, romanized):
-    root = Path("data/genius_html")
+    root = ROOT / rel_path('genius_cache', 'genius_html')
     return root / (f"{song['id']}.romanized.html" if romanized else f"{song['id']}.html")
 
 
@@ -188,7 +189,7 @@ def fetch(song, output, force=False):
     if urlparse(configured).hostname not in {"genius.com", "www.genius.com"}:
         raise StageError("Genius source must use genius.com")
     if not _access_token():
-        path = Path("data/genius_html") / f"{song['id']}.html"
+        path = ROOT / rel_path('genius_cache', 'genius_html', f"{song['id']}.html")
         raise StageError("GENIUS_ACCESS_TOKEN is not set. " + _manual_instruction(configured, path))
     try:
         url = _api_url(song, output)
@@ -197,7 +198,7 @@ def fetch(song, output, force=False):
                          _manual_instruction(configured, _cache_path(song, False))) from error
     if urlparse(url).hostname not in {"genius.com", "www.genius.com"}:
         raise StageError("Genius API returned a URL outside genius.com")
-    denied = Path('data/genius_api/page_denials') / (fingerprint(url) + '.json')
+    denied = ROOT / rel_path('genius_cache', 'genius_api', 'page_denials', fingerprint(url) + '.json')
     if denied.exists():
         raise StageError('Genius page previously returned HTTP 403; no retry. ' +
                          _manual_instruction(url, _cache_path(song, False)))

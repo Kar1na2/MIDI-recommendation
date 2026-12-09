@@ -1,7 +1,7 @@
 from phase1_recommendation.paths import repo_path
 import json,csv,random,hashlib
 from pathlib import Path
-root=repo_path('bepop_site', 'data', 'instrumentals')
+root=repo_path('instrumental_layers')
 songs=sorted((root/'songs').glob('*.json'))
 man=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
 ready=[t for t in man['tracks'] if t['status']=='ready']

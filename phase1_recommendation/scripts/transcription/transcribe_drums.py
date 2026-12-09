@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Transcription stage, Part B: ADTLib over the "drums" Demucs stem, writing
-midi/<song_name>/drums.mid.
+phase1_recommendation/data/midi/<song_name>/drums.mid.
 
 *** Must be run with the isolated ADTLib environment's interpreter: ***
 
-    tools/adtlib-env/bin/python -m scripts.transcription.transcribe_drums [options]
+    phase1_recommendation/tools/adtlib-env/bin/python -m phase1_recommendation.scripts.transcription.transcribe_drums [options]
 
 (the `make transcribe-drums` target below does this for you)
 
@@ -14,21 +14,21 @@ the graph-mode `tensorflow.contrib` API, deleted in TF 2.0) and on an
 unmaintained `madmom` (last PyPI release Nov 2018 - needs numpy<1.19, and
 breaks on Python >=3.10 where `collections.MutableSequence` etc. were
 removed). Both are incompatible with the main project's Python 3.11 /
-torch / demucs / basic-pitch stack. tools/adtlib-env/ is a from-source
+torch / demucs / basic-pitch stack. phase1_recommendation/tools/adtlib-env/ is a from-source
 Python 3.7.17 build + venv (numpy 1.18.5, tensorflow==1.15.5, protobuf
 pinned to 3.19.6, madmom, ADTLib) that hosts this stack in isolation.
 See README for how it was built and why (Omnizart was evaluated as an
 alternative - it hits the same broken madmom dependency and adds a much
 heavier footprint, e.g. portaudio/fluidsynth/vamp system libs, for no gain).
 
-Reads from stems/<song_name>/drums.wav (output of separate_stems.py).
+Reads from audio/separated/v1-stems/<song_name>/drums.wav (output of separate_stems.py).
 ADTLib only detects three drum classes - kick, snare, closed hi-hat (no
 toms/cymbals/open hi-hat) - as onset times, which we map to General MIDI
 drum note numbers (36/38/42) on channel 10 with a fixed 50ms note length.
 That's a real ceiling on transcription detail; see README for the trade-off
 against Omnizart's heavier CNN-based drum model.
 
-Resumable: a song is skipped if midi/<song_name>/drums.mid already exists.
+Resumable: a song is skipped if phase1_recommendation/data/midi/<song_name>/drums.mid already exists.
 Failures are logged to midi/_failures_drums.log instead of aborting the batch.
 
 Usage (from the repo root; ARGS is forwarded as CLI flags):
@@ -123,7 +123,7 @@ def main():
     args = parser.parse_args()
 
     if sys.version_info[:2] != (3, 7):
-        print(f"WARNING: this script expects the tools/adtlib-env Python 3.7 interpreter, "
+        print(f"WARNING: this script expects the paths.toml adtlib_python (Python 3.7) interpreter, "
               f"but is running under Python {sys.version.split()[0]}. "
               f"ADTLib/madmom/TensorFlow 1.15 will likely fail to import.", file=sys.stderr)
 

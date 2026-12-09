@@ -26,8 +26,8 @@ from openpyxl.workbook.properties import CalcProperties
 from .review_midi import MatchConfig, compare_notes, note_name, number, parse_midi, parse_pitch, valid_note, write_midi
 from .store import digest, load_run, save, fingerprint
 
-PHASE3 = repo_path('legacy_output', 'midi_pipeline/phase3/meaningful-love-v1')
-OUTPUT = repo_path('legacy_output', 'midi_pipeline/phase3/meaningful-love-workbook-v3')
+PHASE3 = repo_path('midi_pipeline_output', 'phase3/meaningful-love-v1')
+OUTPUT = repo_path('midi_pipeline_output', 'phase3/meaningful-love-workbook-v3')
 STATUSES = ["Unreviewed", "Correct", "Incorrect", "Missing Context", "Uncertain"]
 ROLES = ["Unknown", "Melody", "Arpeggio", "Chord Tone", "Pad", "Bass", "Ostinato", "Other"]
 ACTIONS = ["Correct", "Missing Note", "False Positive", "Pitch Correction", "Onset Correction", "Offset Correction", "Instrument Correction", "Role Label", "Observation"]
@@ -165,20 +165,20 @@ The workbook contains {len(external)} total note rows from the existing YourMT3+
 From the repository root in WSL, use the existing AMT environment. The workbook dependency is `openpyxl`; MIDI parsing uses `mido`.
 
 ```sh
-output/amt/env/bin/python -B -m unittest scripts.midi_pipeline.test_review_workbook scripts.midi_pipeline.test_pipeline -v
-output/amt/env/bin/python -B -m scripts.midi_pipeline.review_workbook export --output output/midi_pipeline/phase3/meaningful-love-workbook-v4
+phase2_onion/data/amt/env/bin/python -B -m unittest phase2_onion.scripts.midi_pipeline.test_review_workbook phase2_onion.scripts.midi_pipeline.test_pipeline -v
+phase2_onion/data/amt/env/bin/python -B -m phase2_onion.scripts.midi_pipeline.review_workbook export --output phase2_onion/data/midi_pipeline/phase3/meaningful-love-workbook-v4
 ```
 
 Exports refuse to overwrite a version directory. To compare a Songscription MIDI, first check it against the exact `reference.wav`, then pass a reviewed global offset (including explicit `0`) and provenance note:
 
 ```sh
-output/amt/env/bin/python -B -m scripts.midi_pipeline.review_workbook export --songscription-midi output/midi_pipeline/phase3/meaningful-love-v1/external/songscription.mid --songscription-offset 0 --alignment-note "Checked export against the shared reference.wav start" --output output/midi_pipeline/phase3/meaningful-love-workbook-v3
+phase2_onion/data/amt/env/bin/python -B -m phase2_onion.scripts.midi_pipeline.review_workbook export --songscription-midi phase2_onion/data/midi_pipeline/phase3/meaningful-love-v1/external/songscription.mid --songscription-offset 0 --alignment-note "Checked export against the shared reference.wav start" --output phase2_onion/data/midi_pipeline/phase3/meaningful-love-workbook-v3
 ```
 
 To import edits from this workbook into new corrected JSON and MIDI outputs, run:
 
 ```sh
-output/amt/env/bin/python -B -m scripts.midi_pipeline.review_workbook import-review --workbook {output.as_posix()}/meaningful_love_midi_review.xlsx --output output/midi_pipeline/phase3/meaningful-love-reviewed-v1 --model {primary} --midi
+phase2_onion/data/amt/env/bin/python -B -m phase2_onion.scripts.midi_pipeline.review_workbook import-review --workbook {output.as_posix()}/meaningful_love_midi_review.xlsx --output phase2_onion/data/midi_pipeline/phase3/meaningful-love-reviewed-v1 --model {primary} --midi
 ```
 
 The importer checks raw event cells and sidecar hash, validates editable times, preserves event IDs, and records correction provenance. It never changes raw AMT MIDI or model weights. Corrected MIDI uses absolute seconds encoded at a 16.7-microsecond tick resolution and is not snapped to beats. Partial annotations remain partial; model agreement and listening notes alone do not become ground truth. Basic Pitch is not imported or used.

@@ -86,7 +86,7 @@ def main(argv=None):
                        help="Random-downbeat baseline shuffles")
         p.add_argument("--match-confidence", type=float, default=.65)
         p.add_argument("--yourmt3-python", help="Interpreter with the pinned YourMT3+ stack")
-        p.add_argument("--yourmt3-root", default=repo_path('legacy_output', 'amt/yourmt3'))
+        p.add_argument("--yourmt3-root", default=repo_path('amt_output', 'yourmt3'))
         p.add_argument("--whisperx-python", help="Interpreter with requirements-whisperx.txt")
         if command == "diagnose":
             p.add_argument("--start", required=True, type=float)

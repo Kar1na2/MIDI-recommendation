@@ -76,7 +76,7 @@ def main():
     if out.exists():
         parser.error("Output directory already exists; choose a new run name")
     if not (root / "provenance.json").is_file() or not (root / CHECKPOINT).is_file():
-        parser.error("Run python -m scripts.amt.bootstrap_yourmt3 first")
+        parser.error("Run python -m phase2_onion.scripts.amt.bootstrap_yourmt3 first")
     info = sf.info(audio_path)
     first = int(args.start * info.samplerate)
     stop = None if args.duration is None else first + int(args.duration * info.samplerate)

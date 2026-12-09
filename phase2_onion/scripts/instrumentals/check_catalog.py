@@ -1,7 +1,7 @@
 """Check the local catalog and optionally recover fully written stem sets."""
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import argparse
 import json
 import os
@@ -48,8 +48,8 @@ def main():
                     continue
                 if not row.get("mp3_path") or not row.get("duration"):
                     continue
-                mp3 = ROOT / row["mp3_path"]
-                files = {part: repo_path('instrumentals', 'stems') / row["track_id"] / f"{part}.wav" for part in STEMS}
+                mp3 = ROOT / remap(row["mp3_path"])  # recorded under pre-2026-12-08 names
+                files = {part: repo_path('instrumental_stems', row["track_id"]) / f"{part}.wav" for part in STEMS}
                 if not mp3.is_file() or not all(path.is_file() for path in files.values()):
                     continue
                 if any(path.stat().st_mtime < mp3.stat().st_mtime - 1 for path in files.values()):

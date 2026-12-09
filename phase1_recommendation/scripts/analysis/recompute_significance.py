@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 3A step 4, correction pass: replaces the permutation-test z-score in
-output/analysis/chord_similarity_matrix.csv with a corpus-relative
+phase1_recommendation/data/output/analysis/chord_similarity_matrix.csv with a corpus-relative
 ("row-normalized") z-score, after the permutation approach was found to be
 badly miscalibrated on the full corpus - see CHORD_ANALYSIS_DESIGN.md
 section 4c/4d for the full story. Short version:
@@ -37,13 +37,13 @@ alignments - it's a pure post-process over already-computed
     corpus_z_b  = (normalized_score - mean(B's scores vs all others)) / std(...)
     corpus_z    = mean(corpus_z_a, corpus_z_b)
 
-Reads/writes output/analysis/chord_similarity_matrix.csv in place (adds
+Reads/writes phase1_recommendation/data/output/analysis/chord_similarity_matrix.csv in place (adds
 corpus_z_a/corpus_z_b/corpus_z columns, renames the old permutation columns
 with a _deprecated suffix rather than deleting them, so the record of what
 was tried and rejected stays inspectable).
 
 Usage:
-    python -m scripts.analysis.recompute_significance
+    python -m phase1_recommendation.scripts.analysis.recompute_significance
 """
 from phase1_recommendation.paths import repo_path
 import csv

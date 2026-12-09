@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Correction layer, rebuilt from scratch: identifies the "other" track in each
-merged/<song>.mid explicitly (by instrument name + program/is_drum, never by
+phase1_recommendation/data/merged/<song>.mid explicitly (by instrument name + program/is_drum, never by
 track index), then applies ONLY the highest-confidence automated correction
 - "stuck pitch" across a chord change - and leaves every other non_chord_tone
 note for human review instead of guessing.
@@ -23,7 +23,7 @@ just on failure):
     silently corrupting output.
 
 Stuck-pitch correction (the only automatic edit this script makes): using
-chords/<song>/other_note_tags.csv (from tag_chord_tones.py), chord segments
+phase1_recommendation/data/chords/<song>/other_note_tags.csv (from tag_chord_tones.py), chord segments
 are ordered chronologically. A note tagged non_chord_tone in segment N is
 "stuck" if that exact MIDI pitch (not just pitch class) was tagged
 chord_tone by some note in the IMMEDIATELY PRECEDING segment N-1 - i.e. the
@@ -52,7 +52,7 @@ duration.
 Every other non_chord_tone note (not the stuck-pitch pattern above; a
 no_chord_data note is a different tag entirely and never appears here since
 there's no chord to check it against) is NOT touched automatically. It's
-written instead to corrected/<song>_proposals.csv for a human to review by
+written instead to phase1_recommendation/data/corrected/<song>_proposals.csv for a human to review by
 ear against the audio, alongside the same nearest-chord-tone suggestion the
 stuck-pitch pass uses - see write_proposals below for the exact columns.
 This script never applies those rows on its own; a later step (not part of
@@ -66,11 +66,11 @@ or ornament than a transcription slip, so the file starts biased toward
 leaving them alone; a human can still flip one to "correct" by hand.
 
 Output per song:
-    corrected/<song>.mid                    - only written if >=1 stuck-pitch
+    phase1_recommendation/data/corrected/<song>.mid                    - only written if >=1 stuck-pitch
                                                correction was actually applied;
                                                every other track (bass, drums)
                                                passes through byte-identical
-    corrected/<song>_changelog.csv          - always written (even empty/
+    phase1_recommendation/data/corrected/<song>_changelog.csv          - always written (even empty/
                                                header-only for a clean song):
                                                onset_time, original_pitch,
                                                corrected_pitch, correction_type
@@ -78,7 +78,7 @@ Output per song:
                                                chord_segment_pitchclasses,
                                                semitone_distance_moved (signed,
                                                + = moved up)
-    corrected/<song>_proposals.csv          - always written (even empty/
+    phase1_recommendation/data/corrected/<song>_proposals.csv          - always written (even empty/
                                                header-only): one row per
                                                remaining non_chord_tone note,
                                                sorted by onset_time. Columns:
@@ -103,7 +103,7 @@ Output per song:
                                                pitch-class membership only, it
                                                never produces a chord-name
                                                label to derive one from.
-    corrected/_correct_notes_failures.log   - one line per skipped song
+    phase1_recommendation/data/corrected/_correct_notes_failures.log   - one line per skipped song
                                                (ambiguous/missing track,
                                                missing/stale note tags)
 
@@ -503,7 +503,7 @@ def main():
     parser.add_argument("--limit", type=int, default=None,
                          help="Only process the first N songs (for smoke testing)")
     parser.add_argument("--song", type=str, default=None,
-                         help="Process only this one song (exact merged/<song>.mid stem)")
+                         help="Process only this one song (exact phase1_recommendation/data/merged/<song>.mid stem)")
     parser.add_argument("--dry-run", action="store_true",
                          help="Show what would be matched/corrected - writes nothing")
     parser.add_argument("--min-duration-ms", type=float, default=DEFAULT_MIN_DURATION_MS,
@@ -514,13 +514,13 @@ def main():
 
     songs = collect_songs()
     if not songs:
-        print(f"No merged/*.mid found under {MERGED_ROOT}/.")
+        print(f"No *.mid found under {MERGED_ROOT}/.")
         return
 
     if args.song:
         songs = [s for s in songs if s == args.song]
         if not songs:
-            print(f"ERROR: no merged/{args.song}.mid found.", file=sys.stderr)
+            print(f"ERROR: no {MERGED_ROOT / (args.song + '.mid')} found.", file=sys.stderr)
             sys.exit(1)
     if args.limit:
         songs = songs[:args.limit]

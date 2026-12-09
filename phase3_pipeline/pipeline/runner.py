@@ -19,7 +19,7 @@ class Runner:
                  onset_distance=.25, pitch_distance=2, contour_distance=1,
                  section_window=2, min_section_bars=4,
                  boundary_shuffles=1000,
-                 yourmt3_python=None, yourmt3_root="output/amt/yourmt3", whisperx_python=None):
+                 yourmt3_python=None, yourmt3_root=None, whisperx_python=None):
         self.song = song
         self.output = Path(output_root).resolve() / song["id"]
         self.output.mkdir(parents=True, exist_ok=True)

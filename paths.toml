@@ -1,24 +1,33 @@
 # Single source of truth for data, state, cache and export locations.
 # Values are repo-relative unless absolute. Python reads this through
-# phase1_recommendation/paths.py; Node through phase3_pipeline/frontend/paths.mjs.
+# phase1_recommendation/paths.py; Node through phase1_recommendation/paths.cjs.
 # Keys are unique across tables. A missing key is an error, never a fallback.
 
-[data]  # large, git-ignored inputs left in place at the repo root
-liked_audio = "liked-audio"            # Spotify liked-songs MP3s (phase 1 import)
-audio = "audio"                        # original 68-song corpus audio
-k_indie = "k-indie"                    # K-indie playlist audio
-published_audio = "docs/audio"         # tracked MP3s: pending copyright remediation
-stems = "stems"                        # v1 Demucs stems
-midi = "midi"                          # v1 Basic Pitch / ADTLib MIDI
-merged = "merged"                      # v1 merged MIDI
-chords = "chords"                      # v1 Chordino output
-corrected = "corrected"                # v1 corrected MIDI
-legacy_output = "output"               # v1/v1b/v1c generated analysis
-run_logs = "run-logs"                  # v1 run logs
-rhythm_preview = "preview/rhythm-layers"
-instrumentals = "instrumentals"        # instrumental catalog audio/stems
-genius_cache = "data"                  # Genius API/HTML caches + queue
-outputs = "outputs"                    # per-song pipeline outputs (phase 3+)
+[audio]  # audio files only, all git-ignored, under /audio
+liked_audio = "audio/originals/liked"                   # Spotify liked-songs MP3s (phase 1 download)
+corpus_audio = "audio/originals/corpus-68"              # original 68-song corpus MP3s (phase 1)
+k_indie = "audio/originals/k-indie"                     # K-indie playlist MP3s (phase 1)
+instrumental_audio = "audio/originals/instrumentals"    # instrumental-version MP3s per track id (phase 2 catalog)
+stems = "audio/separated/v1-stems"                      # v1 Demucs stems per song name (phase 1)
+instrumental_stems = "audio/separated/instrumentals"    # Demucs stems of the instrumentals per track id (phase 2)
+site_previews = "audio/site-previews"                   # the 75 MP3s tracked in docs/audio until 2026-12-09 (pending copyright remediation)
+
+[data]  # git-ignored working data, inside the phase whose code wrote it
+download_records = "phase1_recommendation/data/downloads"   # download_manifest.json, failures and log of the liked-songs download
+midi = "phase1_recommendation/data/midi"                # v1 Basic Pitch / ADTLib MIDI
+merged = "phase1_recommendation/data/merged"            # v1 merged MIDI
+chords = "phase1_recommendation/data/chords"            # v1 Chordino output
+corrected = "phase1_recommendation/data/corrected"      # v1 corrected MIDI
+legacy_output = "phase1_recommendation/data/output"     # v1/v1b/v1c generated analysis (phase-1 scripts)
+phase1_logs = "phase1_recommendation/logs"              # v1 run logs and stage failure logs
+amt_output = "phase2_onion/data/amt"                    # YourMT3 checkout, adapters and runs (the phase-3 yourmt3 backend reads it)
+midi_pipeline_output = "phase2_onion/data/midi_pipeline"    # MIDI-first experiment runs
+phase2_analysis = "phase2_onion/data/analysis"          # rhythm-layer and instrumental-layer analysis output and reports
+instrumentals = "phase2_onion/data/instrumentals"       # instrumental catalog: catalog.json/.sqlite, source overrides
+instrumental_layers = "phase2_onion/data/instrumental_layers"  # per-track layer analysis, manifest, media config (was bepop_site/data/instrumentals)
+phase2_logs = "phase2_onion/logs"
+outputs = "phase3_pipeline/outputs"                     # per-song pipeline outputs (phase 3+)
+genius_cache = "phase3_pipeline/genius_cache"           # Genius API/HTML caches + queue (lyric text: never track)
 
 [state]  # run state and protected outputs
 pilot = "phase2_onion/pilot"
@@ -28,7 +37,7 @@ mvp_325 = "phase3_pipeline/mvp_325"
 analysis_v2 = "phase3_pipeline/analysis_v2"
 emotion = "phase4_emotion/emotion"
 emotion_r2 = "phase4_emotion/emotion_r2"
-library = "library"   # full-library runner state (phase3_pipeline/pipeline/library.py); created by a run. Task K state was removed 2026-12-08.
+library = "phase3_pipeline/library"   # full-library runner state (phase3_pipeline/pipeline/library.py); created by a run. Task K state was removed 2026-12-08.
 
 [caches]  # model caches (ignored) inside their phase dirs
 emotion_model_cache = "phase4_emotion/emotion/model_cache"
@@ -44,27 +53,26 @@ whisperx_requirements = "phase3_pipeline/requirements-whisperx.txt"
 annotations = "phase2_onion/annotations"
 ground_truth = "phase1_recommendation/ground_truth"
 ground_truth_anchor = "phase1_recommendation/ground_truth_anchor"
-path_map = "meta/path_map.json"
-repo_state = "meta/REPO_STATE.md"
+path_map = "phase1_recommendation/reorg/path_map.json"     # old -> new paths of both reorganisations (read by paths.remap)
+reorg_hashes = "phase1_recommendation/reorg/hashes"        # local per-file hash manifests of the protected outputs (ignored)
+repo_state = "phase4_emotion/REPO_STATE.md"                # 2026-11-16 repository-state audit (Task G); cited by round-2 bundles
 pipeline_compat = "phase3_pipeline"   # parent of pipeline/: on sys.path only for frozen code that does `import pipeline`
 liked_songs_json = "phase1_recommendation/archive/liked_songs.json"     # Spotify liked-songs export (ignored)
 k_indie_songs_json = "phase1_recommendation/archive/K-indie_songs.json"
 
 [tools]
-adtlib_python = "tools/adtlib-env/bin/python"   # local build, stays at root: absolute paths are baked into the venv
-vamp_plugins = "tools/vamp-plugins"             # local Chordino/NNLS build (see tools/vamp-build/README.md)
+adtlib_python = "phase1_recommendation/tools/adtlib-env/bin/python"   # local Python 3.7 ADTLib build (ignored)
+vamp_plugins = "phase1_recommendation/tools/vamp-plugins"             # local Chordino/NNLS build (see phase1_recommendation/tools/vamp-build/README.md)
 
 [export]
-frontend = "phase3_pipeline/frontend"                    # local review app; emotion display data is written into it
-bepop_site = "phase1_recommendation/bepop_site"          # 2026-09 static site (pages /docs source of that era)
-site_export = "phase3_pipeline/frontend/site-export"     # output of frontend/export_site.mjs
-instrumental_audio_host = "phase2_onion/instrumental_audio_host"  # Cloudflare worker + verification.json for instrumental previews
-frontend_scratch = "frontend/scratch"                     # ignored scratch beside the pages-deploy worktree (stays)
+frontend = "frontend"                                    # source of the live GitHub Pages site (pages @ 4af4daf) and its local preview server
+site_export = "frontend/site-export"                     # output of frontend/export_site.mjs (ignored); the pages /docs tree minus audio
+frontend_scratch = "frontend/scratch"                    # ignored: build intermediates (music-windows/) beside the pages-deploy worktree
 pages_worktree = "frontend/scratch/pages-deploy"         # worktree of branch `pages` (do not touch from WSL)
+instrumental_audio_host = "phase2_onion/instrumental_audio_host"  # Cloudflare worker serving the site's audio + verification.json
 
 [reports]
 corpus_report = "phase1_recommendation/reports/LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md"
 onion_pilot_report = "phase2_onion/ONION_PILOT_REPORT.md"
 reference_songs = "phase2_onion/reference_songs"
 batch_report = "phase3_pipeline/batch/BATCH_REPORT.md"
-

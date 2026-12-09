@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Phase 3A step 1: build the canonical chord vocabulary from the distinct
-pitch-class sets already present corpus-wide in output/chord_segments.csv.
+pitch-class sets already present corpus-wide in phase1_recommendation/data/output/chord_segments.csv.
 
-Reads:  output/chord_segments.csv (song, start, end, pitch_class_set) - Phase 2
+Reads:  phase1_recommendation/data/output/chord_segments.csv (song, start, end, pitch_class_set) - Phase 2
         output, read-only, never modified (Phase 3A isolation rule).
-Writes: output/analysis/chord_vocabulary.csv - one row per distinct
+Writes: phase1_recommendation/data/output/analysis/chord_vocabulary.csv - one row per distinct
         pitch_class_set, with its canonical forte_class id, prime form,
         generic common name, and corpus frequency (segment count + how many
         distinct songs it appears in).
@@ -14,7 +14,7 @@ No duration filtering is applied - see CHORD_ANALYSIS_DESIGN.md section 2
 for the data (segment-duration distribution) that justified not filtering.
 
 Usage:
-    python -m scripts.analysis.build_chord_vocabulary
+    python -m phase1_recommendation.scripts.analysis.build_chord_vocabulary
 """
 from phase1_recommendation.paths import repo_path
 import csv

@@ -5,9 +5,12 @@ is resolved from YouTube with yt-dlp because Spotify's Web API does not expose
 full track audio. Every file is keyed by Spotify track ID, failures are logged,
 and exact duplicate audio is retained only once.
 
+MP3s go to paths.toml `liked_audio` (audio files only); the manifest and
+failure log go to `download_records`.
+
 Usage (from the repository root):
-    python archive/download_songs.py archive/liked_songs.json liked-audio
-    python archive/download_songs.py archive/liked_songs.json liked-audio --limit 5
+    python -B -m phase1_recommendation.archive.download_songs
+    python -B -m phase1_recommendation.archive.download_songs --limit 5
 """
 
 from __future__ import annotations
@@ -224,7 +227,7 @@ def existing_metadata_matches(songs: list[dict]) -> dict[str, str]:
     agreement. This deliberately favors a second download over a false merge.
     """
     candidates = []
-    for directory in (repo_path('audio'), repo_path('k_indie')):
+    for directory in (repo_path('corpus_audio'), repo_path('k_indie')):
         if directory.is_dir():
             candidates.extend(sorted(directory.glob("*.mp3")))
     parsed = []
@@ -273,8 +276,11 @@ def write_json_atomic(path: Path, data) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("json_file", type=Path)
-    parser.add_argument("output_dir", type=Path)
+    parser.add_argument("json_file", type=Path, nargs="?", default=repo_path('liked_songs_json'))
+    parser.add_argument("output_dir", type=Path, nargs="?", default=repo_path('liked_audio'),
+                        help="MP3 destination (default: paths.toml liked_audio)")
+    parser.add_argument("--records-dir", type=Path, default=repo_path('download_records'),
+                        help="Manifest and failure log (default: paths.toml download_records)")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
@@ -288,8 +294,9 @@ def main() -> None:
 
     songs = load_songs(args.json_file)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    manifest_path = args.output_dir / MANIFEST_NAME
-    failure_path = args.output_dir / FAILURE_LOG_NAME
+    args.records_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = args.records_dir / MANIFEST_NAME
+    failure_path = args.records_dir / FAILURE_LOG_NAME
     work_dir = args.output_dir / ".partial"
     work_dir.mkdir(exist_ok=True)
 
@@ -302,7 +309,7 @@ def main() -> None:
 
     metadata_matches = existing_metadata_matches(songs)
     hash_index = build_hash_index([
-        repo_path('audio'), repo_path('k_indie'), args.output_dir, *args.dedupe_against,
+        repo_path('corpus_audio'), repo_path('k_indie'), args.output_dir, *args.dedupe_against,
     ])
     todo = []
     for song in songs:

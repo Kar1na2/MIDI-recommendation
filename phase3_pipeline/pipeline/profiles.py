@@ -1,5 +1,5 @@
 """Explicit isolated analysis profiles. The existing v1 path stays unchanged."""
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, current_path, repo_path
 import copy
 import hashlib
 import json
@@ -17,7 +17,7 @@ def output_folder(output_root, song_id):
     root = Path(output_root).resolve()
     # Isolated writes must never be directed into the protected caches.
     protected = [repo_path('outputs'), repo_path('mvp'), repo_path('pilot'), repo_path('reference_songs'),
-                 repo_path('published_audio')]
+                 repo_path('site_previews')]
     if any(root == p or p in root.parents for p in protected):
         raise StageError('Isolated recomputation cannot write to a v1 directory')
     return root / song_id
@@ -55,6 +55,9 @@ def resnap(lyrical, grid):
 
 
 def recompute(song, profile='v1', output_root=None, source_root=None):
+    if song.get('audio_path'):
+        # Sample records (mvp/sample.json) name the audio by its pre-2026-12-08 path.
+        song = {**song, 'audio_path': str(current_path(song['audio_path']))}
     if profile == 'v1' and output_root is None and source_root is None:
         return core.recompute(song)
     if profile not in ('v1', 'v2'):

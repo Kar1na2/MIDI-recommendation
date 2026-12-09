@@ -1,7 +1,7 @@
 """Export instrumental analyses and truthful preview availability for Pages."""
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import argparse
 import csv
 import json
@@ -12,10 +12,10 @@ from collections import Counter
 from pathlib import Path
 
 DB = repo_path('instrumentals', 'catalog.sqlite')
-DATA = repo_path('bepop_site', 'data', 'instrumentals')
+DATA = repo_path('instrumental_layers')
 SONG_OUTPUT = DATA / "songs"
 UPLOAD_CSV = repo_path("instrumental_audio_host", "upload_manifest.csv")
-REPORT = repo_path('legacy_output', 'analysis/INSTRUMENTAL_PATTERN_ANALYSIS_REPORT.md')
+REPORT = repo_path('phase2_analysis', 'INSTRUMENTAL_PATTERN_ANALYSIS_REPORT.md')
 FILES = {"instrumental": ("original.mp3", "audio/mpeg"),
          "bass": ("bass.wav", "audio/wav"), "drums": ("drums.wav", "audio/wav"),
          "other": ("other.wav", "audio/wav")}
@@ -60,16 +60,16 @@ def main():
         track_assets = assets.get(track_id, {})
         data = analyses.get(track_id)
         original_mp3 = originals.get(track_id)
-        instrumental_source = ROOT / track["mp3_path"] if track.get("mp3_path") else None
+        instrumental_source = ROOT / remap(track["mp3_path"]) if track.get("mp3_path") else None
         instrumental_source_available = bool(instrumental_source and instrumental_source.is_file())
-        usable = bool(data) and all(part in track_assets and (ROOT / track_assets[part]["path"]).is_file()
+        usable = bool(data) and all(part in track_assets and (ROOT / remap(track_assets[part]["path"])).is_file()
                                     for part in ("bass", "drums", "other"))
         status = track["status"]
         reason = track.get("reason")
         if status == "ready" and not usable:
             status, reason = "asset_missing", "Analysis is recorded, but one or more required local audio files are absent. Rerun separation/export before hosting."
         elif status == "ready" and original_mp3 is None:
-            reason = "Pattern data and isolated stems are ready, but the original-song MP3 is missing from liked-audio. The main-view preview cannot be played until that original file is recovered."
+            reason = "Pattern data and isolated stems are ready, but the original-song MP3 is missing from audio/originals/liked. The main-view preview cannot be played until that original file is recovered."
         elif status == "ready" and not base:
             reason = "Pattern data is ready. Audio preview links will be added after the separate audio host is deployed and synced."
         elif status == "ready":
@@ -91,7 +91,7 @@ def main():
                     local = original_mp3
                 else:
                     item = track_assets[view]
-                    local = ROOT / item["path"]
+                    local = ROOT / remap(item["path"])
                     object_key = f"songs/{track_id}/{filename}"
                 size = local.stat().st_size
                 data["audio"][view] = {"url": f"{base}/v1/{track_id}/{filename}" if base else None,

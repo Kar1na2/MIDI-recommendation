@@ -1,6 +1,6 @@
 """Resumable ASR + known-text word timing on the isolated vocal stem.
 
-The output with lyric text lives only in ignored output/analysis private data.
+The output with lyric text lives only in ignored phase2_onion/data/analysis/rhythm_layers/private data.
 The site export contains section times and review measurements, never words.
 """
 from __future__ import annotations

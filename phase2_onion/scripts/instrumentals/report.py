@@ -19,7 +19,7 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
     repo_root = ROOT
     verification_note = ""
     verification_path = repo_path("instrumental_audio_host", "verification.json")
-    config_path = repo_path("bepop_site", "data", "instrumentals/media-config.json")
+    config_path = repo_path('instrumental_layers', 'media-config.json')
     if host_configured and verification_path.exists() and config_path.exists():
         verification = json.loads(verification_path.read_text(encoding="utf-8"))
         media_config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -100,9 +100,9 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
     lines += ["", "## Preview availability and recommended fixes", ""]
     if original_missing:
         stem_availability = "are linked to the configured host" if host_configured else "can be published after hosting is configured"
-        lines += [f"- **Main-view audio unavailable for {len(original_missing):,} track(s)** because no original MP3 matched its Spotify ID in `liked-audio/`. The three separated-stem previews {stem_availability} for analyzed tracks. Recover each original MP3 and save it with the matching Spotify ID in its filename; the track-by-track list below names every missing item.", ""]
+        lines += [f"- **Main-view audio unavailable for {len(original_missing):,} track(s)** because no original MP3 matched its Spotify ID in `audio/originals/liked/`. The three separated-stem previews {stem_availability} for analyzed tracks. Recover each original MP3 and save it with the matching Spotify ID in its filename; the track-by-track list below names every missing item.", ""]
     remedies = {
-        "not_found": "No candidate passed the instrumental marker, title/artist overlap, and duration guards. Verify the exact track manually or add its official instrumental URL to `instrumentals/source_overrides.json`; the downloader does not substitute the original vocal recording.",
+        "not_found": "No candidate passed the instrumental marker, title/artist overlap, and duration guards. Verify the exact track manually or add its official instrumental URL to `phase2_onion/data/instrumentals/source_overrides.json`; the downloader does not substitute the original vocal recording.",
         "search_failed": "The metadata search failed before candidate review, commonly from throttling, connectivity, or YouTube bot checks. Retry later at a lower worker count, update yt-dlp, or use a manually verified source.",
         "download_failed": "A candidate was selected, but its stream could not be saved. Retry with updated yt-dlp or replace it with a verified accessible source.",
         "source_review_required": "The candidate is a substituted cover, transposition, or arrangement. It has been excluded; replace it with a source that preserves the original instrumental arrangement.",
@@ -130,7 +130,7 @@ def write_report(manifest_rows, analyses, tracks, assets, upload_rows, destinati
             reason = (row.get("reason") or "No additional failure detail was recorded.").replace("|", "\\|").replace("\n", " ").replace("\r", " ")
             fix = remedies.get(row["status"], "")
             if not row.get("original_audio_available", False):
-                original_fix = "Recover the original-song MP3 and store it in `liked-audio/` with this Spotify ID in square brackets; the combined-view preview needs that file."
+                original_fix = "Recover the original-song MP3 and store it in `audio/originals/liked/` with this Spotify ID in square brackets; the combined-view preview needs that file."
                 fix = f"{original_fix} {fix}".strip()
             lines.append(f"- **{row['title']} — {row['artist']}** (`{row['track_id']}`): `{row['status']}`. {reason} Recommended fix: {fix}")
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Corpus-wide summary of correct_notes.py's output: reads every eligible
-song's chords/<song>/other_note_tags.csv (for total note counts and the
-chord-tone/non-chord-tone/no-chord-data breakdown), corrected/<song>_changelog.csv
-(for what was actually auto-corrected), and corrected/<song>_proposals.csv
+song's phase1_recommendation/data/chords/<song>/other_note_tags.csv (for total note counts and the
+chord-tone/non-chord-tone/no-chord-data breakdown), phase1_recommendation/data/corrected/<song>_changelog.csv
+(for what was actually auto-corrected), and phase1_recommendation/data/corrected/<song>_proposals.csv
 (for what's still waiting on human review), and reports:
 
   - total notes across the corpus, and total stuck_pitch corrections applied
@@ -26,9 +26,9 @@ chord-tone/non-chord-tone/no-chord-data breakdown), corrected/<song>_changelog.c
     alone, as a song where chord extraction silently produced nothing
     useful (all no_chord_data) - this cross-check tells them apart
 
-Read-only: only reads chords/*/other_note_tags.csv, corrected/*_changelog.csv,
-corrected/*_proposals.csv, and corrected/_correct_notes_failures.log; writes
-only corrected/_correction_summary.csv (plus the terminal report).
+Read-only: only reads chords/*/other_note_tags.csv, phase1_recommendation/data/corrected/*_changelog.csv,
+phase1_recommendation/data/corrected/*_proposals.csv, and phase1_recommendation/data/corrected/_correct_notes_failures.log; writes
+only phase1_recommendation/data/corrected/_correction_summary.csv (plus the terminal report).
 
 A song only shows up here if correct_notes.py has actually run on it - i.e.
 it has a changelog (present, possibly empty, for every successfully-processed
@@ -85,7 +85,7 @@ def failed_songs():
 
 
 def load_proposals_counts(song_name: str):
-    """(total, default_correct, default_keep) from corrected/<song>_proposals.csv,
+    """(total, default_correct, default_keep) from phase1_recommendation/data/corrected/<song>_proposals.csv,
     or all zeros if that file doesn't exist (e.g. correct_notes.py hasn't
     processed this song, or the run predates the proposals file)."""
     path = CORRECTED_ROOT / f"{song_name}{PROPOSALS_SUFFIX}"
@@ -224,8 +224,8 @@ def print_report(rows, all_distances):
 def main():
     songs = eligible_songs()
     if not songs:
-        print(f"No eligible songs found (need both merged/<song>.mid and "
-              f"chords/<song>/{NOTE_TAGS_FILENAME}). Run the pipeline first.")
+        print(f"No eligible songs found (need both phase1_recommendation/data/merged/<song>.mid and "
+              f"phase1_recommendation/data/chords/<song>/{NOTE_TAGS_FILENAME}). Run the pipeline first.")
         return
 
     failed = failed_songs()

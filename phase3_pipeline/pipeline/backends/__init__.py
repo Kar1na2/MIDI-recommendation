@@ -10,5 +10,5 @@ def create(name="muscriptor", **kwargs):
     if name == "yourmt3":
         return YourMT3Backend(device=kwargs.get("device", "cpu"),
                               python=kwargs.get("yourmt3_python"),
-                              root=kwargs.get("yourmt3_root", "output/amt/yourmt3"))
+                              root=kwargs.get("yourmt3_root"))
     raise ValueError(f"Unknown backend: {name}; no fallback")

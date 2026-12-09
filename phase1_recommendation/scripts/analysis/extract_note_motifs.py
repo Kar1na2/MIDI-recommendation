@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 3B motif-variation extraction. For song pairs whose alignment
-(output/analysis/note_similarity_matrix.csv, after
+(phase1_recommendation/data/output/analysis/note_similarity_matrix.csv, after
 scripts/analysis/compute_note_corpus_z.py has added corpus_z) scored above
 a significance threshold, re-run the alignment to recover the actual
 matched region - which notes/intervals lined up, where they diverge - with
@@ -16,7 +16,7 @@ as the "human-reviewable shortlist" cutoff rather than re-derived from
 scratch - see design doc "Results" section for the full distribution.
 
 **Read this before trusting the top of the output blindly**: see
-output/analysis/NOTE_ANALYSIS_DESIGN.md section 7 for a real residual
+phase1_recommendation/data/output/analysis/NOTE_ANALYSIS_DESIGN.md section 7 for a real residual
 artifact found in corpus_z - a handful of song pairs where BOTH songs have
 an unusually repetitive/low-vocabulary interval sequence still align
 across nearly the ENTIRE shorter song (a degenerate "matches almost
@@ -29,15 +29,15 @@ the data - a human reviewing a flagged pair should apply extra scrutiny to
 whether `aligned_len` covers most of the shorter song (a bad sign) before
 trusting the score.
 
-Reads:  output/analysis/note_similarity_matrix.csv (must have corpus_z -
+Reads:  phase1_recommendation/data/output/analysis/note_similarity_matrix.csv (must have corpus_z -
         run compute_note_corpus_z.py first)
-        output/analysis/note_sequences.csv (for pitches/onsets/entropy)
-Writes: output/analysis/note_motif_variations.csv - one row per aligned
+        phase1_recommendation/data/output/analysis/note_sequences.csv (for pitches/onsets/entropy)
+Writes: phase1_recommendation/data/output/analysis/note_motif_variations.csv - one row per aligned
         position within each qualifying pair's matched region.
 
 Usage:
-    python -m scripts.analysis.extract_note_motifs
-    python -m scripts.analysis.extract_note_motifs --z-threshold 3 --top-n 15
+    python -m phase1_recommendation.scripts.analysis.extract_note_motifs
+    python -m phase1_recommendation.scripts.analysis.extract_note_motifs --z-threshold 3 --top-n 15
 """
 from phase1_recommendation.paths import repo_path
 import argparse

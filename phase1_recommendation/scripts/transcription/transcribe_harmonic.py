@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Transcription stage, Part A: Basic Pitch over the "other" and "bass" Demucs
-stems, writing midi/<song_name>/{other,bass}.mid.
+stems, writing phase1_recommendation/data/midi/<song_name>/{other,bass}.mid.
 
-Reads from stems/<song_name>/{other.wav,bass.wav} (output of separate_stems.py).
+Reads from audio/separated/v1-stems/<song_name>/{other.wav,bass.wav} (output of separate_stems.py).
 The "vocals" stem is intentionally not transcribed here - Basic Pitch's pitch
 model is tuned for melodic/harmonic instruments, not sung pitch/lyrics, so it's
 left as unused output for now (see README note).
 
-Resumable: a (song, stem) pair is skipped if midi/<song_name>/<stem>.mid already
+Resumable: a (song, stem) pair is skipped if phase1_recommendation/data/midi/<song_name>/<stem>.mid already
 exists, so a re-run after a crash only redoes what's missing.
 
 Failures are logged to midi/_failures_harmonic.log (one line per failure)
@@ -63,7 +63,7 @@ STEM_THRESHOLDS = {
 
 
 def collect_jobs():
-    """(song_name, stem_name, input_wav_path) for every stems/<song>/{other,bass}.wav that exists."""
+    """(song_name, stem_name, input_wav_path) for every audio/separated/v1-stems/<song>/{other,bass}.wav that exists."""
     jobs = []
     if not STEMS_ROOT.is_dir():
         return jobs

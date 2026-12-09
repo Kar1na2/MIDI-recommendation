@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--retry-failures", action="store_true",
                         help="retry only failed object keys from verification.json")
     args = parser.parse_args()
-    config = json.loads((repo_path('bepop_site', 'data', 'instrumentals/media-config.json')).read_text(encoding="utf-8"))
+    config = json.loads((repo_path('instrumental_layers', 'media-config.json')).read_text(encoding="utf-8"))
     base = (config.get("audio_base_url") or "").rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("Configure an HTTPS audio_base_url before checking the host.")

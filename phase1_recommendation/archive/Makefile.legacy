@@ -37,7 +37,7 @@ separate-stems:
 
 # --- transcription ---
 .PHONY: transcribe-transformer analyze-midi-patterns evaluate-amt finetune-amt test-amt
-AMT_PYTHON ?= output/amt/env/bin/python
+AMT_PYTHON ?= phase2_onion/data/amt/env/bin/python
 
 transcribe-transformer:
 	$(AMT_PYTHON) -m phase2_onion.scripts.amt.transcribe $(ARGS)
@@ -52,13 +52,13 @@ finetune-amt:
 	$(AMT_PYTHON) -m phase2_onion.scripts.amt.finetune $(ARGS)
 
 test-amt:
-	$(AMT_PYTHON) -m unittest scripts.amt.test_amt -v
+	$(AMT_PYTHON) -m unittest phase2_onion.scripts.amt.test_amt -v
 
 transcribe-harmonic:
 	uv run python -m phase1_recommendation.scripts.transcription.transcribe_harmonic $(ARGS)
 
 transcribe-drums:
-	tools/adtlib-env/bin/python -m phase1_recommendation.scripts.transcription.transcribe_drums $(ARGS)
+	phase1_recommendation/tools/adtlib-env/bin/python -m phase1_recommendation.scripts.transcription.transcribe_drums $(ARGS)
 
 merge-stems:
 	uv run python -m phase1_recommendation.scripts.transcription.merge_stems $(ARGS)
@@ -110,8 +110,8 @@ export-note-events:
 	uv run python -m phase1_recommendation.scripts.export.export_note_events $(ARGS)
 
 # --- analysis (Phase 3A: chord progressions, Phase 3B: note/melodic intervals) ---
-# All read-only against output/ and write only into output/analysis/ - see
-# output/analysis/CHORD_ANALYSIS_DESIGN.md and NOTE_ANALYSIS_DESIGN.md.
+# All read-only against phase1_recommendation/data/output/ and write only into phase1_recommendation/data/output/analysis/ - see
+# phase1_recommendation/data/output/analysis/CHORD_ANALYSIS_DESIGN.md and NOTE_ANALYSIS_DESIGN.md.
 build-chord-vocabulary:
 	uv run python -m phase1_recommendation.scripts.analysis.build_chord_vocabulary $(ARGS)
 

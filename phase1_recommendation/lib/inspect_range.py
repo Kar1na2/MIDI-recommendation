@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Neutral side-by-side inspector for one song and one time range: prints the
-Chordino chord segments active in that window (chords/<song>/other_chordnotes.csv)
+Chordino chord segments active in that window (phase1_recommendation/data/chords/<song>/other_chordnotes.csv)
 interleaved in time order with the transcribed notes from the merged "other"
 track in that same window, each carrying its chord_tone/non_chord_tone/
-no_chord_data tag (chords/<song>/other_note_tags.csv, from tag_chord_tones.py).
+no_chord_data tag (phase1_recommendation/data/chords/<song>/other_note_tags.csv, from tag_chord_tones.py).
 
 This is a read-only spot-check tool, not a scoring tool. It prints exactly
 what's in the data, in time order, and computes no new judgment of its own -
@@ -82,7 +82,7 @@ def resolve_song(query: str, songs: list) -> str:
 
 
 def load_segments(song_name: str):
-    """chords/<song>/other_chordnotes.csv -> list of {onset, offset,
+    """phase1_recommendation/data/chords/<song>/other_chordnotes.csv -> list of {onset, offset,
     pitch_classes} sorted by onset, one entry per distinct chord segment."""
     path = CHORDS_ROOT / song_name / CHORDNOTES_FILENAME
     by_segment = {}
@@ -99,7 +99,7 @@ def load_segments(song_name: str):
 
 
 def load_notes(song_name: str):
-    """chords/<song>/other_note_tags.csv -> list of note dicts, sorted by onset."""
+    """phase1_recommendation/data/chords/<song>/other_note_tags.csv -> list of note dicts, sorted by onset."""
     path = CHORDS_ROOT / song_name / NOTE_TAGS_FILENAME
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))

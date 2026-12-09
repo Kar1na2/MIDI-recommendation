@@ -1,5 +1,5 @@
 """Seeded 300-song backend MVP, CPU lyric worker and measured reporting."""
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, current_path, repo_path
 from pathlib import Path
 from collections import Counter
 from statistics import median,mean
@@ -63,6 +63,7 @@ def prepare():
         for p in pilots:
             path=Path(p['audio_path'])
             if not path.is_absolute(): path=ROOT/path
+            path=current_path(path)  # recorded before the 2026-12 reorganisations
             full.append({'id':p['track_id'],'duration_s':sf.info(path).duration,'language':p.get('language')})
         sample={'schema_version':1,'seed':SEED,'sampling':'uniform without replacement from 1028 existing nonpilot local MP3s',
             'songs':selected,'track_ids':[s['id'] for s in selected],
@@ -76,7 +77,7 @@ def prepare():
     for s in sample['songs']:
         original=progress['songs'].get(s['id'],{})
         path=repo_path('outputs')/s['id']/'transcription.json'
-        if original.get('status')=='done' and original.get('source_sha256')==digest(s['audio_path']) and path.exists():
+        if original.get('status')=='done' and original.get('source_sha256')==digest(current_path(s['audio_path'])) and path.exists():
             record=read(path); artifacts=record.get('artifact_sha256',{})
             out=path.parent
             if record.get('status') in ('complete','ok_with_warning') and artifacts and all(
@@ -93,12 +94,14 @@ def prepare():
 def dataset():
     sample=read(FOLDER/'sample.json') if (FOLDER/'sample.json').exists() else prepare()
     songs=sorted(sample['songs'],key=lambda s:(s['duration_s'],s['id']))
-    if len(songs)!=300 or not all(Path(s['audio_path']).is_file() for s in songs):
+    if len(songs)!=300 or not all(current_path(s['audio_path']).is_file() for s in songs):
         raise StageError('MVP sample must contain exactly 300 existing audio files')
     manifest={'schema_version':1,'manifest_count':1128,'local_audio_count':1053,
         'pilot_skipped_count':25,'missing_audio_count':75,'batch_count':300,
         'seed':sample['seed'],'songs':songs,'order':'actual duration ascending; membership uniformly random'}
     save(FOLDER/'manifest.json',manifest)
+    # The saved manifest keeps the recorded (pre-2026-12-08) audio names; callers get today's paths.
+    songs=[{**s,'audio_path':str(current_path(s['audio_path']))} for s in songs]
     return songs,manifest
 
 

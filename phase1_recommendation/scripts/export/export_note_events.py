@@ -11,24 +11,24 @@ node, not another stage other scripts depend on.
     this export entirely - see README, "Analysis-ready export"):
 
         song, onset, offset, pitch, velocity  - the note itself, from
-            corrected/<song>.mid's "other" track if that file exists, else
-            merged/<song>.mid's (bass/drums notes are never read by this
+            phase1_recommendation/data/corrected/<song>.mid's "other" track if that file exists, else
+            phase1_recommendation/data/merged/<song>.mid's (bass/drums notes are never read by this
             script at all, correction or no)
         chord_onset, chord_offset, chord_pitchclasses  - the Chordino chord
-            segment active at the note's onset (chords/<song>/other_chordnotes.csv,
+            segment active at the note's onset (phase1_recommendation/data/chords/<song>/other_chordnotes.csv,
             matched the same way tag_chord_tones.py does). Blank if the onset
             falls in a gap between segments, or the song has no chord data.
         was_corrected, correction_type, original_pitch  - from
-            corrected/<song>_changelog.csv (correct_notes.py's stuck_pitch
+            phase1_recommendation/data/corrected/<song>_changelog.csv (correct_notes.py's stuck_pitch
             output), matched by (onset_time, corrected_pitch) - exact match,
             not tolerance-based, since a correction only ever changes pitch
             and pretty_midi round-trips onset times exactly for files this
             size. was_corrected is False and the other two columns blank for
             any note the changelog doesn't mention (chord_tone, no_chord_data,
             or a non_chord_tone left for human review in
-            corrected/<song>_proposals.csv instead - see README).
+            phase1_recommendation/data/corrected/<song>_proposals.csv instead - see README).
 
-    A song whose corrected/<song>.mid exists with no matching changelog next
+    A song whose phase1_recommendation/data/corrected/<song>.mid exists with no matching changelog next
     to it (e.g. output from some workflow other than correct_notes.py) still
     has its corrected notes exported, but was_corrected/correction_type/
     original_pitch are left blank for all of them and the song is called out
@@ -86,7 +86,7 @@ def other_track_notes(midi):
 
 
 def load_changelog(song_name: str):
-    """corrected/<song>_changelog.csv -> {(onset_time, corrected_pitch): row}.
+    """phase1_recommendation/data/corrected/<song>_changelog.csv -> {(onset_time, corrected_pitch): row}.
     Returns None if the file doesn't exist at all, distinct from an existing
     file with zero data rows (a real "nothing needed correcting" result,
     which returns an empty dict) - callers use None to detect the
@@ -101,7 +101,7 @@ def load_changelog(song_name: str):
 
 def collect_note_event_songs():
     """(song_name, midi_path, used_corrected) for every song with a merged
-    MIDI - corrected/<song>.mid preferred when it exists, merged/<song>.mid
+    MIDI - phase1_recommendation/data/corrected/<song>.mid preferred when it exists, phase1_recommendation/data/merged/<song>.mid
     otherwise."""
     if not MERGED_ROOT.is_dir():
         return []
@@ -167,7 +167,7 @@ def export_note_events(out_path: Path):
           f"({n_corrected_notes} flagged was_corrected)")
     if songs_missing_changelog:
         names = ", ".join(songs_missing_changelog[:5]) + (", ..." if len(songs_missing_changelog) > 5 else "")
-        print(f"  NOTE: {len(songs_missing_changelog)} song(s) have corrected/<song>.mid but no matching "
+        print(f"  NOTE: {len(songs_missing_changelog)} song(s) have phase1_recommendation/data/corrected/<song>.mid but no matching "
               f"_changelog.csv (not produced by correct_notes.py) - their notes are exported, "
               f"but was_corrected/correction_type/original_pitch are left blank for all of them: {names}")
 

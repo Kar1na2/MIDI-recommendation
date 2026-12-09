@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Chord canonicalization: maps a pitch-class set (as produced by
-output/chord_segments.csv, e.g. the string "0,3,6,8") to a
+phase1_recommendation/data/output/chord_segments.csv, e.g. the string "0,3,6,8") to a
 transposition-invariant canonical chord identity, using music21's
 pitch-class-set-theory implementation (Forte 1973 classification).
 
 Why this exists (Phase 3A design decision, see
-output/analysis/CHORD_ANALYSIS_DESIGN.md section 1 for the full writeup):
+phase1_recommendation/data/output/analysis/CHORD_ANALYSIS_DESIGN.md section 1 for the full writeup):
 the same progression transposed into a different key must map to the same
 canonical symbols before cross-song pattern mining or alignment means
 anything. Two invariances are in play and this module deliberately picks
@@ -65,7 +65,7 @@ class CanonicalChord:
 
 def parse_pitch_class_set(pcs_str: str) -> tuple[int, ...]:
     """'0,3,6,8' -> (0, 3, 6, 8). Matches the pitch_class_set column format
-    used by output/chord_segments.csv (see extract_chords.py / PIPELINE_MAP.md)."""
+    used by phase1_recommendation/data/output/chord_segments.csv (see extract_chords.py / PIPELINE_MAP.md)."""
     return tuple(sorted(int(x) for x in pcs_str.split(",") if x != ""))
 
 

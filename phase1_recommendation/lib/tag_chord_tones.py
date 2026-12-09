@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Chord-tone tagging stage: for every note in merged/<song_name>.mid's "other"
+Chord-tone tagging stage: for every note in phase1_recommendation/data/merged/<song_name>.mid's "other"
 track, look up the Chordino chord segment active at that note's onset
-(chords/<song_name>/other_chordnotes.csv, from extract_chords.py) and tag the
+(phase1_recommendation/data/chords/<song_name>/other_chordnotes.csv, from extract_chords.py) and tag the
 note chord_tone / non_chord_tone / no_chord_data based on pitch-class
-membership, writing chords/<song_name>/other_note_tags.csv (a sidecar next
+membership, writing phase1_recommendation/data/chords/<song_name>/other_note_tags.csv (a sidecar next
 to the chordnotes CSV it was derived from).
 
 This is a diagnostic/corroborating signal, independent of and downstream from
 both the ML transcription (Basic Pitch) and the chord detection (Chordino) -
-it only ever reads merged/*.mid and chords/*/other_chordnotes.csv, and only
+it only ever reads phase1_recommendation/data/merged/*.mid and chords/*/other_chordnotes.csv, and only
 adds a new other_note_tags.csv file next to each. Nothing here modifies
-merged/<song_name>.mid, other_chordnotes.csv, or any other existing file.
+phase1_recommendation/data/merged/<song_name>.mid, other_chordnotes.csv, or any other existing file.
 
 Tagging rule: a note's pitch class (MIDI pitch % 12) is compared against the
 set of pitch classes Chordino's chordnotes output reported present in the
@@ -27,15 +27,15 @@ whether that's "right" or "wrong" - a non-chord-tone is completely normal
 layer). rank_review_candidates.py turns this into a ranked list of segments
 worth a human look.
 
-Resumable: a song is skipped if chords/<song_name>/other_note_tags.csv
-already exists and is newer than both its merged/<song_name>.mid and
-chords/<song_name>/other_chordnotes.csv inputs.
+Resumable: a song is skipped if phase1_recommendation/data/chords/<song_name>/other_note_tags.csv
+already exists and is newer than both its phase1_recommendation/data/merged/<song_name>.mid and
+phase1_recommendation/data/chords/<song_name>/other_chordnotes.csv inputs.
 
 A song with a merged MIDI but no chordnotes CSV yet (extract_chords.py
 hasn't reached it) is skipped and logged, not silently dropped. A song whose
 inputs exist but fail to parse (malformed MIDI or CSV) is also logged, not
-allowed to crash the batch. Both land in chords/_tag_failures.log - a
-separate log from extract_chords.py's own chords/_failures.log, so the two
+allowed to crash the batch. Both land in phase1_recommendation/data/chords/_tag_failures.log - a
+separate log from extract_chords.py's own phase1_recommendation/data/chords/_failures.log, so the two
 stages' failures don't get mixed together.
 
 Usage (from the repo root; ARGS is forwarded as CLI flags):
@@ -57,7 +57,7 @@ MERGED_ROOT = repo_path('merged')
 CHORDS_ROOT = repo_path('chords')  # both the chordnotes input and the note-tags output live here
 CHORDNOTES_FILENAME = "other_chordnotes.csv"
 OUTPUT_FILENAME = "other_note_tags.csv"
-FAILURE_LOG = CHORDS_ROOT / "_tag_failures.log"  # distinct from extract_chords.py's chords/_failures.log
+FAILURE_LOG = CHORDS_ROOT / "_tag_failures.log"  # distinct from extract_chords.py's phase1_recommendation/data/chords/_failures.log
 
 CSV_HEADER = ["onset", "offset", "pitch", "pitch_class", "velocity",
               "segment_onset", "segment_offset", "chord_pitch_classes", "tag"]
@@ -68,7 +68,7 @@ TAG_NO_CHORD_DATA = "no_chord_data"
 
 
 def collect_jobs():
-    """(song_name, merged_path, chordnotes_path) for every merged/<song>.mid
+    """(song_name, merged_path, chordnotes_path) for every phase1_recommendation/data/merged/<song>.mid
     that also has a chordnotes CSV. Songs missing the chordnotes CSV are
     reported separately by find_missing_inputs(), not silently dropped here."""
     jobs = []
@@ -83,7 +83,7 @@ def collect_jobs():
 
 
 def find_missing_inputs():
-    """(song_name, merged_path) for every merged/<song>.mid whose chordnotes
+    """(song_name, merged_path) for every phase1_recommendation/data/merged/<song>.mid whose chordnotes
     CSV doesn't exist yet - e.g. extract_chords.py hasn't reached it."""
     missing = []
     if not MERGED_ROOT.is_dir():
@@ -111,7 +111,7 @@ def log_failure(song_name: str, error: str):
 
 
 def load_chord_segments(chordnotes_path: Path):
-    """chords/<song>/other_chordnotes.csv (one row per note-in-segment) ->
+    """phase1_recommendation/data/chords/<song>/other_chordnotes.csv (one row per note-in-segment) ->
     list of {onset, offset, pitch_classes: set[int]} sorted by onset, one
     entry per distinct chord segment."""
     by_segment = {}

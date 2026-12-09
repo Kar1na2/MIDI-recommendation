@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Chord extraction stage: runs the Chordino Vamp plugin (NNLS-Chroma) over the
-"other" Demucs stem of every song, writing chords/<song_name>/other_chordnotes.csv.
+"other" Demucs stem of every song, writing phase1_recommendation/data/chords/<song_name>/other_chordnotes.csv.
 
 This is a diagnostic/corroborating signal, independent of the ML transcription
 pipeline (Basic Pitch/ADTLib) - chord detection never reads or writes anything
 under midi/ or merged/, and nothing here modifies an existing MIDI file.
 
-Reads from stems/<song_name>/other.wav (output of separate_stems.py). Only the
+Reads from audio/separated/v1-stems/<song_name>/other.wav (output of separate_stems.py). Only the
 "other" stem is chorded - it's the harmonic/melodic bucket that actually
 carries chord identity; "bass" is usually monophonic and "drums" has none.
 
@@ -17,12 +17,12 @@ chord segment (one row per note, several rows sharing the same onset/offset),
 not a chord-name label - that's the raw pitch-class membership data the
 downstream chord-tone tagging pass (tag_chord_tones.py) needs. See
 "Chordino install" in the README for how the plugin itself is built (no
-sonic-annotator or system package involved - see tools/vamp-build/README.md).
+sonic-annotator or system package involved - see phase1_recommendation/tools/vamp-build/README.md).
 
-Resumable: a song is skipped if chords/<song_name>/other_chordnotes.csv
-already exists and is newer than stems/<song_name>/other.wav.
+Resumable: a song is skipped if phase1_recommendation/data/chords/<song_name>/other_chordnotes.csv
+already exists and is newer than audio/separated/v1-stems/<song_name>/other.wav.
 
-Failures are logged to chords/_failures.log instead of aborting the batch.
+Failures are logged to phase1_recommendation/data/chords/_failures.log instead of aborting the batch.
 
 Usage (from the repo root; ARGS is forwarded as CLI flags):
     make extract-chords                              # process everything
@@ -47,13 +47,13 @@ PLUGIN_KEY = "nnls-chroma:chordino"
 PLUGIN_OUTPUT = "chordnotes"
 CSV_HEADER = ["segment", "onset", "offset", "pitch", "pitch_class"]
 
-# Built by tools/vamp-build/ (see its README) into a plain directory of
-# plugin binaries - no system-wide Vamp plugin install involved.
-VAMP_PLUGIN_DIR = Path(__file__).resolve().parent.parent.parent / "tools" / "vamp-plugins"
+# Built by phase1_recommendation/tools/vamp-build/ (see its README) into a plain
+# directory of plugin binaries - no system-wide Vamp plugin install involved.
+VAMP_PLUGIN_DIR = repo_path('vamp_plugins')
 
 
 def collect_jobs():
-    """(song_name, input_wav_path) for every stems/<song>/other.wav that exists."""
+    """(song_name, input_wav_path) for every audio/separated/v1-stems/<song>/other.wav that exists."""
     jobs = []
     if not STEMS_ROOT.is_dir():
         return jobs
@@ -130,7 +130,7 @@ def main():
 
     if not VAMP_PLUGIN_DIR.is_dir():
         print(f"ERROR: {VAMP_PLUGIN_DIR} not found - build the Chordino plugin first "
-              f"(see tools/vamp-build/README.md).", file=sys.stderr)
+              f"(see phase1_recommendation/tools/vamp-build/README.md).", file=sys.stderr)
         sys.exit(1)
     os.environ["VAMP_PATH"] = str(VAMP_PLUGIN_DIR)
 
@@ -157,7 +157,7 @@ def main():
     import vamp
     if PLUGIN_KEY not in vamp.list_plugins():
         print(f"ERROR: {PLUGIN_KEY} not found by the Vamp host (VAMP_PATH={VAMP_PLUGIN_DIR}). "
-              f"Is the plugin built? See tools/vamp-build/README.md.", file=sys.stderr)
+              f"Is the plugin built? See phase1_recommendation/tools/vamp-build/README.md.", file=sys.stderr)
         sys.exit(1)
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)

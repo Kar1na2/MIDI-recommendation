@@ -131,8 +131,8 @@ class QueueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(genius_queue,'ROOT',Path(tmp)), \
              patch('requests.get',return_value=response):
             with self.assertRaises(genius_queue.GeniusPending): genius_queue.request('/search',{'q':'test'},'secret')
-            self.assertEqual(len(list((Path(tmp)/'data/genius_api/responses').rglob('*.json'))),1)
-            queue=read(Path(tmp)/'data/genius_queue.json')
+            self.assertEqual(len(list((Path(tmp)/rel_path('genius_cache','genius_api','responses')).rglob('*.json'))),1)
+            queue=read(Path(tmp)/rel_path('genius_cache','genius_queue.json'))
             self.assertEqual(next(iter(queue['requests'].values()))['status'],'waiting')
 
 
@@ -232,7 +232,7 @@ class CoreRecomputeTests(unittest.TestCase):
 
     def test_clicks_are_generated_only_on_explicit_request(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(core,'ROOT',Path(tmp)), patch.object(beats,'write_click') as write:
-            out=Path(tmp)/'outputs/test'; out.mkdir(parents=True)
+            out=Path(tmp)/rel_path('outputs','test'); out.mkdir(parents=True)
             save(out/'beats.json',{'data':{'raw_grid':grid(),'dbn_grid':grid()}})
             core.click({'id':'test','audio_path':'unused'},'both')
             self.assertEqual(write.call_count,2)

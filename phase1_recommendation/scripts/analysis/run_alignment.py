@@ -4,7 +4,7 @@ Phase 3A step 4: Smith-Waterman local alignment of retained candidate pairs
 of songs' canonical chord sequences, using the
 root-aware, key-invariant scoring validated in
 scripts/analysis/validate_alignment_sample.py (see
-output/analysis/CHORD_ANALYSIS_DESIGN.md section 4 for the full design
+phase1_recommendation/data/output/analysis/CHORD_ANALYSIS_DESIGN.md section 4 for the full design
 history, including the quality-only version this replaced after it found no
 significant matches at all).
 
@@ -44,19 +44,19 @@ repo's usual conventions (see the "Background run conventions" project
 memory): --dry-run / --limit smoke test first, then launch with
 run_in_background and monitor the log.
 
-Reads:  output/analysis/chord_sequences.csv
-Writes: output/analysis/chord_similarity_matrix.csv (streamed, one row per
+Reads:  phase1_recommendation/data/output/analysis/chord_sequences.csv
+Writes: phase1_recommendation/data/output/analysis/chord_similarity_matrix.csv (streamed, one row per
         pair, flushed after every row so a long run can be tailed/resumed
         conceptually - though this script does NOT skip already-written
         pairs on rerun, unlike the Phase 2 stage scripts; rerun writes a
         fresh file).
 
 Usage:
-    python -m scripts.analysis.run_alignment --dry-run
-    python -m scripts.analysis.run_alignment --limit 20      # smoke test
-    python -m scripts.analysis.run_alignment --workers 8      # parallel full run
-    python -m scripts.analysis.run_alignment                 # full corpus
-    python -m scripts.analysis.run_alignment --all-pairs    # historical quadratic run
+    python -m phase1_recommendation.scripts.analysis.run_alignment --dry-run
+    python -m phase1_recommendation.scripts.analysis.run_alignment --limit 20      # smoke test
+    python -m phase1_recommendation.scripts.analysis.run_alignment --workers 8      # parallel full run
+    python -m phase1_recommendation.scripts.analysis.run_alignment                 # full corpus
+    python -m phase1_recommendation.scripts.analysis.run_alignment --all-pairs    # historical quadratic run
 """
 from phase1_recommendation.paths import repo_path
 import argparse

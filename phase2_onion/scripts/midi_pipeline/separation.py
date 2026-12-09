@@ -57,7 +57,7 @@ def separate(audio_path, output_root, start=0., duration=None, model_name="htdem
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audio", type=Path, required=True)
-    parser.add_argument("--output-root", type=Path, default=repo_path('legacy_output', 'midi_pipeline/separations'))
+    parser.add_argument("--output-root", type=Path, default=repo_path('midi_pipeline_output', 'separations'))
     parser.add_argument("--start", type=float, default=0.)
     parser.add_argument("--duration", type=float)
     parser.add_argument("--model", choices=("htdemucs_ft", "htdemucs"), default="htdemucs_ft")

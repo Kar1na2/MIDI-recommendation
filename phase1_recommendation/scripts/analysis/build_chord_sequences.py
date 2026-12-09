@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 3A step 2: convert each song's chord segments (output/chord_segments.csv,
+Phase 3A step 2: convert each song's chord segments (phase1_recommendation/data/output/chord_segments.csv,
 ordered by start time) into a per-song sequence of canonical chord symbols,
 retaining duration and position. This is the unit both n-gram mining
 (mine_ngrams.py) and sequence alignment (run_alignment.py) operate on.
@@ -10,11 +10,11 @@ transposition-invariant, but deliberately keeps major/minor and other
 inversion-pairs distinct). segment_index is 0-based, per-song, in start-time
 order - this is positional information within the song, not a corpus-wide id.
 
-Reads:  output/chord_segments.csv (Phase 2 output, read-only)
-Writes: output/analysis/chord_sequences.csv
+Reads:  phase1_recommendation/data/output/chord_segments.csv (Phase 2 output, read-only)
+Writes: phase1_recommendation/data/output/analysis/chord_sequences.csv
 
 Usage:
-    python -m scripts.analysis.build_chord_sequences
+    python -m phase1_recommendation.scripts.analysis.build_chord_sequences
 """
 from phase1_recommendation.paths import repo_path
 import csv

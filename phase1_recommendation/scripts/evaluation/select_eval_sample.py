@@ -3,7 +3,7 @@
 Pick a random sample of songs for hand-labeled evaluation and scaffold empty
 ground-truth annotation templates for each one.
 
-Samples from songs that have a merged/<song>.mid (i.e. have been through the
+Samples from songs that have a phase1_recommendation/data/merged/<song>.mid (i.e. have been through the
 full separate -> transcribe -> merge pipeline), since evaluate_transcription.py
 scores against that merged output.
 

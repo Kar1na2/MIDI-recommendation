@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Phase 3B step 1: convert each song's note events (output/note_events_other.csv,
+Phase 3B step 1: convert each song's note events (phase1_recommendation/data/output/note_events_other.csv,
 ordered by onset) into a per-song sequence of melodic semitone intervals -
 the key-invariant "melodic DNA" alphabet for Phase 3B (see
-output/analysis/NOTE_ANALYSIS_DESIGN.md section 1 for the full rationale).
+phase1_recommendation/data/output/analysis/NOTE_ANALYSIS_DESIGN.md section 1 for the full rationale).
 
 interval_from_prev[i] = pitch[i] - pitch[i-1] (signed semitones), empty for
 each song's first note (no previous note to diff against - NOT dropped,
@@ -15,11 +15,11 @@ per the brief, all analysis should read post-correction pitches.
 This step is cheap and deterministic (no scoring/alignment), so unlike the
 alignment steps below it runs corpus-wide immediately, no smoke test needed.
 
-Reads:  output/note_events_other.csv (Phase 2 export, read-only)
-Writes: output/analysis/note_sequences.csv
+Reads:  phase1_recommendation/data/output/note_events_other.csv (Phase 2 export, read-only)
+Writes: phase1_recommendation/data/output/analysis/note_sequences.csv
 
 Usage:
-    python -m scripts.analysis.build_note_sequences
+    python -m phase1_recommendation.scripts.analysis.build_note_sequences
 """
 from phase1_recommendation.paths import repo_path
 import csv

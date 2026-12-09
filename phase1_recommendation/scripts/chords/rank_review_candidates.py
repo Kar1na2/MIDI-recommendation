@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Turns chords/<song_name>/other_note_tags.csv (from tag_chord_tones.py) into a
+Turns phase1_recommendation/data/chords/<song_name>/other_note_tags.csv (from tag_chord_tones.py) into a
 corpus-wide ranked list of chord segments with a high non-chord-tone density -
 candidates for a human to go listen to, on the theory that a segment where
 Basic Pitch's transcription and Chordino's independent chord read disagree a

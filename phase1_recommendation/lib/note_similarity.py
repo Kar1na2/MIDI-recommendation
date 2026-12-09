@@ -3,7 +3,7 @@
 Note-interval substitution scoring for the generic alignment engine
 (lib/sequence_alignment.py). This is Phase 3B's "pluggable score_fn" - the
 note-analysis analog of lib/chord_similarity.py. See
-output/analysis/NOTE_ANALYSIS_DESIGN.md section 2 for the full rationale;
+phase1_recommendation/data/output/analysis/NOTE_ANALYSIS_DESIGN.md section 2 for the full rationale;
 short version below.
 
 Alphabet: signed semitone intervals between consecutive notes
@@ -31,7 +31,7 @@ Calibration - same discipline as chord_similarity.py, but a DIFFERENT real
 bug was found here, worth recording the same way Phase 3A's two bugs were.
 
 Measured the corpus-frequency-weighted expected similarity between two
-INDEPENDENTLY drawn intervals (from output/analysis/note_sequences.csv's
+INDEPENDENTLY drawn intervals (from phase1_recommendation/data/output/analysis/note_sequences.csv's
 actual interval distribution): CORPUS_MEAN_SIMILARITY = 0.126 at WINDOW=6 -
 far below the 0.5 naive-midpoint Phase 3A's first (wrong) chord attempt
 used, and well below Phase 3A's own recalibrated random-chord baseline of

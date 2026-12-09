@@ -5,7 +5,7 @@ Smith-Waterman (local), hand-rolled rather than pulled from a
 bioinformatics library (biopython/edlib/parasail).
 
 Why hand-rolled, and why this module is chord-agnostic (Phase 3A design
-decision - see output/analysis/CHORD_ANALYSIS_DESIGN.md section 4): this is
+decision - see phase1_recommendation/data/output/analysis/CHORD_ANALYSIS_DESIGN.md section 4): this is
 built for reuse in Phase 3B (note-progression alignment, once the Phase 2
 export stage is corpus-wide) as well as Phase 3A (chord-progression
 alignment). Both callers plug in their own alphabet and their own

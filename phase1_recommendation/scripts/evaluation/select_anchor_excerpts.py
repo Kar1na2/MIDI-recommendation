@@ -11,20 +11,20 @@ Chordino harmonic-consistency signal instead of at random:
                        largely agrees with an independent chord read.
 
 Within each anchor song, scans contiguous runs of Chordino chord segments
-(chords/<song>/other_chordnotes.csv) for the 20-30s span that maximizes
+(phase1_recommendation/data/chords/<song>/other_chordnotes.csv) for the 20-30s span that maximizes
 (Anchor A) or minimizes (Anchor B) non-chord-tone density among its tagged
-notes (chords/<song>/other_note_tags.csv), among spans with at least
+notes (phase1_recommendation/data/chords/<song>/other_note_tags.csv), among spans with at least
 --min-notes notes so a short, noisy span can't win by chance. Segment-aligned
 rather than an arbitrary time slice, so the excerpt starts/ends on an actual
 chord change rather than mid-note.
 
 For each anchor's chosen window, writes:
     ground_truth_anchor/<song>_excerpt/{other,bass,drums}.wav   - the
-        matching slice of stems/<song>/{other,bass,drums}.wav, cropped and
+        matching slice of audio/separated/v1-stems/<song>/{other,bass,drums}.wav, cropped and
         re-zeroed to the excerpt's own timeline (regenerated every run -
         these are derived audio, not hand-authored)
     ground_truth_anchor/<song>_excerpt/merged_excerpt.mid       - the
-        matching slice of merged/<song>.mid's other/bass/drums tracks, same
+        matching slice of phase1_recommendation/data/merged/<song>.mid's other/bass/drums tracks, same
         re-zeroed timeline (also regenerated every run)
     ground_truth_anchor/<song>_excerpt/{other,bass,drums}.csv   - EMPTY
         ground-truth annotation templates (gt_format.py's schema), for hand

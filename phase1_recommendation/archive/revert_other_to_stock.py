@@ -23,7 +23,7 @@ output for all of them, split into two cases:
   under the 0.45 override, so there's nothing to restore) is re-transcribed
   from scratch with the now-reverted stock config.
 
-Both cases overwrite midi/<song_name>/other.mid unconditionally. This is a
+Both cases overwrite phase1_recommendation/data/midi/<song_name>/other.mid unconditionally. This is a
 one-off revert script, not resumable like transcribe_harmonic.py - it is
 meant to be run once, over the whole corpus. Does NOT touch bass.mid,
 drums.mid, or chord_segments.csv.
@@ -35,9 +35,9 @@ there) so a coincidental note-count match isn't mistaken for an identical
 transcription.
 
 Usage (from the repo root):
-    python3 -m scripts.transcription.revert_other_to_stock                 # everything
-    python3 -m scripts.transcription.revert_other_to_stock --limit 3       # smoke test
-    python3 -m scripts.transcription.revert_other_to_stock --dry-run       # list only
+    python3 -m phase1_recommendation.scripts.transcription.revert_other_to_stock                 # everything
+    python3 -m phase1_recommendation.scripts.transcription.revert_other_to_stock --limit 3       # smoke test
+    python3 -m phase1_recommendation.scripts.transcription.revert_other_to_stock --dry-run       # list only
 """
 import argparse
 import csv

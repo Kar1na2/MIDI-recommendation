@@ -19,9 +19,9 @@ from .run import execute
 from .store import digest, load_run, save
 
 TRACK_ID = "6rQCPgrLJMQavladOGpwZt"
-BASE = repo_path('legacy_output', 'midi_pipeline/phase3/meaningful-love-v1')
+BASE = repo_path('midi_pipeline_output', 'phase3/meaningful-love-v1')
 MIX = repo_path('liked_audio') / f"Silo - meaningful love - instrumental [{TRACK_ID}].mp3"
-OTHER = repo_path('instrumentals', 'stems') / TRACK_ID / "other.wav"
+OTHER = repo_path('instrumental_stems', TRACK_ID, "other.wav")
 LEGACY = repo_path('stems') / f"Silo - meaningful love - instrumental [{TRACK_ID}]"
 FOCUS = [6., 18.]
 CONTEXT = [0., 30.]
@@ -76,7 +76,7 @@ def prepare(root=BASE):
         "  songscription.mid (preferred)\n  songscription.musicxml (optional)\n"
         "  screenshots/ (optional PNG/JPG review evidence)\n\n"
         "Use reference.wav from this directory in the free 30-second demo. No login, payment, or demo-limit automation is used.\n"
-        "Then run: python -m scripts.midi_pipeline.phase3 compare --songscription-midi "
+        "Then run: python -m phase2_onion.scripts.midi_pipeline.phase3 compare --songscription-midi "
         f"{external.as_posix()}/songscription.mid\n", encoding="utf-8")
     annotations = {"schema": "human-note-review/1", "track_id": TRACK_ID,
                    "reference_audio_sha256": crops["reference"]["sha256"],
@@ -418,7 +418,7 @@ def generate_report(root, manifest=None, annotations=None, comparison=None):
 MODEL_PANES
 <h2>Inputs and evaluation state</h2><pre id="state"></pre><pre id="metrics"></pre>
 <p>External import location: <a href="external/README.txt">external/README.txt</a>. Manual note review is separate: <a href="human-annotations.json">human-annotations.json</a>.</p>
-<p>Reproduce: <code>python -m scripts.midi_pipeline.phase3 prepare</code>, then <code>python -m scripts.midi_pipeline.phase3 run</code>; after manually placing the Songscription file, run <code>python -m scripts.midi_pipeline.phase3 compare --songscription-midi output/midi_pipeline/phase3/meaningful-love-v1/external/songscription.mid</code>.</p>
+<p>Reproduce: <code>python -m phase2_onion.scripts.midi_pipeline.phase3 prepare</code>, then <code>python -m phase2_onion.scripts.midi_pipeline.phase3 run</code>; after manually placing the Songscription file, run <code>python -m phase2_onion.scripts.midi_pipeline.phase3 compare --songscription-midi phase2_onion/data/midi_pipeline/phase3/meaningful-love-v1/external/songscription.mid</code>.</p>
 SCREENSHOTS
 <script>const app=APP;const audio=document.getElementById('audio'),wave=document.getElementById('wave'),wc=wave.getContext('2d');
 const palette=['#1769aa','#e67700','#32965a','#944bbb','#c34254'];

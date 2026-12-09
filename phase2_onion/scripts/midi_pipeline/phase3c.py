@@ -16,7 +16,7 @@ import wave
 
 from .store import digest, load_run, save
 
-BASE = repo_path('legacy_output', 'midi_pipeline/phase3/meaningful-love-v1')
+BASE = repo_path('midi_pipeline_output', 'phase3/meaningful-love-v1')
 FOCUS = (6.0, 18.0)
 MODELS = ("yourmt3_mix", "yourmt3_other")
 SYNTH_RATE = 24000
@@ -508,7 +508,7 @@ def write_inspection_report(root, data):
     lines = [
         "# Phase 3C transcription inspection: Silo — Meaningful Love", "",
         "**Focus:** 6.000–18.000 seconds on the original recording clock  ",
-        "**Diagnostic:** `output/midi_pipeline/phase3/meaningful-love-v1/report.html`  ",
+        "**Diagnostic:** `phase2_onion/data/midi_pipeline/phase3/meaningful-love-v1/report.html`  ",
         "**Backend:** YourMT3+; this phase repairs inspection only and does not implement Phase 4.", "",
         "## Playback defect and repair", "",
         "The previous Phase 3 HTML used a bare relative `reference.wav` URL and Phase 3 had no dedicated local web server, audio route, byte-range handler, or server launch command. If that HTML was hosted outside its artifact directory, the relative asset did not resolve to the WAV; if opened as a local file, browser/app file-URL policy determined whether it could load. No Phase 3 listener was present on the inspection ports when audited. The precise browser console/network record from the original `0:00 / 0:00` screenshot was not available, so the report does not claim a retrospective HTTP status for that exact viewing session. The reproducibility defect was the unserved, context-dependent relative asset.", "",
@@ -553,7 +553,7 @@ def write_inspection_report(root, data):
         "The sorted/filterable focus table includes every event whose onset is in 6–18 seconds, with source, track/program, named pitch, MIDI pitch, exact onset/offset, duration, velocity and flags; confidence is shown as unavailable. It supports track/source/pitch filtering, seeking/highlighting, and CSV export. Mix and Other rolls share the same axes.", "",
         "The Songscription screenshot-assisted Phase 3B comparison and its human annotation template are preserved and linked from the new view. No independent note truth is supplied here. The revised inspection makes the events usable for listening, but it does not establish transcription accuracy or authorize Phase 4. Review candidate short events, instrument labels and missing-note suspicions against the reference audio, and only then record supported annotations.", "",
         "## Reproduction", "",
-        "Build this report and reconstructions in WSL with `output/amt/env/bin/python -B -m scripts.midi_pipeline.phase3c build`. Start the local browser server with `python -m scripts.midi_pipeline.phase3c serve --port 8768` from the repository root using the installed Windows Python, then open `http://127.0.0.1:8768/`. Health: `http://127.0.0.1:8768/api/health`. Stop the foreground server with Ctrl+C.", "",
+        "Build this report and reconstructions in WSL with `phase2_onion/data/amt/env/bin/python -B -m phase2_onion.scripts.midi_pipeline.phase3c build`. Start the local browser server with `python -m phase2_onion.scripts.midi_pipeline.phase3c serve --port 8768` from the repository root using the installed Windows Python, then open `http://127.0.0.1:8768/`. Health: `http://127.0.0.1:8768/api/health`. Stop the foreground server with Ctrl+C.", "",
         "## Verification", "",
         "On 2026-11-05, all 40 `scripts.midi_pipeline.test_pipeline` tests passed in the existing WSL Python 3.11 environment; this included a synthetic explicit-tempo MIDI test proving independent tick-to-second conversion, note pairing, program auditing, and detection of a missing note-off. Node's `--check` accepted the diagnostic JavaScript. The generated event table contained 138 onset-in-window events, and filtering to Other / track 0 showed 30 events; selecting note 0 displayed F4, MIDI 65, onset 8.240 s, offset 8.270 s, and 30.21 ms exactly, and sought both players to 8.240 s.", "",
         "The Windows localhost server returned 200 for the 30.000-second 48 kHz stereo PCM16 reference and both 30.000-second 24 kHz mono reconstructions, with `audio/wav`. It returned 206 with correct `Content-Range` for byte ranges on all three WAVs. The same headers and media durations loaded in the browser. I verified original WAV playback, Mix and Other synthesis playback, seek/volume, 0.5× speed, focus loop wrap, A/B source switching, screenshot loading, and the qualitative annotation control. No verified reference notes were created; the annotation smoke test remained only in the temporary browser tab and was not exported. The browser console had no warning/error entries. The page's volume/speed/timeline can be checked in the served report.", "",

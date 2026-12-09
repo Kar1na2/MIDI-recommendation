@@ -110,7 +110,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_output_guard_rejects_protected_roots(self):
         for root in (repo_path('outputs'),repo_path('mvp'),repo_path('pilot'),repo_path('reference_songs'),
-                     repo_path('published_audio'),repo_path('outputs','x')):
+                     repo_path('site_previews'),repo_path('outputs','x')):
             with self.assertRaises(Exception):
                 profiles.output_folder(root,'song')
 

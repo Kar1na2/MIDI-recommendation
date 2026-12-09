@@ -18,7 +18,7 @@ REPO = "https://huggingface.co/spaces/mimbres/YourMT3"
 REVISION = "5e66c1ea173a8186e0d20432b841d3180cc015b5"
 EXPERIMENT = "mc13_256_g4_all_v7_mt3f_sqr_rms_moe_wf4_n8k2_silu_rope_rp_b36_nops"
 CHECKPOINT = f"amt/logs/2024/{EXPERIMENT}/checkpoints/last.ckpt"
-DEFAULT_ROOT = repo_path('legacy_output', 'amt/yourmt3')
+DEFAULT_ROOT = repo_path('amt_output', 'yourmt3')
 
 
 def sha256(path):

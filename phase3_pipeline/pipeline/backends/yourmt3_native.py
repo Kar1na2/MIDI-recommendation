@@ -14,7 +14,7 @@ from typing import Protocol
 
 from .yourmt3_support import CHECKPOINT, CHECKPOINT_SHA, EXPERIMENT, REVISION, digest, fingerprint
 
-MODEL_ROOT = repo_path('legacy_output', 'amt/yourmt3')
+MODEL_ROOT = repo_path('amt_output', 'yourmt3')
 # Independently reviewed digest of yourmt3-source-lock.json; protects against a
 # mutable model manifest silently blessing changed implementation/checkpoint bytes.
 SOURCE_LOCK_SHA256 = "69fb4379ce44d6a0a4a58dc6958d0566b56d9373e0b894f9de29310a23392294"

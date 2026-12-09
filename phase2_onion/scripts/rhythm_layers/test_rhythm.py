@@ -8,7 +8,7 @@ import numpy as np
 import soundfile as sf
 
 from .align_vocals import split_timed_sections
-from .build_preview import assert_no_lyrics
+from .common import assert_no_lyrics
 from .patterns import SR, extract, grid, make_layers, cycle_summary, map_time
 
 

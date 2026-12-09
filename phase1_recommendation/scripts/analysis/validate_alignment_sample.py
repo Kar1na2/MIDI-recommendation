@@ -22,7 +22,7 @@ Not one of the final deliverables - scripts/analysis/run_alignment.py is
 the corpus-wide script this validates the design of.
 
 Usage:
-    python -m scripts.analysis.validate_alignment_sample
+    python -m phase1_recommendation.scripts.analysis.validate_alignment_sample
 """
 from phase1_recommendation.paths import repo_path
 import csv

@@ -5,7 +5,7 @@ allows a layer to inherit the same span when a finer stable split is absent.
 """
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import argparse
 import json
 import sqlite3
@@ -233,7 +233,7 @@ def make_view(view, duration, features, energies, depth):
 
 
 def analyze_track(track, assets):
-    paths = {part: ROOT / assets[part]["path"] for part in STEMS}
+    paths = {part: ROOT / remap(assets[part]["path"]) for part in STEMS}  # recorded under pre-2026-12-08 names
     data = {part: summarize(path) for part, path in paths.items()}
     duration = min(float(track["duration"]), *(item[2] for item in data.values()))
     energies = {part: item[1][:int(np.ceil(duration))] for part, item in data.items()}
@@ -259,7 +259,7 @@ def main():
     parser.add_argument("--watch", action="store_true", help="Analyze new separated stems until the download and separation queues finish")
     parser.add_argument("--watch-interval", type=int, default=90)
     parser.add_argument("--idle-timeout-minutes", type=int, default=30)
-    parser.add_argument("--output", type=Path, default=repo_path('bepop_site', 'data', 'instrumentals/songs'))
+    parser.add_argument("--output", type=Path, default=repo_path('instrumental_layers', 'songs'))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     def query_tracks():

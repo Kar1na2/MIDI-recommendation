@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-from phase1_recommendation.paths import ROOT, repo_path
+from phase1_recommendation.paths import ROOT, remap, repo_path
 import csv
 import json
 import re
 from pathlib import Path
 
-OUT = repo_path('legacy_output', 'analysis/rhythm_layers')
+OUT = repo_path('phase2_analysis', 'rhythm_layers')
 PRIVATE = OUT / "private"
-PREVIEW = repo_path('rhythm_preview')
 PARTS = ("bass", "drums", "other")
 SAMPLES = ("6QIY4JAyzPH6UuFsyndaPs", "7FT7a5DV7Mk6Mc9ZRJnX70", "6rQCPgrLJMQavladOGpwZt")
 
@@ -25,20 +24,32 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def assert_no_lyrics(value):
+    """Refuse any value that carries private lyric text (moved here from the deleted preview builder)."""
+    forbidden = {"lyrics", "lines", "timed_words", "alignment_text", "raw_alignment", "asr_transcript", "text"}
+    if isinstance(value, dict):
+        if forbidden.intersection(value):
+            raise ValueError("Private lyrics were found in the proposed public export")
+        for item in value.values(): assert_no_lyrics(item)
+    elif isinstance(value, list):
+        for item in value: assert_no_lyrics(item)
+
+
 def inventory():
     """Use ID-indexed exports and files; never open the live SQLite catalog."""
-    manifest = read_json(repo_path('bepop_site', 'data', 'instrumentals/manifest.json'))
+    manifest = read_json(repo_path('instrumental_layers', 'manifest.json'))
     originals = {}
-    for key in ("audio", "k_indie", "liked_audio"):
+    for key in ("corpus_audio", "k_indie", "liked_audio"):
         for path in repo_path(key).glob("*.mp3"):
             match = re.search(r"\[([A-Za-z0-9]{22})\]$", path.stem)
             if match:
                 originals[match[1]] = path.relative_to(ROOT).as_posix()
     # The first 75 recordings predate ID-based filenames. The ingestion log
     # explicitly links each Spotify ID to its existing local recording.
-    downloads = read_json(repo_path('liked_audio', 'download_manifest.json'), {})
+    downloads = read_json(repo_path('download_records', 'download_manifest.json'), {})
     for tid, record in downloads.items():
-        reference = record.get("duplicate_of")
+        # duplicate_of was recorded under pre-2026-12-08 names (e.g. audio/<name>.mp3).
+        reference = remap(record["duplicate_of"]) if record.get("duplicate_of") else None
         if tid not in originals and reference and (ROOT / reference).is_file():
             originals[tid] = Path(reference).as_posix()
     known_hashes = {record["sha256"]: originals[tid] for tid, record in downloads.items()
@@ -56,7 +67,8 @@ def inventory():
         for row in csv.DictReader(stream):
             part = Path(row["object_key"]).stem
             if part in PARTS:
-                dedicated.setdefault(row["track_id"], {})[part] = row["local_path"]
+                # local_path records the upload-time (pre-2026-12-08) name.
+                dedicated.setdefault(row["track_id"], {})[part] = remap(row["local_path"])
     rows = []
     for track in manifest["tracks"]:
         tid = track["track_id"]
