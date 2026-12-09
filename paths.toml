@@ -11,6 +11,7 @@ instrumental_audio = "audio/originals/instrumentals"    # instrumental-version M
 stems = "audio/separated/v1-stems"                      # v1 Demucs stems per song name (phase 1)
 instrumental_stems = "audio/separated/instrumentals"    # Demucs stems of the instrumentals per track id (phase 2)
 site_previews = "audio/site-previews"                   # the 75 MP3s tracked in docs/audio until 2026-12-09 (pending copyright remediation)
+voice_audio = "audio/voice"                             # generated speech (phase 5, never tracked)
 
 [data]  # git-ignored working data, inside the phase whose code wrote it
 download_records = "phase1_recommendation/data/downloads"   # download_manifest.json, failures and log of the liked-songs download
@@ -28,6 +29,7 @@ instrumental_layers = "phase2_onion/data/instrumental_layers"  # per-track layer
 phase2_logs = "phase2_onion/logs"
 outputs = "phase3_pipeline/outputs"                     # per-song pipeline outputs (phase 3+)
 genius_cache = "phase3_pipeline/genius_cache"           # Genius API/HTML caches + queue (lyric text: never track)
+voice_data = "phase5_voice/data"                        # phase-5 working data: renders metadata, corpora, features (ignored)
 
 [state]  # run state and protected outputs
 pilot = "phase2_onion/pilot"
@@ -46,6 +48,7 @@ emotion_vendor = "phase4_emotion/emotion/vendor"
 emotion_r2_vendor = "phase4_emotion/emotion_r2/vendor"
 emotion_r2_scratch = "phase4_emotion/emotion_r2/scratch"
 analysis_v2_model_cache = "phase3_pipeline/analysis_v2/model_cache"
+voice_model_cache = "phase5_voice/model_cache"           # TTS / aligner / ASR weights for phase 5 (ignored)
 
 [config]
 songs_yaml = "phase3_pipeline/songs.yaml"
