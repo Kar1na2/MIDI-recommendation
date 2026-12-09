@@ -164,4 +164,87 @@ Task V2, the 2-week voice MVP. Copied verbatim from the owner's kickoff message
 > Deliverables: results in phase5_voice.md with every number traced to a file; model card
 > (data, licenses, limits, no artist voices); local demo page. Day 14 is buffer.
 
+### Amendment 1 (2026-12-09)
+Copied verbatim from the owner's message (project chat, 2026-12-09 14:56 UTC).
+
+> Amendment 1 (2026-12-09). Read all of it before starting the next thread, and pass the
+> parts that apply to the thread running now. Update phase5_voice.md ("MVP plan") and the
+> project instructions to match. Nothing here relaxes a hard rule unless it says so.
+>
+> ## Two deliverables
+> - Voice Lite (like mvp_325): works end to end on the 325-song dev set. Done by Sun Dec 13
+>   KST; hard cap Mon Dec 14.
+> - Voice Full: confirmed on the Task K songs. Done by Wed Dec 23; Thu Dec 24 is buffer.
+> Lite cuts scope, never rigor: prereg, gates, verifier and no-fallback rules apply to both.
+>
+> ## T0 - Task K restart (first, about 2 h, before the next voice thread)
+> Diagnose the stop on unmapped GM programs 115/116, fix the mapping (log the decision; no
+> silent defaults), dry-run, then resume Task K detached in its own tmux window so it runs
+> while the voice threads work. Measure throughput over the first hour and report an ETA for
+> all pending songs. Task K writes only to its own paths; voice threads read only the 325 dev
+> outputs until Full. Voice GPU jobs must fit beside Task K; if they don't, tell me.
+> If Task K's ETA is later than Fri Dec 18 18:00 KST, tell me. Default: the confirmation set
+> is frozen to the songs finished by then, recorded in prereg.md before any is analysed.
+>
+> ## Lite phases (one thread each; start the next when the gate passes)
+> L0 Setup (Dec 10): the Phase 0 already running, trimmed. Survey timeboxed to 4 h, ONE
+>    backbone chosen by end of day (the 3-way comparison moves to Full). Corpus, speech
+>    prominence dataset, prereg.md covering Lite and Full, including the Task K
+>    confirmation set and its cutoff rule. Gate 0 as written.
+> L1 Features (Dec 11): Phase 1 on the English dev songs. Gate 1.
+> L2 Models (Dec 12): Phase 2b placement model and 2c transfer test (Gate 2). Emotion layer
+>    = corpus deltas only (Phase 3, first bullet). HV1/HV2 move to Full.
+> L3 Render + eval (Dec 13): renderer + CLI; 30 frozen test sentences; systems A, B, D;
+>    automatic metrics only (focus accuracy, SER direction, WER, plan-following error).
+>    "Lite results" section in phase5_voice.md, local demo page in frontend/voice-demo/
+>    (not deployed). Gate 4 + verifier. Local tag voice-lite-v1.
+>
+> ## Full phases
+> F1 (Dec 14-15): 3-backbone comparison (switch only if one clearly wins on the Gate 0
+>    metrics); HV1/HV2 on the dev set as registered.
+> F2 (Dec 16-18): song->speech quantile calibration (full Phase 3); planner v2; FastAPI
+>    (Phase 4).
+> F3 (Dec 19-20): features on the frozen Task K confirmation set; HV1/HV2 confirmation;
+>    placement model evaluated on Task K songs BEFORE any retraining; then retrain on dev +
+>    Task K for the release model.
+> F4 (Dec 21-23): full Phase 5 (60 sentences, A/B/C/D, listening page for me), model card,
+>    write-up. Local tag voice-full-v1.
+>
+> ## Site
+> Demos stay local. Putting one on the site is my later decision: it needs a TTS license
+> that allows redistributing outputs, and only pre-rendered clips of our own test
+> sentences. Prepare, don't deploy.
+>
+> ## Status updates
+> Keep phase5_voice/STATUS.md current, committing at each update, in exactly this format:
+> STATUS <Lite|Full> <phase id + name> - <YYYY-MM-DD HH:MM KST>
+> 1. Current phase: <id name> (<n> of 8)
+> 2. Done in this phase: <bullets, each with a number or file path>
+> 3. Left in this phase: <bullets>
+> 4. ETA: this phase <date time KST> (<high|med|low> confidence, why); Lite <date>;
+>    Full <date>
+> Gates: L0 . L1 . L2 . L3 . F1 . F2 . F3 . F4 (pass/fail/pending) | Task K: <done>/<total>,
+> ETA <time>
+> Blocked on me: <none | item>
+> Post it:
+> - at each phase start and end, and whenever a gate fails;
+> - at the first step boundary after 09:00 and 21:00 KST while a thread is running (push
+>   notification with lines 1 and 4; full block in STATUS.md);
+> - whenever I write "status" here (reply with the block, refreshed).
+> ETAs come from measured progress. When one slips, say so and why.
+>
+> ## Audits
+> - Every phase: the verifier subagent from the project instructions.
+> - After L3 and after F4, and whenever I write "audit <phase>": a separate thread that did
+>   not do the work. It reports AUDIT PASS/FAIL with a list covering:
+>   - every number in the report recomputed from its source file;
+>   - prereg.md committed before the first commit that reads outcome data (git log order);
+>   - no gate, threshold or hypothesis changed after registration without a listed
+>     deviation;
+>   - the phase diff has no silent fallbacks (bare except/pass, defaults substituted for
+>     missing data, swallowed model-load errors);
+>   - test counts equal or higher; protected hashes unchanged;
+>   - git ls-files has no audio, weights or lyric text; nothing pushed;
+>   - demo audio follows its plan JSON (forced alignment) for every frozen sentence.
+
 ## Running log
