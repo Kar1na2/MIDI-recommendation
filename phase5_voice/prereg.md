@@ -143,6 +143,16 @@ bootstrap over speakers (or documents), 2000 resamples, seed 20261209.
 for targets that pass; otherwise it uses the speech-trained ceiling model, and song data then
 feeds only the emotion shifts that HV1/HV2 support. Results go in plainly either way.
 
+Dataset fixed 2026-12-09 (L0, before download or any look at labels): crowdsourced emphasis
+annotations on LibriTTS (Morrison et al. 2024; data CC-BY-4.0), pending owner approval.
+- Utterances with >= 4 annotations only (974 per the dataset description).
+- Emphasis label: prominent if the word's prominence score (fraction of annotators) >= 0.5.
+- Pause label: words aligned with torchaudio MMS_FA to the LibriTTS audio; pause after = gap
+  to the next word >= 100 ms (sentence-final words excluded from the pause target).
+- Clusters for the bootstrap and folds: LibriTTS speaker id.
+If the owner does not approve it, the replacement dataset and its label rule are registered
+here before use.
+
 ## 4. Phase 5 evaluation
 
 Systems: A backbone default; B instruction-following expressive TTS with a style prompt
@@ -234,4 +244,5 @@ F1 compares three backbones on the section 1 protocol; the backbone is switched 
 another one passes Gate 0 and beats the current one on both E_dur and E_pause.
 
 ## Deviations
-None yet.
+None. (Section 3 dataset paragraph added 2026-12-09 fills an item the plan left open
+"fixed when the dataset is chosen", before any data was downloaded.)
