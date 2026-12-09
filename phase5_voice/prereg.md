@@ -196,7 +196,10 @@ Voice Lite evaluation (L3): 30 new sentences frozen before rendering: set U 18, 
 direction, WER, plan-following error). The same decision rule as above, on 18 set-U
 sentences; with n = 18 a null is likely and is reported as such (low power, stated up front).
 Gate 4 (Lite and Full): rendered durations and pauses follow the plan within 20% median
-error (E_dur and E_pause as in section 1).
+error (E_dur and E_pause as in section 1). Also reported, not gating (added 2026-12-09 after
+the L0 verifier found 4 of 5 aligner-measured 150 ms gaps within 4 dB of speech level): for
+each planned pause, gap RMS level relative to median speech level, and the fraction of planned
+pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
 
 ## 5. Phase 1 (L1) feature rules fixed in advance
 
@@ -245,4 +248,5 @@ another one passes Gate 0 and beats the current one on both E_dur and E_pause.
 
 ## Deviations
 None. (Section 3 dataset paragraph added 2026-12-09 fills an item the plan left open
-"fixed when the dataset is chosen", before any data was downloaded.)
+"fixed when the dataset is chosen", before any data was downloaded. Section 4 non-gating acoustic pause check added the same
+day; it changes no gate.)

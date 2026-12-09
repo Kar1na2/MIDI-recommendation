@@ -248,3 +248,40 @@ Copied verbatim from the owner's message (project chat, 2026-12-09 14:56 UTC).
 >   - demo audio follows its plan JSON (forced alignment) for every frozen sentence.
 
 ## Running log
+
+### L0 Setup (was Phase 0) - done - 2026-12-10 KST
+**Did:** branch `voice/mvp`; plan + Amendment 1 copied here; prereg.md for Lite and Full
+(Gate 0 protocol committed `f52b4df` before any render; rest `b9a5b91`, `9260180`); repo and
+machine check; data inventory; TTS/corpus/prominence survey; Gate 0 on one backbone;
+independent verifier. T0 (Task K) diagnosed, restart waits on the owner.
+
+**Numbers**
+- GPU RTX 4060 Ti 16,380 MiB; `make test` 225 pass (`phase5_voice/phase0/a_repo_machine.md`).
+- 325 songs, 306 vocal, 118 English vocal; all 118 have vocal stem, lyrics, beats and >= 1
+  section with all six labels (909 sections); only 41 have stored word starts (LRCLIB), none
+  have stored per-word WhisperX timings; 243 artists, median 1 song
+  (`phase5_voice/inventory/summary.json`, `per_song.csv`; verified `phase5_voice/phase0/VERIFY_L0.md`).
+- Gate 0, Kokoro-82M `af_heart`: E_dur 0.110 (null 0.250, 60 words), E_pause 0.197 (null
+  0.665, 10 pauses); WER default 0.000, controlled 0.017; RTF 0.018 / 0.028; peak VRAM 0.7 GB
+  (+1.3 GB aligner, ~4.1 GB Whisper large-v3) (`phase5_voice/phase0/gate0_summary.json`,
+  `gate0_words.csv`; E values recomputed exactly by the verifier from its own re-alignment).
+- Control demo: F0 x1.25 on one word -> +3.19 st measured (requested +3.86), others -0.04 st;
+  energy offset -> +1.59 dB on the word (`phase5_voice/phase0/c_survey_backbones.md`).
+- Caveat: only 2 of 10 scheduled pauses are >= 20 dB below speech; 4 of 5 150 ms gaps are
+  within 4 dB (aligner boundary, not silence) (`VERIFY_L0.md`). Added to Gate 4 as a reported
+  check.
+
+**Gate 0: pass** (E_dur 0.110 <= 0.20, E_pause 0.197 <= 0.20, both below null). Pause margin thin.
+
+**Files changed:** phase5_voice.md, phase5_voice/{prereg.md, STATUS.md, inventory/, phase0/},
+paths.toml (3 keys), .gitignore (2 lines). Ignored: audio/voice/phase0/kokoro/ (17 wavs),
+phase5_voice/{data,model_cache}/ (4.4 GB weights). Venvs /home/usr/venvs/voice-{kokoro,eval}.
+
+**Needs owner:** approve backbone Kokoro-82M; baseline (b) Qwen3-TTS-12Hz-1.7B-CustomVoice
+(Parler-TTS Mini fallback); corpus (MSP-Podcast needs your signed academic licence; EARS
+CC BY-NC as interim); prominence set (LibriTTS crowdsourced emphasis, CC-BY-4.0); Task K
+restore vs rewrite.
+
+**Next:** L1 Features (word re-alignment on vocal stems, prereg section 5, Gate 1). Notes for
+L1: 4 pilot songs live only under `phase3_pipeline/mvp_325/songs/`; keep torchaudio <= 2.8
+(`forced_align`).
