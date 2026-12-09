@@ -1,5 +1,5 @@
-STATUS Lite L1 Features - 2026-12-10 01:05 KST
-Now: L1 step 1 of 6, "registering L1 details + building word re-alignment" (~1.5 h, then alignment run ~2-3 h GPU)
+STATUS Lite L1 Features - 2026-12-10 00:40 KST
+Now: L1 step 1 of 6, "registering L1 details + building word re-alignment" (~1 h to write, then alignment run, est. 1-2 h GPU)
 1. Current phase: L1 Features (2 of 8)
 2. Done in this phase:
    - prereg.md section 5b: L1 implementation details registered before any alignment output

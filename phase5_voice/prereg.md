@@ -305,4 +305,5 @@ another one passes Gate 0 and beats the current one on both E_dur and E_pause.
 ## Deviations
 None. (Section 3 dataset paragraph added 2026-12-09 fills an item the plan left open
 "fixed when the dataset is chosen", before any data was downloaded. Section 4 non-gating acoustic pause check added the same
-day; it changes no gate.)
+day; it changes no gate. Section 5b added 2026-12-10 KST before any L1 alignment or feature
+output: implementation details that section 5 left open; no threshold or rule changed.)
