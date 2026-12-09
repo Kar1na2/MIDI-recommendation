@@ -1,6 +1,6 @@
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; import assert from 'node:assert/strict';
 import {buildSong} from './model.mjs'; import {summarizeSections} from './summaries.mjs';
-import paths from '../../phase1_recommendation/paths.cjs';
+import paths from '../phase1_recommendation/paths.cjs';
 const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 const here=path.dirname(fileURLToPath(import.meta.url)), root=paths.ROOT, out=path.resolve(process.env.BEPOP_SITE_EXPORT_DIR || paths.repoPath('site_export'));
 const {catalog}=JSON.parse(fs.readFileSync(path.join(out,'app-data/catalog.json'),'utf8'));

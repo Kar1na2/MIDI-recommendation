@@ -8,7 +8,7 @@ import { buildEmotionData, localCatalog, sourceFolder, dataFolder } from './buil
 import { sectionWindow, selectedEmotionSections, overlaps, describeValue, missingLabel, curvePaths, corpusCallout } from './emotion.mjs';
 import { percentile, percentileBand, makeCalibration, buildSongReadings, wordsAgreement, musicTrend, readingWords, togetherLabel } from './emotion_readings.mjs';
 import { renderEmotion, updateEmotionTime, appendEmotionDetails } from './emotion_view.mjs';
-import paths from '../../phase1_recommendation/paths.cjs';
+import paths from '../phase1_recommendation/paths.cjs';
 const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
 const root = paths.ROOT;

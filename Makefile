@@ -24,13 +24,13 @@ test:
 	$(PYTHON) -B -m unittest discover -s phase3_pipeline/tests -v
 	$(PYTHON) -B -m unittest discover -s phase4_emotion/emotion -p 'test_*.py' -v
 	$(PYTHON) -B -m unittest discover -s phase4_emotion/emotion_r2 -p 'test_*.py' -v
-	$(PYTHON) -B -m unittest discover -s phase3_pipeline/frontend -p 'test_*.py' -v
-	"$(NODE)" --test phase3_pipeline/frontend/test.mjs phase3_pipeline/frontend/test_summaries.mjs phase3_pipeline/frontend/test_emotion.mjs phase3_pipeline/frontend/test_music.mjs
+	$(PYTHON) -B -m unittest discover -s frontend -p 'test_*.py' -v
+	"$(NODE)" --test frontend/test.mjs frontend/test_summaries.mjs frontend/test_emotion.mjs frontend/test_music.mjs
 
-# Suites that were never part of `make test` (display 6, audio-host worker 5, rhythm player 1).
+# Suites that were never part of `make test` (display 6, audio-host worker 5). The rhythm-player
+# check (1) was removed on 2026-12-09 with the rhythm-layer preview it tested: 12 -> 11.
 test-extra:
 	$(PYTHON) -B -m unittest discover -s phase4_emotion/emotion_r2/display -p 'test_*.py' -v
 	"$(NODE)" --test phase2_onion/instrumental_audio_host/worker.test.mjs
-	"$(NODE)" phase2_onion/scripts/rhythm_layers/test_player.cjs
 
 test-all: test test-extra

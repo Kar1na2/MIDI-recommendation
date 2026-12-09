@@ -23,7 +23,7 @@ export function parseCSV(text) {
 
 export function buildCatalog(sampleText, summaryText, expectedCount = 300) {
   const sample = parseCSV(sampleText), summaries = parseCSV(summaryText);
-  if (sample.length !== expectedCount) throw new Error(`MVP sample.csv has ${sample.length} songs; expected ${expectedCount}.`);
+  if (sample.length !== expectedCount) throw new Error(`mvp/sample.csv has ${sample.length} songs; expected ${expectedCount}.`);
   const byId = new Map(summaries.map(row => [row.track_id, row]));
   if (summaries.length !== sample.length || byId.size !== sample.length || new Set(sample.map(s => s.id)).size !== sample.length) throw new Error('The MVP song list and summary membership do not match.');
   return sample.map(row => {

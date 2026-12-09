@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCSV } from './model.mjs';
-import paths from '../../phase1_recommendation/paths.cjs';
+import paths from '../phase1_recommendation/paths.cjs';
 const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
 const webRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -44,9 +44,10 @@ function sourceAudio(id, dir = songDir(id)) {
   const record = JSON.parse(fs.readFileSync(path.join(dir, 'tuning.json'), 'utf8'));
   const source = record.data?.source_audio_path;
   if (typeof source !== 'string' || !source.startsWith('/mnt/d/')) throw new Error('The source MP3 has no supported explicit /mnt/d/ path.');
-  const absolute = path.resolve('D:/', source.slice('/mnt/d/'.length));
+  // Recorded before the reorganisations (liked-audio/...): resolve to today's location via the path map.
+  const absolute = paths.currentPath(path.resolve('D:/', source.slice('/mnt/d/'.length)));
   const rel = path.relative(paths.repoPath('liked_audio'), absolute);
-  if (rel.startsWith('..') || path.isAbsolute(rel) || path.extname(absolute).toLowerCase() !== '.mp3') throw new Error('The registered source is outside liked-audio or is not an MP3.');
+  if (rel.startsWith('..') || path.isAbsolute(rel) || path.extname(absolute).toLowerCase() !== '.mp3') throw new Error('The registered source is outside audio/originals/liked or is not an MP3.');
   return absolute;
 }
 function sendError(res, status, message) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ error: message })); }

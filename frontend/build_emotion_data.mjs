@@ -7,7 +7,7 @@ import { makeCalibration, buildSongReadings } from './emotion_readings.mjs';
 import { musicCalibration, calibrationSummary as musicCalibrationSummary, buildMusicSections, isMusicFeature } from './music_readings.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import paths from '../../phase1_recommendation/paths.cjs';
+import paths from '../phase1_recommendation/paths.cjs';
 const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
 const root = paths.ROOT;
@@ -110,7 +110,7 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
     const reading = buildSongReadings(entry.data, entry.sections, calibration, { probabilities, l1, descriptions });
     let windows = { status: 'unavailable', sections: {} };
     if (metadataRoot === root && !windowExport.readerError) {
-      windows = await readOptional(`frontend/scratch/music-windows/${id}.json`) || windows;
+      windows = await readOptional(rel('frontend_scratch', `music-windows/${id}.json`)) || windows;
     }
     reading.music = buildMusicSections(entry, musicReference, windows);
     const musicSections = Object.values(reading.music.sections);

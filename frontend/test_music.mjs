@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { musicCalibration, buildMusicSections, featureReading, musicAgreement, movement, musicSummary, isMusicFeature, energyWords } from './music_readings.mjs';
-import paths from '../../phase1_recommendation/paths.cjs';
+import paths from '../phase1_recommendation/paths.cjs';
 const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
 const root = paths.ROOT;

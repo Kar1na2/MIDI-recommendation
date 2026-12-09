@@ -2,7 +2,7 @@
 
 This feature keeps vocal form separate from instrumental pattern analysis. It does not train a classifier or compare songs with one another.
 
-The local player lives in `preview/rhythm-layers/` (paths.toml key `rhythm_preview`). Production remains in the bepop site (`phase1_recommendation/bepop_site/`, `docs/` before 2026-12-08) until the review is approved.
+The analysis modules remain. The local player and its page export (`build_preview.py`, `serve_preview.py`, `validate_preview.py`, `test_player.cjs`, `diagnose_other.py`) were removed on 2026-12-09 with the other frontend experiments. They are in history at `26f8de8`; the untracked `preview/` output is in `MIDI-recommendation-removed-2026-12-08/preview/`. Their generated reports stay in `phase2_onion/data/analysis/` (paths.toml `phase2_analysis`).
 
 ## Files
 
@@ -13,26 +13,18 @@ The local player lives in `preview/rhythm-layers/` (paths.toml key `rhythm_previ
 | `source_overrides.json` | Supplied URLs, known language, timing review targets, and explicitly attributed listening annotations |
 | `align_vocals.py` | Stable-ts word alignment against known text, preserved source-section splits, and independent bounded ASR review |
 | `patterns.py` | Binary attack grids, normalized harmonic sequences, recurrent figures, two pattern rings, and instrumental/original clock matching |
-| `build_preview.py` | Sanitized page data, vocal/instrumental boundary statistics, missing-source reporting, and sample report |
-| `serve_preview.py` | Read-only localhost preview, registered audio routes, and HTTP byte-range seeking |
 | `test_rhythm.py` | Gain/ramp invariance, source-heading timing, drum pitch independence, private-data export, and clock safety checks |
-| `test_player.cjs` | Actual player regression checks for absolute record position, passage seeking, pause/end, and the WAV clock |
-| `diagnose_other.py` | Reproduce Silo Other analysis without listening overrides; generate plots, candidate scores, source fingerprint, and a self-contained visual report |
 
 ## Dependencies and commands
 
-Run analysis in the repository's WSL `.venv` with its existing librosa, NumPy, SciPy, SoundFile, Numba, PyTorch, and CUDA setup. The optional lyric-alignment additions are `stable-ts==2.19.1`, `beautifulsoup4`, and `rapidfuzz`. The default aligner is Whisper large-v3. `serve_preview.py` uses only the Python standard library and can run from Windows.
+Run analysis in the repository's WSL `.venv` with its existing librosa, NumPy, SciPy, SoundFile, Numba, PyTorch, and CUDA setup. The optional lyric-alignment additions are `stable-ts==2.19.1`, `beautifulsoup4`, and `rapidfuzz`. The default aligner is Whisper large-v3.
 
 ```sh
 .venv/bin/python -m phase2_onion.scripts.rhythm_layers.fetch_lyrics --limit 3
 .venv/bin/python -m phase2_onion.scripts.rhythm_layers.align_vocals --limit 3
-.venv/bin/python -m phase2_onion.scripts.rhythm_layers.build_preview --samples
-python -m phase2_onion.scripts.rhythm_layers.serve_preview
-node phase2_onion/scripts/rhythm_layers/test_player.cjs
-.venv/bin/python -m phase2_onion.scripts.rhythm_layers.diagnose_other
 ```
 
-Use `--track-id <Spotify ID>` to inspect one recording. Fetch/alignment scripts retain their local indexes; `--force` refreshes a selected record. `build_preview --resume` reuses sanitized per-track results; omit `--resume` after changing methodology or inputs. Without `--samples` or `--limit`, the builder attempts the catalog, recording missing inputs explicitly. Missing lyric sources remain pending; it does not invent section names or assign another version's lyrics.
+Use `--track-id <Spotify ID>` to inspect one recording. Fetch/alignment scripts retain their local indexes; `--force` refreshes a selected record. Missing lyric sources remain pending; it does not invent section names or assign another version's lyrics.
 
 Normal public page failures, source ambiguity, and access restrictions are recorded. No access controls are bypassed. A source title marked instrumental is excluded from vocal-lyric alignment even when a related lyric URL is supplied.
 
@@ -50,10 +42,8 @@ Vocal timings are model candidates. Preserved source-heading splits are preferre
 
 ## Local and public data
 
-`output/analysis/rhythm_layers/private/` contains lyric text and full word/ASR results, and remains ignored. `preview/rhythm-layers/data.json` is generated and ignored. The exporter accepts an allowlist of vocal metadata and rejects transcript/word fields before writing the page data. `output/analysis/RHYTHM_VOCAL_PREVIEW_REPORT.md` is the review artifact.
-
-The localhost audio endpoint supports partial MP3/WAV reads. Playback seeks to the selected window, stops at its end, and resumes from the paused position. The slider shows progress within the passage; the radial stylus shows absolute time in the whole displayed recording, on the same clock as its ring arcs. Main-disc arcs use the original MP3 clock; stem-disc arcs use that instrumental WAV's clock.
+`phase2_onion/data/analysis/rhythm_layers/private/` contains lyric text and full word/ASR results, and remains ignored. `common.assert_no_lyrics` rejects transcript/word fields in anything meant for display. `phase2_onion/data/analysis/RHYTHM_VOCAL_PREVIEW_REPORT.md` is the review artifact.
 
 ## Inspect a missed Other pattern
 
-`diagnose_other` reads the registered WAV and the same feature extractor, pulse estimator, grid, and cycle scorer as the player. It reruns cuts **without** the supplied listening anchors, plots those separately, and verifies candidate-score parity with `cycle_summary`. Its extra constant-Q spectrogram preserves pitch register for inspection only; it does not silently change the current detector. Generated charts/metrics and the embedded-figure HTML stay local under `output/analysis/meaningful_love_other/`; a served copy is at `/diagnostics/meaningful-love-other/`. The authored Markdown findings are in `output/analysis/MEANINGFUL_LOVE_OTHER_DIAGNOSTIC.md`.
+The removed `diagnose_other.py` reran the Silo Other cuts without the supplied listening anchors. Its charts and metrics are in `phase2_onion/data/analysis/meaningful_love_other/`, and its findings are in `phase2_onion/data/analysis/MEANINGFUL_LOVE_OTHER_DIAGNOSTIC.md` (both ignored, local).

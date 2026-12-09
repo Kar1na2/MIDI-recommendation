@@ -1,5 +1,5 @@
 """Regression checks against the unchanged 253-pattern ATTITUDE reference."""
-from phase1_recommendation.paths import ROOT
+from phase1_recommendation.paths import repo_path
 import json
 import unittest
 from pathlib import Path
@@ -16,8 +16,7 @@ class PatternNotationTests(unittest.TestCase):
             expand_onset_notation("x", 16)
 
     def test_all_253_reference_patterns_round_trip(self):
-        root = ROOT
-        path = root / "outputs" / "aespa-attitude" / "patterns.json"
+        path = repo_path("outputs", "aespa-attitude", "patterns.json")
         patterns = json.loads(path.read_text(encoding="utf-8"))["data"]["patterns"]
         self.assertEqual(len(patterns), 253)
         old_passes = 0

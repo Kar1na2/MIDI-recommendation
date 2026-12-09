@@ -28,4 +28,37 @@ function relPath(key, ...parts) {
   return path.join(PATHS[key], ...parts);
 }
 
-module.exports = { ROOT, PATHS, repoPath, relPath };
+// Recorded old paths -> today's (same rules as paths.py remap(): both reorganisation passes in
+// phase1_recommendation/reorg/path_map.json, longest prefix first; "unchanged" entries map to themselves).
+let passes = null;
+function passPairs(record) {
+  const pairs = record.moves.map(m => [m.old, m.new]).concat(record.unchanged.map(u => [u.path, u.path]));
+  return pairs.sort((a, b) => b[0].length - a[0].length);
+}
+function applyPass(p, pairs) {
+  for (const [before, after] of pairs) {
+    if (before.endsWith('/')) {
+      if (p.startsWith(before)) return after + p.slice(before.length);
+      if (p === before.slice(0, -1)) return after.slice(0, -1);
+    } else if (p === before) return after;
+  }
+  return p;
+}
+function remap(old) {
+  if (!passes) {
+    const data = JSON.parse(fs.readFileSync(repoPath('path_map'), 'utf8'));
+    passes = [passPairs(data), passPairs(data.second_pass)];
+  }
+  let p = String(old).replace(/\\/g, '/');
+  for (const pairs of passes) p = applyPass(p, pairs);
+  return p;
+}
+// Today's absolute path for an absolute path recorded under the repository root before the
+// reorganisations (e.g. tuning.json source_audio_path); a path outside the repository is unchanged.
+function currentPath(recorded) {
+  const rel = path.relative(ROOT, recorded);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return recorded;
+  return path.join(ROOT, remap(rel.split(path.sep).join('/')));
+}
+
+module.exports = { ROOT, PATHS, repoPath, relPath, remap, currentPath };

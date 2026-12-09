@@ -8,15 +8,109 @@ import json
 from pathlib import Path
 import re
 import statistics
+import struct
 import sys
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for direct runs
 from phase1_recommendation.paths import repo_path
-from phase1_recommendation.scripts.webexport.build_arpeggio_experiment_page_data import read_midi
 
 OUT = repo_path('legacy_output', 'analysis/arpeggio_experiment/classical_apex')
 BASE = 'https://www.mutopiaproject.org'
+
+
+# Moved here from scripts/webexport/build_arpeggio_experiment_page_data.py (removed 2026-12-09).
+def variable_length(data: bytes, offset: int) -> tuple[int, int]:
+    value = 0
+    while True:
+        byte = data[offset]
+        offset += 1
+        value = (value << 7) | (byte & 0x7F)
+        if byte < 0x80:
+            return value, offset
+
+
+def read_midi(path: Path) -> list[tuple[float, float, int, int]]:
+    """Read note events from a standard PPQN MIDI file without third-party packages."""
+    data = path.read_bytes()
+    if data[:4] != b"MThd":
+        raise ValueError(f"Not a standard MIDI file: {path}")
+    header_length = struct.unpack_from(">I", data, 4)[0]
+    _, track_count, division = struct.unpack_from(">HHH", data, 8)
+    if division & 0x8000:
+        raise ValueError(f"SMPTE time division is not supported: {path}")
+    offset = 8 + header_length
+    tracks: list[list[tuple[int, int, int, int]]] = []
+    # seconds_at supplies the default only before an explicit tempo event.
+    # Including a synthetic tick-zero event here could override faster scores.
+    tempos: list[tuple[int, int]] = []
+    for _ in range(track_count):
+        if data[offset:offset + 4] != b"MTrk":
+            raise ValueError(f"Malformed track chunk: {path}")
+        size = struct.unpack_from(">I", data, offset + 4)[0]
+        track = data[offset + 8:offset + 8 + size]
+        offset += 8 + size
+        cursor = tick = running = 0
+        events = []
+        while cursor < len(track):
+            delta, cursor = variable_length(track, cursor)
+            tick += delta
+            status = track[cursor]
+            if status < 0x80:
+                status = running
+            else:
+                cursor += 1
+                if status < 0xF0:
+                    running = status
+            if status == 0xFF:
+                meta = track[cursor]
+                length, cursor = variable_length(track, cursor + 1)
+                payload = track[cursor:cursor + length]
+                cursor += length
+                if meta == 0x51 and length == 3:
+                    tempos.append((tick, int.from_bytes(payload, "big")))
+                if meta == 0x2F:
+                    break
+            elif status in (0xF0, 0xF7):
+                length, cursor = variable_length(track, cursor)
+                cursor += length
+                running = 0
+            else:
+                kind = status & 0xF0
+                channel = status & 0x0F
+                first = track[cursor]
+                cursor += 1
+                second = 0
+                if kind not in (0xC0, 0xD0):
+                    second = track[cursor]
+                    cursor += 1
+                if kind in (0x80, 0x90):
+                    events.append((tick, kind, first, second, channel))
+        tracks.append(events)
+
+    tempo_points = sorted(set(tempos))
+    def seconds_at(target_tick: int) -> float:
+        seconds = 0.0
+        previous_tick = 0
+        tempo = 500_000
+        for tick, next_tempo in tempo_points:
+            if tick > target_tick:
+                break
+            seconds += (tick - previous_tick) * tempo / (division * 1_000_000)
+            previous_tick, tempo = tick, next_tempo
+        return seconds + (target_tick - previous_tick) * tempo / (division * 1_000_000)
+
+    result = []
+    for events in tracks:
+        active: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for tick, kind, pitch, velocity, channel in events:
+            key = (channel, pitch)
+            if kind == 0x90 and velocity > 0:
+                active.setdefault(key, []).append((tick, velocity))
+            elif key in active:
+                start_tick, start_velocity = active[key].pop(0)
+                result.append((seconds_at(start_tick), seconds_at(tick), pitch, start_velocity))
+    return result
 
 
 def rising_runs(path: Path, min_note: int, max_note: int, max_gap: float) -> list:
