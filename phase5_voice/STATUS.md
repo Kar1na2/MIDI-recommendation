@@ -1,4 +1,4 @@
-STATUS Lite L0 Setup - backbone survey + Gate 0 renders (updated 2026-12-10 00:25 KST)
+STATUS Lite L0 Setup - backbone survey + Gate 0 renders (updated 2026-12-10 00:09 KST)
 Now: L0 step "choose backbone": survey (4 h box) then Gate 0 on one backbone, ~6-8 h from 00:00 KST; scoring files have started to appear.
 1. Current phase: L0 Setup (1 of 8)
 2. Done in this phase:
