@@ -151,15 +151,18 @@ def mcnemar_exact(b, c, one_sided=True):
 
 
 def gate4(name):
-    """Plan following for D/D0: word target = its model-frame span in the render; pause targets =
-    planned silences; observed from MMS_FA (E_dur, E_pause) and 1b silence (E_pause_sil)."""
+    """Gate 4 under prereg 1d: (i) median |1b silent run - inserted| / inserted <= 0.20;
+    (ii) mean aligner bias (MMS_FA gap - planned target) with sentence-bootstrap 95% CI
+    (2,000, default_rng(20261220)) inside +/-25 ms; (iii) E_dur <= 0.20 (word target = its
+    model-frame span in the render). Old 1c numbers (E_pause, E_pause_sil vs target) reported."""
     import soundfile as sf
-    sys.path.insert(0, str(ROOT / 'phase5_voice' / 'l2'))
     from gate2_libritts import silence_pauses
+    sys.path.insert(0, str(HERE))
+    from renderer import inserted_for
     plans = json.loads((HERE / 'plans.json').read_text())[name]
     rend = json.loads(repo_path('voice_data', f'l3/render_{name}.json').read_text())
     meas = {r['id']: r for r in json.loads((OUT / f'measures_{name}.json').read_text())}
-    ed, ep, es = [], [], []
+    ed, sil_err, old_ep, old_es, bias_by_sent = [], [], [], [], []
     for sid, p in plans.items():
         sp = meas[sid]['spans']; ms = rend[sid]['model_spans']
         for (a, b), (ma, mb) in zip(sp, ms):
@@ -167,12 +170,27 @@ def gate4(name):
             if t > 0:
                 ed.append(abs((b - a) - t) / t)
         x, sr = sf.read(str(AUD / name / f'{sid}.wav'), dtype='float32')
-        sil = silence_pauses(sp, x, sr)
+        sil = silence_pauses(sp, x, sr); bs = []
         for c in p['chunks'][:-1]:
-            k = c['end'] - 1; tgt = c['pause_ms']
-            ep.append(abs((sp[k + 1][0] - sp[k][1]) * 1000 - tgt) / tgt); es.append(abs(sil[k] - tgt) / tgt)
-    med = lambda v: float(np.median(v))
-    return {'E_dur': med(ed), 'E_pause': med(ep), 'E_pause_sil': med(es), 'n_words': len(ed), 'n_pauses': len(ep)}
+            k = c['end'] - 1; T = c['pause_ms']; ins = inserted_for(T)
+            gap = (sp[k + 1][0] - sp[k][1]) * 1000
+            sil_err.append(abs(sil[k] - ins) / ins); bs.append(gap - T)
+            old_ep.append(abs(gap - T) / T); old_es.append(abs(sil[k] - T) / T)
+        if bs:
+            bias_by_sent.append(bs)
+    rng = np.random.default_rng(20261220)
+    flat = np.concatenate(bias_by_sent)
+    boots = []
+    for _ in range(2000):
+        pick = rng.integers(0, len(bias_by_sent), len(bias_by_sent))
+        boots.append(np.concatenate([bias_by_sent[i] for i in pick]).mean())
+    ci = [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]
+    r = {'E_dur': float(np.median(ed)), 'silence_error_vs_inserted': float(np.median(sil_err)),
+         'aligner_bias_mean_ms': float(flat.mean()), 'aligner_bias_ci95': ci,
+         'old_1c': {'E_pause': float(np.median(old_ep)), 'E_pause_sil': float(np.median(old_es))},
+         'n_words': len(ed), 'n_pauses': len(sil_err), 'n_sentences_with_pauses': len(bias_by_sent)}
+    r['pass'] = bool(r['E_dur'] <= 0.20 and r['silence_error_vs_inserted'] <= 0.20 and -25 <= ci[0] and ci[1] <= 25)
+    return r
 
 
 def stats():
@@ -223,6 +241,7 @@ def stats():
         'mos': boot_diff('D', 'D0', 'mos'), 'wer': boot_diff('D', 'D0', 'wer')}
     res['guardrails_D_vs_A'] = {'wer_diff_points': 100 * (res['systems']['D']['mean_wer'] - res['systems']['A']['mean_wer']),
                                 'mos_diff': res['systems']['D']['mean_mos'] - res['systems']['A']['mean_mos']}
+    res['gate0'] = {'result': 'FAIL', 'source': 'phase5_voice/l3/gate0_fresh.json (1d); runs 1-3 in phase5_voice/l3/'}
     res['gate4'] = {k: gate4(k) for k in ('D', 'D0')}
     (HERE / 'results.json').write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
