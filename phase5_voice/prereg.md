@@ -228,7 +228,7 @@ pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
 Owner go-ahead 2026-12-10 KST: real silence >= 20 dB is a hard Gate 4 requirement. Gate 4
 therefore also requires E_pause_sil <= 0.20 (section 1b), in addition to E_dur and E_pause.
 
-### 4b. L3 comparison as it stands after L2 (registered 2026-12-10 ~22:15 KST, before any L3 sentence is written or rendered)
+### 4b. L3 comparison as it stands after L2 (registered 2026-12-10 ~21:52 KST, before any L3 sentence is written or rendered)
 
 What L1/L2 left for the "song" layer: word-level song timing failed Gate 1 and song phrase
 breaks failed Gate 2, so the only song-derived control is per-phrase pacing from the song
@@ -595,13 +595,13 @@ output: implementation details that section 5 left open; no threshold or rule ch
 - L2 EARS voiced frames: the script docstring says "nearest pitch frame" but the code takes the
   next pitch frame (searchsorted). Identical on the 3 files the verifier re-measured. Prereg 3b's
   "22 points" is 21 after its own cuteness amendment.
-- L3 implementation details fixed before rendering (2026-12-10 ~22:40 KST): B uses Qwen3-TTS
+- L3 implementation details fixed before rendering (2026-12-10 ~21:55 KST): B uses Qwen3-TTS
   speaker `ryan` (one of its two native-English stock speakers; male, so B also differs from
   A/D in voice, stated as a confound for SER comparisons), language English, default sampling
   with `torch.manual_seed(20261217 + sentence index)` before each sentence; style prompts are
   `phase5_voice/l3/b_style_prompts.json`, written by a separate agent that saw only the filled
   template.
-- 1c renderer implementation details fixed before the Gate 0 re-run (2026-12-10 ~23:10 KST;
+- 1c renderer implementation details fixed before the Gate 0 re-run (2026-12-10 ~22:00 KST;
   `phase5_voice/l3/renderer.py`, `gate0_1c.py`): Kokoro speed = predicted frames / speed,
   rounded, min 1; Gate 0 word targets = the section 1 factor applied to the chunk's predicted
   frames of that word; chunk edges trimmed where 10 ms RMS <= chunk median - 30 dB (never inside
@@ -609,10 +609,14 @@ output: implementation details that section 5 left open; no threshold or rule ch
   65-600 Hz; stretch pass applies to words whose MMS_FA-aligned duration after pass 1 is > 20%
   from target, factor target/observed clamped to [0.8, 1.4], on that word's aligned span within
   its chunk; inserted silences stay exact zeros. Peak normalised to 0.99 only if it would clip.
-- Gate 0 re-run on 1c, run 1 (2026-12-10 ~23:20 KST) FAILED on pauses: E_dur 0.112, E_pause 1.447
+- Gate 0 re-run on 1c, run 1 (2026-12-10 ~22:01 KST) FAILED on pauses: E_dur 0.112, E_pause 1.447
   (null 0.665), E_pause_sil 1.188 (null 0.871); kept in `phase5_voice/l3/gate0_run1/`. Cause: a
   bug in the chunk-edge trim (speech median taken over all frames of the chunk, including its
   silence, so ~-60 dB edge noise was kept and each pause was ~230 ms too long). Fixed to the
   registered meaning (median over frames inside word spans, as 1b) and checked on the dev
   sentences only; run 2 below is the reported Gate 0 result, run 1 is reported next to it.
   Running on the registered sentences before a dev check was a process error.
+- Timestamp correction: the four L3 entries above first carried KST times 20-80 minutes too
+  late (my clock error); corrected to the commit times (2538c89 21:51, 9cb6c06 21:55, e4e01e8
+  22:02 KST). The 1c implementation details were written to this file before Gate 0 run 1 but
+  committed together with its result (e4e01e8), not before it.
