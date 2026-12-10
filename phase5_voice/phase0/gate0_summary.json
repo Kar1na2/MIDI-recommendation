@@ -50,5 +50,22 @@
    "null_E_pause": 0.3986,
    "note": "2 non-registered sentences, run before the registered set; scores in phase5_voice/data/phase0/kokoro/dev_score.txt (ignored)"
   }
+ },
+ "kokoro1c": {
+  "controlled": {
+   "E_dur": 0.10941760593025476,
+   "E_pause": 1.385158708869814,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "null_reference": {
+   "E_dur": 0.24999999999999994,
+   "E_pause": 0.6651815091028737,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "threshold": 0.2,
+  "pass": false,
+  "aligner": "torchaudio.pipelines.MMS_FA"
  }
 }

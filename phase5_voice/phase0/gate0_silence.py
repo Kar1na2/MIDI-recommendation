@@ -10,7 +10,7 @@ from phase1_recommendation.paths import repo_path  # noqa: E402
 
 PAUSES_MS = {3: 150.0, 7: 400.0}
 WIN, HOP, DROP_DB, THRESH = 0.020, 0.010, 20.0, 0.20
-BACKBONE = 'kokoro'
+BACKBONE = sys.argv[1] if len(sys.argv) > 1 else 'kokoro'   # 'kokoro1c' = section 1c renderer (L3)
 
 
 def frames_db(path):
@@ -58,7 +58,7 @@ def main():
     e, n = out['controlled']['E_pause_sil'], out['default']['E_pause_sil']
     out['gate0_1b'] = {'E_pause_sil': e, 'null': n, 'threshold': THRESH,
                        'pass': bool(e <= THRESH and e < n)}
-    Path(__file__).with_name('gate0_silence.json').write_text(json.dumps(out, indent=1))
+    Path(__file__).with_name('gate0_silence.json' if BACKBONE == 'kokoro' else f'gate0_silence_{BACKBONE}.json').write_text(json.dumps(out, indent=1))
     print(json.dumps(out['gate0_1b'], indent=1))
     for x in out['controlled']['rows']:
         print(x['sentence'], x['after_k'], round(x['aligned_gap_ms']), x['silent_ms'], round(x['rel_err'], 3))
