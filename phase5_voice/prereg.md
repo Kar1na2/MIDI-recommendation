@@ -595,3 +595,9 @@ output: implementation details that section 5 left open; no threshold or rule ch
 - L2 EARS voiced frames: the script docstring says "nearest pitch frame" but the code takes the
   next pitch frame (searchsorted). Identical on the 3 files the verifier re-measured. Prereg 3b's
   "22 points" is 21 after its own cuteness amendment.
+- L3 implementation details fixed before rendering (2026-12-10 ~22:40 KST): B uses Qwen3-TTS
+  speaker `ryan` (one of its two native-English stock speakers; male, so B also differs from
+  A/D in voice, stated as a confound for SER comparisons), language English, default sampling
+  with `torch.manual_seed(20261217 + sentence index)` before each sentence; style prompts are
+  `phase5_voice/l3/b_style_prompts.json`, written by a separate agent that saw only the filled
+  template.
