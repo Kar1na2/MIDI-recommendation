@@ -588,3 +588,16 @@ learned accent, no duration edits unless fixed; the song layer needs a stronger 
 line-level syllables/beat before it is worth carrying.
 Needs owner: audit L3 (separate thread); Full scope (decided under D1: renderer first).
 Next: L3 audit; then F1.
+
+### D1 - done - 2026-12-11 00:05 KST
+Did: ckpt/D1 = aaa3f58; DECISIONS.md created; Amendment 2 copied verbatim; Lite L3 entry and
+STATUS reworded (D vs D0 uninformative because the renderer failed Gates 0/4 and focus is at
+floor; does not show songs add nothing), numbers unchanged; prereg section 8 (Full plan)
+committed in 31a94b9 before any Full rendering.
+Numbers: R-a verified from code: Kokoro public API has only global speed; in-model per-phoneme
+duration override and per-frame F0/N edits exist (L0 demo +3.19 st measured for +3.86 requested,
+`phase5_voice/data/phase0/kokoro/demo.json`).
+Gate: none in D1. Verifier: prereg 8 precedes any Full output (none exists); all l2/l3 JSON
+byte-identical to ckpt/D1; no Lite number altered.
+Files changed: phase5_voice.md, phase5_voice/{STATUS.md, DECISIONS.md, prereg.md}.
+Needs owner: none. Next: L3 audit thread after Task K finishes; F-phase only after AUDIT L3 passes.

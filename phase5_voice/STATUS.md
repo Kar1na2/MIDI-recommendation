@@ -4,7 +4,7 @@ Now: Lite done (tag voice-lite-v1); L3 audit next (separate thread); Task K anal
 2. Done in this phase:
    - focus set U: D 5/18 vs A 1, B 3 (Holm p 0.22, 0.31): not supported; set M accent too weak
    - emotion direction arousal: B 26/26, D 19/26, D0 15/26; valence ~chance for all
-   - songs test D vs D0 uninformative (renderer failed Gates 0/4, focus at floor 2 vs 2); does NOT show songs add nothing
+   - songs test D vs D0 uninformative (renderer failed Gates 0/4, focus at floor 2 vs 2, MOS +0.003); does NOT show songs add nothing
    - MOS A 4.50, B 3.91, D 3.96: guardrail FAIL (-0.54); chunking alone -0.03, duration edits -0.66
    - Gate 0 FAIL after 4 runs, 2 definitions (owner: score with FAIL); all numbers verified
 3. Left in this phase: L3 audit (separate thread)
