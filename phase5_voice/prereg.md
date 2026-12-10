@@ -371,6 +371,41 @@ notes), held notes and lengthening (duration in 8th notes and its deviation), me
 position at 8th-note resolution (strength classes 1.0/0.75/0.5/0.25, onsets snapped to the nearest 8th), syllables per
 beat. No sub-16th microtiming feature is computed in Lite.
 
+### 5d. Gate 1 re-registered on LRCLIB word starts (owner decision 2026-12-10 19:20 KST; registered before any LRCLIB file is read for it)
+
+Why: the 5c Gate 1 failed (11/30) and the voice-MIDI reference covers only parts of several
+songs. Disclosure: in the earlier L1 run (2026-12-10 ~00:45 KST) LRCLIB word starts of the 41
+songs were already compared with MMS_FA onsets under the old 0.50 confidence split
+(`align_diagnostics.json`: kept median |diff| 0.162 s, dropped 0.306 s). No comparison with the
+5c agreement split has been made. This gate replaces 5c Gate 1 as the L1 gate; the 5c result
+stays reported as a failure.
+- Songs: the English cohort songs with stored LRCLIB word starts (`lrclib.json`, enhanced LRC
+  word tags), kept only if the LRCLIB `duration` matches our audio duration (`beats.json`
+  `duration_s`) within 2.0 s. The count of qualifying songs out of 41 is reported.
+- Word matching: only sections whose text source is LRCLIB synced lines. Within a line, word k
+  of our 5b word list is matched to word k of the LRCLIB word tags only if the line has the
+  same number of words in both; otherwise the line is skipped and counted. Words with no MMS_FA
+  onset are skipped and counted.
+- Offset: per song, words are split into two halves by `numpy.random.default_rng(20261210)`
+  (songs in sorted id order, words in index order, a random permutation per song, first half =
+  estimation). Offset = median over the estimation half of (LRCLIB start - MMS_FA onset),
+  kept and dropped words alike. Only the test half is scored.
+- Score per test word: error = |beatpos(LRCLIB start - offset) - beatpos(word onset)| on the
+  auto grid, word onset = 5c final onset for kept words (mean of the two aligners) and MMS_FA
+  onset for dropped words. Pass if error <= 0.25 beat (one 16th note). Words off the grid are
+  counted and excluded.
+- Chance baseline: the same test with every kept onset shifted by +0.37 s.
+- Gate 1 passes if (i) the kept pass rate >= 0.90 and (ii) kept minus dropped pass rate
+  >= 0.10 with the lower bound of its 95% CI > 0. CIs: song-cluster bootstrap, 2,000 resamples,
+  `numpy.random.default_rng(20261211)`, percentile intervals; reported for kept rate, dropped
+  rate and the difference.
+- Secondary (reported, not gating): 10 qualifying songs drawn with
+  `default_rng(20261209).choice` from sorted ids (all of them if fewer than 10), 3 kept test-half
+  words each, same generator; pass count out of 30.
+- LRCLIB lyric text is read locally only; outputs keep indices, times and counts, never text.
+- If this gate fails, L1 switches to the registered line-level fallback (5c) without waiting
+  for the owner, and the failure is reported.
+
 ## 6. Task K confirmation set (Full)
 
 - Membership: the Task K (library) songs whose backend and all registered scoring stages are
@@ -406,3 +441,6 @@ output: implementation details that section 5 left open; no threshold or rule ch
   0.50 confidence keep rule with two-aligner agreement, adds a registered line-level fallback,
   extends Gate 1 to 30 kept + 30 dropped words, and limits Lite features to 8th-note
   resolution. Section 1c fixes the Lite renderer. Both registered before being run.
+- 2026-12-10 KST, owner decision after the 5c Gate 1 failed (11/30 against voice MIDI): section 5d
+  re-registers Gate 1 on LRCLIB word starts with a held-out offset and a kept-vs-dropped margin.
+  The 5c failure stays on record.
