@@ -1,0 +1,20 @@
+{
+ "prereg": "phase5_voice/prereg.md 5f",
+ "split": "train-clean-100",
+ "utterances_eligible": 24871,
+ "utterances": 5000,
+ "speakers": 232,
+ "junctures": 102848,
+ "pauses": 8877,
+ "params": {
+  "max_iter": 300,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31,
+  "random_state": 20261212
+ },
+ "threshold_max_f1_oof": 0.35,
+ "oof_f1_at_threshold": 0.6744585387470227,
+ "oof_auroc": 0.9251329670450115,
+ "train_punctuation_only_f1": 0.667250821467689,
+ "note": "threshold fixed here, before test-clean is scored with this model"
+}
