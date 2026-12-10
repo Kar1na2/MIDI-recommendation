@@ -643,3 +643,38 @@ output: implementation details that section 5 left open; no threshold or rule ch
   last-content-word rule and chance (mean of 1/words). Decided now: D's set-U focus is the
   model's top word if its OOF top-1 >= the last-content-word rule's; otherwise the rule's word.
   Either way the focus is rendered as in 4b (+2 st, +3 dB on the word's span).
+
+### 1d. Gate 0 / Gate 4 pause definition, owner deviation (2026-12-10 23:05 KST; written before any re-run)
+Deviation from 1c / section 1 / section 4 Gate 4, at the owner's instruction. Reason: the check
+of 1c showed that the measurement spread exceeds the 0.20 bar for short pauses (run 3: a
+150 ms digital silence reads as 200-280 ms aligner gap). Runs 1-3 stay reported.
+1. Units table: for each pause target source (L1 song lines, LibriTTS Gate 2 / 5f, EARS 3b,
+   section 1 / D planner constants 150 and 400 ms) the report states whether it was measured
+   as aligner gaps or as real silence.
+2. Calibration: 20 NEW calibration sentences (not the Gate 0 set, not the L3 test set; written
+   by a separate agent), each split into two chunks at a fixed word boundary (after word 5)
+   and rendered with the renderer below at inserted silences of 100, 150, 250, 400 and 700 ms
+   (100 renders; no duration edits, speed 1). Per length: aligner bias = mean(MMS_FA gap -
+   inserted), spread = SD and 95% CI of the mean (sentence bootstrap, 2,000,
+   `default_rng(20261219)`); silence-measure bias = mean(1b silent run - inserted).
+3. Renderer: each chunk's leading and trailing near-silence is trimmed before joining (the
+   run 3 energy rule: 10 ms frames <= in-span speech median - 30 dB). Where a target is in
+   aligner units, inserted silence = target - calibrated aligner bias at that length (linear
+   interpolation between calibrated lengths, constant beyond the ends), floor 50 ms. Targets in
+   silence units are inserted as is.
+4. Gate 0 re-run on 20 FRESH sentences (separate agent; not the calibration, Gate 0 or test
+   sets), section 1 protocol otherwise (duration factor cycle; pauses after word 3 = 150 ms and
+   after word 7 = 400 ms, aligner units per item 1). Pass = (i) silence-measure error <= 0.20
+   in the targets' units: median over the 40 pauses of |1b silent run - inserted| / inserted,
+   where inserted is the silence the target maps to under item 3; AND (ii) mean aligner bias
+   (MMS_FA gap - target) within +/-25 ms with its 95% CI (sentence bootstrap, 2,000,
+   `default_rng(20261220)`) inside +/-25 ms; AND (iii) E_dur <= 0.20 and below its null
+   (unchanged). Also reported: the old 1c numbers (E_pause, E_pause_sil) on the same renders.
+   Gate 4 (D, D0) uses the same definition (word targets = model-frame spans as in
+   `evaluate.py`; pauses as planned).
+5. Predicted MOS cost of chunking (UTMOS22 strong): (a) the 5 section-1 sentences, unedited
+   Kokoro vs the 1c Gate 0 controlled renders (run 3) and vs the new renderer's Gate 0 renders
+   of the fresh set; (b) on the 20 fresh sentences, unedited Kokoro vs the same text rendered
+   in chunks with the planned pauses but no duration edits; paired mean difference with
+   sentence bootstrap 95% CI (2,000, `default_rng(20261221)`). Also the pre-pause word F0 fall
+   (last 100 ms, semitones) chunked vs unedited.
