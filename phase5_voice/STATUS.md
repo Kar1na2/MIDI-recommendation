@@ -9,5 +9,5 @@ Now: Lite done (tag voice-lite-v1); Task K complete 01:47 KST (integrity pass); 
    - Gate 0 FAIL after 4 runs, 2 definitions (owner: score with FAIL); all numbers verified
 3. Left in this phase: L3 audit (separate thread)
 4. ETA: Lite done 2026-12-10 (4 days early); Full 2026-12-23 (re-scoped under D1: renderer gate first, med)
-Gates: L0 pass, 1b FAIL . L1 word FAIL -> line . L2 FAIL -> 5f . L3 Gate 0 FAIL, Gate 4 FAIL . F1 pending . F2 pending . F3 pending . F4 pending | Task K: done 724/728 (4 timeouts), analysis complete 2026-12-11 01:47 KST, protected integrity 4/4 pass; worktree removal waits on moving 2,251 outputs
+Gates: L0 pass, 1b FAIL . L1 word FAIL -> line . L2 FAIL -> 5f . L3 Gate 0 FAIL, Gate 4 FAIL . F1 pending . F2 pending . F3 pending . F4 pending | Task K: done 724/728 (4 timeouts), analysis complete 2026-12-11 01:47 KST, protected integrity 4/4 pass (commit 93f113f on taskk/resume); worktree kept, not pushed
 Blocked on me: none (L3 audit and Full scope need the owner/coordinator)
