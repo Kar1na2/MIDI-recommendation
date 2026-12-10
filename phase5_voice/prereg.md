@@ -444,3 +444,17 @@ output: implementation details that section 5 left open; no threshold or rule ch
 - 2026-12-10 KST, owner decision after the 5c Gate 1 failed (11/30 against voice MIDI): section 5d
   re-registers Gate 1 on LRCLIB word starts with a held-out offset and a kept-vs-dropped margin.
   The 5c failure stays on record.
+- 2026-12-10 KST, Task K resume (listed here at the coordinator's request; Task K's own record is
+  `emotion_r2/REPLICATION_NOTES.md` on branch `taskk/resume`):
+  - Restored plan bytes. The Task K source lock (`registered_source_hashes.json`, 2026-11-22)
+    expects `analysis_v2/ANALYSIS_PLAN.md` with sha256 `b40768ddfddb40fc…`. The tagged commit
+    holds `ea6c002546ba…`; the expected bytes were the working-tree file of 2026-11-22, which held
+    an uncommitted 2026-11-10 amendment ("fragmentation ranking implementation correction") and
+    survive only in stash commit `ba39547`. The worktree copy was restored byte-for-byte from
+    `ba39547:analysis_v2/ANALYSIS_PLAN.md` (sha256 checked equal to the lock), uncommitted. It is
+    a plan document: no Task K or voice computation reads it, and the lock only hashes it. The
+    protected copy `phase3_pipeline/analysis_v2/ANALYSIS_PLAN.md` is untouched.
+  - Mislabelled commit. `9627ac1` on `taskk/resume`, message "hook test dummy .mp3", contains the
+    registered alias fix, branch-guard change, notes and symlink list. A hook test file was
+    ignored by .gitignore, so the staged fix was committed under the test message. Content
+    passed the hook; the commit was not amended (no history rewriting). `d93a67d` records it.
