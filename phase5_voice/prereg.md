@@ -153,6 +153,28 @@ annotations on LibriTTS (Morrison et al. 2024; data CC-BY-4.0), pending owner ap
 If the owner does not approve it, the replacement dataset and its label rule are registered
 here before use.
 
+### 3b. Emotion layer for Lite: corpus deltas (registered 2026-12-10 ~20:40 KST, before any EARS audio is analysed)
+
+- Data: EARS (CC BY-NC 4.0), speakers p001-p030 (the first 30 ids; 30 x ~0.59 GB keeps the
+  download under the 20 GB limit), files `emo_<emotion>_sentences.wav` for the 22 emotions and
+  `emo_neutral_sentences.wav`, with the official `transcripts.json`.
+- Valence/arousal of each emotion: NRC VAD Lexicon (Mohammad 2018) value of the emotion word
+  (spelling normalised: embarassment -> embarrassment, extasy -> ecstasy), rescaled 2x - 1 to
+  [-1, 1]. If the lexicon cannot be obtained, this layer stops and a replacement is registered
+  here before use (no hand-set values).
+- Measures per file (MMS_FA word alignment of the transcript; frames as section 1b):
+  speech rate = transcript syllables (5b syllable rule) / phonation time (aligned first word
+  start to last word end minus silent pauses); pause rate = silent pauses (1b silence, >= 150 ms)
+  per 10 syllables; mean pause length (ms); F0 median and F0 range (5-95th percentile) in
+  semitones (Praat autocorrelation, 75-600 Hz, voiced frames); energy = median voiced-frame
+  RMS dB; spectral tilt = alpha ratio (dB energy 1-5 kHz minus 0-1 kHz) over voiced frames.
+- Delta per speaker and emotion = value - the same speaker's neutral value (rate as a log
+  ratio; F0 in semitones; energy and tilt in dB; pause rate and pause length as differences).
+- Model per measure: OLS of the per-emotion median delta (median over speakers) on valence and
+  arousal (22 points). 95% CIs by speaker bootstrap (2,000, `default_rng(20261214)`). Controls
+  are clamped to the 5th-95th percentile of the per-emotion medians.
+- Reported, not gating. The planner uses these deltas as the global layer in Lite.
+
 ## 4. Phase 5 evaluation
 
 Systems: A backbone default; B instruction-following expressive TTS with a style prompt
