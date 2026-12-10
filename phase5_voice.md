@@ -589,7 +589,7 @@ line-level syllables/beat before it is worth carrying.
 Needs owner: audit L3 (separate thread); Full scope (decided under D1: renderer first).
 Next: L3 audit; then F1.
 
-### D1 - done - 2026-12-11 00:05 KST
+### D1 - done - 2026-12-10 23:54 KST
 Did: ckpt/D1 = aaa3f58; DECISIONS.md created; Amendment 2 copied verbatim; Lite L3 entry and
 STATUS reworded (D vs D0 uninformative because the renderer failed Gates 0/4 and focus is at
 floor; does not show songs add nothing), numbers unchanged; prereg section 8 (Full plan)

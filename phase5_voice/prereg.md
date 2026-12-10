@@ -691,7 +691,7 @@ of 1c showed that the measurement spread exceeds the 0.20 bar for short pauses (
   1d calibration); at 50 ms the 10 ms frame step dominates the silence error. (3) Gate 4 checks
   E_dur <= 0.20 without a null (none exists for D/D0). Outcome FAIL either way.
 
-## 8. Voice Full plan after Lite (D1; registered 2026-12-10 ~23:58 KST, before any Full rendering)
+## 8. Voice Full plan after Lite (D1; registered 2026-12-10 23:52 KST, before any Full rendering)
 
 Lite outcome this builds on (`phase5_voice/l3/results.json`, `phase5_voice.md` L3 entry): the
 Lite renderer failed Gates 0 and 4 and cannot express emphasis (focus 2 vs 2 of 30, D vs D0),

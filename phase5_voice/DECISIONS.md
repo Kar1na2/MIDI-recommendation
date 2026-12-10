@@ -3,7 +3,7 @@
 Each entry: id, time KST, decision, why, full prompt, ckpt tag, undo. ckpt tags are never moved
 or deleted. Task K and other long background jobs are never rolled back; their state is noted.
 
-## D1 - 2026-12-10 23:52 KST
+## D1 - 2026-12-10 23:51 KST
 Decision: correct the Lite report wording (D vs D0 uninformative, not "songs add nothing");
 register the Full plan (renderer gate, R-a Kokoro native / R-b Qwen3 renderer, H1 B+song > B,
 H2 B+song > B+shuffled, syllables-per-beat-only ablation, stopping rule) before any Full
