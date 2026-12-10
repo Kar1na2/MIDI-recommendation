@@ -620,3 +620,12 @@ output: implementation details that section 5 left open; no threshold or rule ch
   late (my clock error); corrected to the commit times (2538c89 21:51, 9cb6c06 21:55, e4e01e8
   22:02 KST). The 1c implementation details were written to this file before Gate 0 run 1 but
   committed together with its result (e4e01e8), not before it.
+- Gate 0 run 3 (owner chose option (a), 2026-12-10 22:30 KST; registered before run 3): the
+  chunk-edge trim is by energy only (10 ms frames <= in-span speech median - 30 dB at either
+  edge are cut, including inside the last word's model span); everything else as in run 2.
+  Dev-sentence check (registered sentences not used): remaining silent edge per chunk 0-50 ms.
+  Run 3 is the reported Gate 0 result; runs 1 and 2 are reported next to it.
+- Emphasis annotations obtained by the owner 2026-12-10 22:29 KST:
+  `libritts-emphasis-annotations.json`, sha256 2ac47d39...1fbc, 298 batches, 10,130 annotation
+  records, 3,626 utterances, 17 speakers (the paper reports 18). An emphasis model will be
+  registered here before it is trained.

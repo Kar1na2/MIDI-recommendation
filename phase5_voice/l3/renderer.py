@@ -51,13 +51,14 @@ def trim_edges(x, spans):
     loud = np.where(db > thr)[0]
     a = int(loud[0] * w) if len(loud) else 0
     b = int((loud[-1] + 1) * w) if len(loud) else len(x)
-    a = min(a, spans[0][0]) if spans else a           # never cut into a word's model span
-    b = max(b, spans[-1][1]) if spans else b
+    # Run 3 rule (owner option (a), 2026-12-10): energy only. Kokoro puts ~200-260 ms of
+    # near-silence inside the last word's model span at a chunk end; it may be cut. Spans are
+    # clipped to the kept audio.
     b = min(b, len(x))
     y = x[a:b].copy()
     f = min(FADE, len(y) // 2)
     y[:f] *= np.linspace(0, 1, f); y[len(y) - f:] *= np.linspace(1, 0, f)
-    return y, [(s - a, e - a) for s, e in spans]
+    return y, [(max(0, s - a), min(len(y), e - a)) for s, e in spans]
 
 
 def synth_chunk(words, speed=1.0, word_ratio=None):
