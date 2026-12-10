@@ -339,3 +339,17 @@ not be signed during this MVP. 4. Prominence set LibriTTS crowdsourced emphasis:
 requirement; re-check Gate 0's pause error with it (prereg section 1b, registered before
 computing). L1: if re-alignment does not bring the word drop under 40%, stop and give options;
 the 0.50 threshold is not lowered.
+
+### Gate 0 re-check (prereg 1b) - fail - 2026-12-10 KST
+**Numbers:** Kokoro-82M controlled E_pause_sil 0.629 (limit 0.20), null 0.871; silent ms per
+pause (after word 3 / 7): s1 0/420, s2 20/110, s3 70/0, s4 150/460, s5 20/340
+(`phase5_voice/phase0/gate0_silence.json`). Independent verifier recomputed all 20 values
+exactly; a 5 ms frame shift gives 0.617, still FAIL.
+**Gate:** Gate 0 under 1b: FAIL. Nothing adjusted. Registered fallback (prereg section 1):
+post-hoc time editing (WORLD/PSOLA), or another backbone in F1.
+**Task K diagnosis:** analysis stopped 2026-12-07T20:31Z a second time: `finish.py` line 272
+calls `family_features` without the program_112-119 / english_horn aliases that `f8c3344`
+added to the fit, so the audit refit raises "Unknown explanation instrument". No song
+was mid-write (transcription finished 2026-11-24; no Task K process since 12-07). The code
+requires branch `codex/library-replication` and the pre-reorg layout; run state (14 GB) is in
+`../MIDI-recommendation-removed-2026-12-08/phase4_emotion/emotion_r2/replication/`.
