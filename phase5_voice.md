@@ -407,3 +407,34 @@ line-level layer without waiting, as the owner instructed (`line_features.py`).
 does select better-timed words (kept 72% vs dropped 27% vs chance 7%), but not precisely enough
 for word-level features. Word-level emphasis comes from the LibriTTS model (5c fallback).
 **Next:** text features and line/section aggregates on the line layer; then L2.
+
+### L1 Features - done (line-level layer; word-level Gate 1 failed twice) - 2026-12-10 KST
+**Did (since the 5d report):** owner decisions of 19:33 KST registered as prereg 5e before L2
+(missing vs zero, inference unit = phrase breaks + per-phrase pacing, Gate 2 at break level on
+LibriTTS); missingness report; text features (spaCy 3.8.0) and section aggregates; tracked
+pre-commit guard on voice/mvp; read-only stash inventory; independent verifier recomputed the L1
+numbers.
+**Numbers**
+- Missing vs real zero, all 6,135 lines (`phase5_voice/l1/missingness.json`): syllables/beat
+  missing 29.0%, zero 0.5%; pauses missing 48.4%, zero 25.9%; final lengthening missing 34.2%.
+  Missing is higher for sung than rap (syll/beat 33% vs 20%) and rises with tempo (23/27/36%).
+  31 syllables/beat "zeros" are lines with no countable syllables (digits/symbols); flagged for
+  L2: they will be treated as missing, listed as a deviation before training.
+- Text (`text_features_summary.json`): 880 sections, all with both labels (all 3 channels
+  present; consensus = mean of the three z-scores within 1e-12, verifier); 6,135 lines;
+  negation in 1,069, contrast in 328, rhyme in 1,953.
+- Verifier: agreement counts, line edges/coverage, missingness and text counts all MATCH
+  (word-by-word status and onsets to 1e-9). Note: `beats_per_bar` is null in beats.json, so
+  `select_grid` gets None; using the per-song mode instead gives identical beat times in all
+  118 songs.
+- Hook (`.githooks/pre-commit`, `check_staged.py`): refused a force-added .mp3, a symlink and an
+  LRC lyric line. Stash inventory (`phase5_voice/inventory/stash_inventory_2026-12-10.tsv`):
+  one stash, 147 files; 115 pre-Dec-1 (111 deletions), 5 V0, 27 undetermined (git keeps no
+  file times and no identical copy exists on disk).
+**Gate:** word-level Gate 1 FAIL (5c 11/30; 5d 0.718 < 0.90). Phase continues on the registered
+line-level layer; L1 is done on that layer, not at word level.
+**Files changed:** phase5_voice/prereg.md (5c, 5d, 5e, 1b, 1c, deviations), phase5_voice/l1/*,
+phase5_voice/inventory/stash_inventory_2026-12-10.tsv, .githooks/.
+**Deviations (listed in prereg):** Task K restored plan bytes; mislabelled commit `9627ac1`.
+**Next:** L2: break model + pacing model on lines, Gate 2 on LibriTTS test-clean (download ~1.2 GB),
+emotion layer on EARS.
