@@ -468,6 +468,26 @@ If it fails: breaks come from a LibriTTS-trained break model (same inputs, train
 train-clean-100 junctures with the same pause rule) and songs set only per-phrase pacing; the
 report says so.
 
+### 5f. Gate 2 fallback implementation (registered 2026-12-10 ~21:15 KST, after Gate 2 failed, before any train-clean-100 file is read)
+
+Gate 2 (5e) result: FAIL. F1 song model 0.190 vs punctuation 0.618 on 11,487 junctures of 500
+test-clean utterances; difference -0.429, 95% CI [-0.474, -0.379] (`phase5_voice/l2/gate2.json`).
+Per 5e, phrase breaks come from a LibriTTS-trained break model and songs set only per-phrase pacing.
+Details 5e leaves open, fixed now:
+- Training data: 5,000 utterances of >= 8 words from train-clean-100, drawn with
+  `numpy.random.default_rng(20261215)` from sorted utterance ids (not all ~33k: streaming the
+  7.7 GB archive from the NTFS mount and aligning all of them would take most of a day). Same
+  alignment (MMS_FA) and pause rule as Gate 2 (1b silence >= 150 ms between word midpoints).
+- Model: same text-only juncture features (`textfeat.juncture_vec`), same HGB parameters as the
+  song break model; syllables since the last break are teacher-forced from the true pauses in
+  training and decoded greedily at inference. Threshold = max F1 on speaker-grouped 5-fold
+  out-of-fold probabilities (grid 0.05-0.95, step 0.01), fixed before test-clean is scored.
+  test-clean speakers are disjoint from train-clean-100 speakers by LibriTTS design.
+- Reported, not a new gate: F1 of this model vs punctuation on the same 500 test-clean
+  utterances, same bootstrap (2,000, `default_rng(20261213)`). Decided now: the Lite planner
+  places breaks with this model if its test-clean F1 point estimate is >= punctuation's;
+  otherwise it places breaks at punctuation, and the report says so.
+
 ## 6. Task K confirmation set (Full)
 
 - Membership: the Task K (library) songs whose backend and all registered scoring stages are

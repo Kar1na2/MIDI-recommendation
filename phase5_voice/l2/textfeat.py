@@ -1,8 +1,14 @@
 """Text-only juncture and line features shared by songs and speech (prereg 5e).
 No capitalisation features (lyric line starts are capitalised; speech text is not)."""
 import re
-import cmudict, pyphen
-CMU = cmudict.dict(); PY = pyphen.Pyphen(lang='en_US')
+_LEX = {}  # cmudict / pyphen loaded on first use (lets tok() run in venvs without them)
+
+
+def _lex():
+    if not _LEX:
+        import cmudict, pyphen
+        _LEX['cmu'] = cmudict.dict(); _LEX['py'] = pyphen.Pyphen(lang='en_US')
+    return _LEX['cmu'], _LEX['py']
 POS = ['ADJ', 'ADP', 'ADV', 'AUX', 'CCONJ', 'DET', 'INTJ', 'NOUN', 'NUM', 'PART', 'PRON', 'PROPN',
        'SCONJ', 'VERB', 'X']
 CONTENT = {'NOUN', 'PROPN', 'VERB', 'ADJ', 'ADV', 'NUM', 'INTJ'}
@@ -19,6 +25,7 @@ def syl(t):
     t = t.strip("'")
     if not t:
         return [], 0
+    CMU, PY = _lex()
     if t in CMU:
         st = [int(p[-1]) for p in CMU[t][0] if p[-1].isdigit()]
         return st, len(st)
