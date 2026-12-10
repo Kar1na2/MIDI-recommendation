@@ -155,3 +155,17 @@ def render(plan):
     if peak > 0.99:
         x = x * (0.99 / peak)       # clipping guard; logged by the caller via the return
     return x.astype(np.float32), spans_all, float(peak)
+
+
+def inserted_for(target_ms, units='aligner', calib=None):
+    """Prereg 1d item 3: silence to insert for a pause target. Aligner-unit targets subtract the
+    calibrated aligner bias at that length (linear interpolation, constant beyond the ends),
+    floor 50 ms; silence-unit targets are inserted as is."""
+    if units == 'silence' or target_ms <= 0:
+        return float(target_ms)
+    import json
+    if calib is None:
+        calib = json.loads((Path(__file__).with_name('calibration.json')).read_text())
+    Ls = sorted(int(k) for k in calib['lengths'])
+    bias = np.interp(target_ms, Ls, [calib['lengths'][str(L)]['aligner_bias_ms'] for L in Ls])
+    return float(max(50.0, target_ms - bias))
