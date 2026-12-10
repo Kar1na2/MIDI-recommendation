@@ -135,3 +135,98 @@ def prominence(parts):
 if __name__ == '__main__':
     if sys.argv[1] == 'measure':
         measure(sys.argv[2:])
+
+
+def mcnemar_exact(b, c, one_sided=True):
+    """b = pairs where first right & second wrong, c = the reverse. One-sided: P(X >= b | n=b+c, 0.5)."""
+    from math import comb
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail = sum(comb(n, k) for k in range(b, n + 1)) / 2 ** n
+    if one_sided:
+        return tail
+    lo = sum(comb(n, k) for k in range(0, b + 1)) / 2 ** n
+    return min(1.0, 2 * min(tail, lo))
+
+
+def gate4(name):
+    """Plan following for D/D0: word target = its model-frame span in the render; pause targets =
+    planned silences; observed from MMS_FA (E_dur, E_pause) and 1b silence (E_pause_sil)."""
+    import soundfile as sf
+    sys.path.insert(0, str(ROOT / 'phase5_voice' / 'l2'))
+    from gate2_libritts import silence_pauses
+    plans = json.loads((HERE / 'plans.json').read_text())[name]
+    rend = json.loads(repo_path('voice_data', f'l3/render_{name}.json').read_text())
+    meas = {r['id']: r for r in json.loads((OUT / f'measures_{name}.json').read_text())}
+    ed, ep, es = [], [], []
+    for sid, p in plans.items():
+        sp = meas[sid]['spans']; ms = rend[sid]['model_spans']
+        for (a, b), (ma, mb) in zip(sp, ms):
+            t = (mb - ma) / 24000
+            if t > 0:
+                ed.append(abs((b - a) - t) / t)
+        x, sr = sf.read(str(AUD / name / f'{sid}.wav'), dtype='float32')
+        sil = silence_pauses(sp, x, sr)
+        for c in p['chunks'][:-1]:
+            k = c['end'] - 1; tgt = c['pause_ms']
+            ep.append(abs((sp[k + 1][0] - sp[k][1]) * 1000 - tgt) / tgt); es.append(abs(sil[k] - tgt) / tgt)
+    med = lambda v: float(np.median(v))
+    return {'E_dur': med(ed), 'E_pause': med(ep), 'E_pause_sil': med(es), 'n_words': len(ed), 'n_pauses': len(ep)}
+
+
+def stats():
+    S = {k: {r['id']: r for r in json.loads((OUT / f'measures_{k}.json').read_text())} for k in ('A', 'B', 'D', 'D0')}
+    res = {'prereg': 'phase5_voice/prereg.md section 4 Lite, 4b, 4c', 'systems': {}}
+    correct = {}
+    for k, M in S.items():
+        correct[k] = {s['id']: int(np.argmax(prominence(M[s['id']]['parts']))) == s['focus_index'] for s in SENTS}
+    U = [s['id'] for s in SENTS if s['set'] == 'U']; Mset = [s['id'] for s in SENTS if s['set'] == 'M']
+    chance = {g: float(np.mean([1 / len(s['text'].split()) for s in SENTS if s['set'] == g])) for g in 'UM'}
+    emo = {}
+    for k in ('B', 'D', 'D0'):
+        hits = {}
+        for s in SENTS:
+            for dim, key in (('valence', 'valence'), ('arousal', 'arousal')):
+                if abs(s[dim]) >= 0.25:
+                    dlt = S[k][s['id']]['ser'][key] - S['A'][s['id']]['ser'][key]
+                    hits[(s['id'], dim)] = bool(np.sign(dlt) == np.sign(s[dim]))
+        emo[k] = hits
+    rng = np.random.default_rng(20261216)
+    def boot_diff(a, b, key):
+        ids = [s['id'] for s in SENTS]; d = np.array([S[a][i][key] - S[b][i][key] for i in ids])
+        bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(2000)]
+        return {'mean_diff': float(d.mean()), 'ci95': [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
+    for k in S:
+        res['systems'][k] = {'focus_U': sum(correct[k][i] for i in U), 'focus_M': sum(correct[k][i] for i in Mset),
+                             'n_U': len(U), 'n_M': len(Mset),
+                             'mean_mos': float(np.mean([S[k][i]['mos'] for i in S[k]])),
+                             'mean_wer': float(np.mean([S[k][i]['wer'] for i in S[k]]))}
+        if k in emo:
+            h = emo[k]
+            res['systems'][k]['emotion_direction'] = {d: [sum(v for (i, dd), v in h.items() if dd == d), sum(1 for (i, dd) in h if dd == d)] for d in ('valence', 'arousal')}
+    res['chance_focus'] = chance
+    def mc(a, b, ids, one):
+        bb = sum(correct[a][i] and not correct[b][i] for i in ids); cc = sum(correct[b][i] and not correct[a][i] for i in ids)
+        return {'a_only': bb, 'b_only': cc, 'p': mcnemar_exact(bb, cc, one)}
+    pa, pb = mc('D', 'A', U, True), mc('D', 'B', U, True)
+    ps = sorted([('D>A', pa['p']), ('D>B', pb['p'])], key=lambda t: t[1])
+    holm = {ps[0][0]: min(1, ps[0][1] * 2), ps[1][0]: min(1, max(ps[0][1] * 2, ps[1][1]))}
+    res['primary_set_U'] = {'D_vs_A': {**pa, 'p_holm': holm['D>A']}, 'D_vs_B': {**pb, 'p_holm': holm['D>B']},
+                            'claim_D_beats_A_and_B': bool(holm['D>A'] < .05 and holm['D>B'] < .05)}
+    allid = [s['id'] for s in SENTS]
+    ed = emo['D']; e0 = emo['D0']; keys = sorted(ed)
+    res['songs_test_D_vs_D0'] = {
+        'focus_all30': mc('D', 'D0', allid, False),
+        'emotion_direction': {'D_only': sum(ed[k] and not e0[k] for k in keys), 'D0_only': sum(e0[k] and not ed[k] for k in keys),
+                              'p': mcnemar_exact(sum(ed[k] and not e0[k] for k in keys), sum(e0[k] and not ed[k] for k in keys), False)},
+        'mos': boot_diff('D', 'D0', 'mos'), 'wer': boot_diff('D', 'D0', 'wer')}
+    res['guardrails_D_vs_A'] = {'wer_diff_points': 100 * (res['systems']['D']['mean_wer'] - res['systems']['A']['mean_wer']),
+                                'mos_diff': res['systems']['D']['mean_mos'] - res['systems']['A']['mean_mos']}
+    res['gate4'] = {k: gate4(k) for k in ('D', 'D0')}
+    (HERE / 'results.json').write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == '__main__' and sys.argv[1] == 'stats':
+    stats()
