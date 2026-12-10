@@ -438,3 +438,30 @@ phase5_voice/inventory/stash_inventory_2026-12-10.tsv, .githooks/.
 **Deviations (listed in prereg):** Task K restored plan bytes; mislabelled commit `9627ac1`.
 **Next:** L2: break model + pacing model on lines, Gate 2 on LibriTTS test-clean (download ~1.2 GB),
 emotion layer on EARS.
+
+### L2 Models - done (gate fail -> registered fallback) - 2026-12-10
+Did: song break model and per-line pacing model (5e); Gate 2 on LibriTTS test-clean; registered
+5f before reading train-clean-100; LibriTTS break model; EARS emotion layer (3b, 30 speakers).
+Numbers:
+- Song break model: 42,148 junctures, 94 artists, OOF F1 0.642, AUROC 0.920, threshold 0.33;
+  punctuation-only on songs F1 0.063 (`phase5_voice/l2/break_model.json`).
+- Pacing (`pacing_model.json`): OOF R2 syll/beat 0.054 (n 4,325), final lengthening -0.098
+  (n 4,039), pause after -0.023 (n 3,164). Only syll/beat beats the mean; the other two use the
+  median (no text signal).
+- Gate 2 (`gate2.json`): 500 utts, 35 speakers, 11,487 junctures, 947 pauses. F1 song 0.190 vs
+  punctuation 0.618, diff -0.429 [-0.474, -0.379]. FAIL.
+- 5f (`libritts_break_model.json`, `gate2_libritts_model.json`): 5,000 train-clean-100 utts,
+  232 speakers, OOF F1 0.674 (train punctuation 0.667); test-clean F1 0.621 vs punctuation
+  0.618, diff +0.003 [-0.007, +0.011]. Planner uses it per 5f; in practice it is punctuation.
+- EARS (`ears_layer.json`), per unit arousal: F0 +2.65 st [1.80, 3.62], energy +5.08 dB
+  [4.33, 6.14], tilt +4.60 dB [3.75, 5.30], rate +0.095 log [0.049, 0.152]. Valence: tilt
+  -0.57 dB [-0.90, -0.07], rate -0.028 [-0.046, -0.005]; F0/energy CIs span 0. Pause length not
+  estimable (515/660 files have no pause >= 150 ms; CIs degenerate).
+Gate: Gate 2 fail (-0.429 vs +0.10 required). Fallback per 5e/5f: breaks from LibriTTS model,
+songs set per-phrase pacing only (syllables per beat).
+Verification: independent subagent recomputed all numbers: match. One definition deviation
+(punctuation before a closing quote, 6 junctures; no outcome changes), listed in prereg.
+Files changed: phase5_voice/l2/*.py, *.json; prereg 5f + deviations.
+Needs owner: none. Honest read: songs add little to phrasing or pacing beyond syll/beat;
+the intention layer in Lite is thin.
+Next: L3 (1c renderer, Gate 0 re-run, render + eval).

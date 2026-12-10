@@ -540,3 +540,12 @@ output: implementation details that section 5 left open; no threshold or rule ch
     registered alias fix, branch-guard change, notes and symlink list. A hook test file was
     ignored by .gitignore, so the staged fix was committed under the test message. Content
     passed the hook; the commit was not amended (no history rewriting). `d93a67d` records it.
+- L2 punctuation rule (found by the L2 verifier, after scoring). `textfeat.punct_class` ignores
+  punctuation followed by an ASCII closing single quote (`,'` `?'`), which 5e counts. Affects 6
+  of 11,487 test-clean junctures and the punctuation features of both break models. With the
+  5e wording: Gate 2 diff -0.430 [-0.475, -0.380] (still FAIL); 5f LibriTTS model vs punctuation
+  +0.0014 (still >= 0, planner decision unchanged). Reported values are left as computed; the
+  code is not changed after seeing results.
+- L2 EARS voiced frames: the script docstring says "nearest pitch frame" but the code takes the
+  next pitch frame (searchsorted). Identical on the 3 files the verifier re-measured. Prereg 3b's
+  "22 points" is 21 after its own cuteness amendment.
