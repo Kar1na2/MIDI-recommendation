@@ -683,3 +683,10 @@ of 1c showed that the measurement spread exceeds the 0.20 bar for short pauses (
   Remaining pause error is ~30 ms. Product note for Full: duration edits cost -0.66 predicted
   MOS and must be fixed if D needs them; pause precision does not. Gate 4 is computed and
   reported under 1d as registered.
+- L3 verifier findings (after scoring; numbers all reproduced, none changed):
+  (1) Focus pitch cap: the whole-utterance F0 shift is clipped to +/-3 st and the focus +2 st is
+  added on top, so a focus word can get up to +5 st, above 1c's +/-3 st per accented word
+  (5 of 30 D/D0 plans have an emotion shift > 3 st before clipping). (2) D/D0 plans have no
+  internal sentence ends, so Gate 4 covers only 31 planned 150 ms pauses (inserted 50 ms after
+  1d calibration); at 50 ms the 10 ms frame step dominates the silence error. (3) Gate 4 checks
+  E_dur <= 0.20 without a null (none exists for D/D0). Outcome FAIL either way.

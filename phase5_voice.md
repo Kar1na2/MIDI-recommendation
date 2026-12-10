@@ -465,3 +465,37 @@ Files changed: phase5_voice/l2/*.py, *.json; prereg 5f + deviations.
 Needs owner: none. Honest read: songs add little to phrasing or pacing beyond syll/beat;
 the intention layer in Lite is thin.
 Next: L3 (1c renderer, Gate 0 re-run, render + eval).
+
+### L3 Render + eval - done (Gate 0 FAIL, Gate 4 FAIL, primary claim not supported) - 2026-12-10
+Did: registered 4b (song = punctuation-like breaks + song syllables/beat pacing + EARS emotion;
+ablation D0), 4c (emphasis model), 1d (owner's pause redefinition); froze 30 sentences, B
+prompts (separate agents); built the 1c renderer; Gate 0 runs 1-3 and the 1d re-run; rendered
+A (Kokoro), B (Qwen3-TTS ryan + LLM prompt), D, D0; scored per section 4 Lite.
+Numbers (`phase5_voice/l3/results.json` unless noted):
+- Focus, set U (18; chance 1.5): A 1, B 3, D 5, D0 3. D>A 5 vs 1, Holm p 0.22; D>B 3 vs 1,
+  Holm p 0.31. Primary claim not supported (low power, stated up front). Set M (12, focus
+  given): A 0, B 1, D 0, D0 2: the +2 st / +3 dB accent rarely makes the word the most
+  prominent (the focus word was the F0 maximum in 3/12 M, 5/18 U for D0).
+- Emotion direction vs A (valence / arousal, of 26 each): B 14 / 26, D 13 / 19, D0 13 / 15.
+- Songs test D vs D0: focus 2 vs 2 (p 1.0); emotion 4 vs 0 (p 0.125); MOS +0.003
+  [-0.107, 0.110]; WER -0.003 [-0.010, 0.0]. No detectable song contribution.
+- MOS: A 4.50, B 3.91, D 3.96, D0 3.96. Guardrail D vs A: MOS -0.54 (limit -0.3) FAIL; WER
+  -0.3 points pass.
+- Gate 0: FAIL (runs 1-3 in `phase5_voice/l3/`; 1d fresh set `gate0_fresh.json`: E_dur 0.111,
+  silence error 0.264, aligner bias +13.5 ms [-6.5, 35.1]; old 1c 0.196 / 0.200). Owner
+  decision: score with FAIL, no further redefinition.
+- Calibration (`calibration.json`): aligner reads silences +100 ms (SD 49) at all lengths;
+  silence measure +36 ms.
+- Chunking cost (`chunk_cost.json`): chunks alone -0.03 MOS [-0.05, -0.01]; Gate 0 duration
+  edits -0.66 [-0.79, -0.52].
+- Gate 4 (1d): D FAIL (E_dur 0.153, silence err 0.60, bias +26.9 [13.4, 41.2]); D0 FAIL
+  (0.137, 0.40, +3.8 [-7.9, 17.1]).
+- Emphasis model (`emphasis_model.json`): OOF top-1 0.474 vs last-content-word 0.346, chance 0.211.
+Verification: independent subagent recomputed all numbers: match; 3 definition notes in prereg.
+Honest read: the emotion layer moves arousal (D 19/26 vs B 26/26); the song layer adds nothing
+measurable; the renderer's WORLD pitch edits cost ~0.5 MOS; focus marking is too weak.
+For Full: replace WORLD edits with in-model F0/energy control (Kokoro F0 curve), larger or
+learned accent, no duration edits unless fixed; the song layer needs a stronger signal than
+line-level syllables/beat before it is worth carrying.
+Needs owner: audit L3 (separate thread); decision on Full scope given the null song layer.
+Next: L3 audit; then F1.

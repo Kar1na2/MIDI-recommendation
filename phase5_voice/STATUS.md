@@ -1,13 +1,13 @@
-STATUS Lite L2 Models - 2026-12-10 21:55 KST
-Now: L2 done (Gate 2 failed, registered fallback used); Task K analysis running since 20:24 KST; next L3
-1. Current phase: L2 Models (3 of 8) - done (Gate 2 FAIL -> 5f fallback)
+STATUS Lite L3 Render+eval - 2026-12-10 23:40 KST
+Now: Lite done (tag voice-lite-v1); L3 audit next (separate thread); Task K analysis still running
+1. Current phase: L3 Render + eval (4 of 8) - done (Gate 0 FAIL, Gate 4 FAIL, primary claim not supported)
 2. Done in this phase:
-   - song break model OOF F1 0.64, but on LibriTTS F1 0.19 vs punctuation 0.62: Gate 2 FAIL
-   - 5f LibriTTS break model F1 0.621 vs punctuation 0.618 (no real gain); songs set pacing only
-   - pacing: only syllables per beat is predictable (R2 0.05); lengthening and pause use medians
-   - EARS emotion layer: arousal moves F0 +2.6 st, energy +5.1 dB, tilt +4.6 dB; valence weak
-   - all numbers recomputed by an independent verifier: match (1 small deviation, listed)
-3. Left in this phase: none
-4. ETA: L3 2026-12-14 (Lite, med confidence); Full 2026-12-23 (unchanged, med)
-Gates: L0 pass, 1b re-check FAIL . L1 word-level FAIL -> line-level fallback . L2 Gate 2 FAIL -> 5f fallback . L3 pending . F1 pending . F2 pending . F3 pending . F4 pending | Task K: 724/728 transcribed (4 timeouts), analyze step running, ETA 2026-12-11 ~02:00 KST
-Blocked on me: none
+   - focus set U: D 5/18 vs A 1, B 3 (Holm p 0.22, 0.31): not supported; set M accent too weak
+   - emotion direction arousal: B 26/26, D 19/26, D0 15/26; valence ~chance for all
+   - songs test D vs D0: no difference (focus 2 vs 2, MOS +0.003)
+   - MOS A 4.50, B 3.91, D 3.96: guardrail FAIL (-0.54); chunking alone -0.03, duration edits -0.66
+   - Gate 0 FAIL after 4 runs, 2 definitions (owner: score with FAIL); all numbers verified
+3. Left in this phase: L3 audit (separate thread)
+4. ETA: Lite done 2026-12-10 (4 days early); Full 2026-12-23 (scope to be decided, med)
+Gates: L0 pass, 1b FAIL . L1 word FAIL -> line . L2 FAIL -> 5f . L3 Gate 0 FAIL, Gate 4 FAIL . F1 pending . F2 pending . F3 pending . F4 pending | Task K: 724/728 transcribed (4 timeouts), analyze running since 20:24 KST
+Blocked on me: none (L3 audit and Full scope need the owner/coordinator)
