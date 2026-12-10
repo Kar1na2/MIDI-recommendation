@@ -228,6 +228,52 @@ pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
 Owner go-ahead 2026-12-10 KST: real silence >= 20 dB is a hard Gate 4 requirement. Gate 4
 therefore also requires E_pause_sil <= 0.20 (section 1b), in addition to E_dur and E_pause.
 
+### 4b. L3 comparison as it stands after L2 (registered 2026-12-10 ~22:15 KST, before any L3 sentence is written or rendered)
+
+What L1/L2 left for the "song" layer: word-level song timing failed Gate 1 and song phrase
+breaks failed Gate 2, so the only song-derived control is per-phrase pacing from the song
+pacing model (syllables per beat, OOF R2 0.054). Expectation stated now: the song contribution
+is expected to be small and may be undetectable at n = 30. Any win of D over A or B is credited
+to songs only if D also beats the ablation D0; otherwise it is credited to the renderer and the
+emotion layer.
+
+Systems (all stock voices; same 30 frozen sentences):
+- A: plain Kokoro-82M, voice `af_heart`, default speed, no controls.
+- B: Qwen3-TTS-12Hz-1.7B-CustomVoice, one stock speaker fixed before rendering, style prompt
+  written by an LLM from the template committed with the test set (inputs: text, target
+  valence/arousal; set M also the focus word). The LLM run is a separate agent that sees only
+  the template inputs. If Qwen3-TTS cannot run locally, Parler-TTS Mini (approved fallback)
+  replaces it and the report says so.
+- D ("song"): section 1c renderer on Kokoro `af_heart`, with
+  * breaks: the 5f LibriTTS break model (in practice equal to punctuation); pause length 150 ms
+    at a non-final break, 400 ms at a sentence end (section 1 targets; the song pause model
+    has no signal, OOF R2 < 0);
+  * pacing (songs): per phrase, Kokoro speed x (predicted syllables per beat / 2.354, the song
+    median), clamped to [0.85, 1.15];
+  * emotion (EARS 3b): OLS deltas at the target (v, a), each control clamped to its 3b
+    5th-95th percentile: rate -> Kokoro speed x exp(delta); F0 median -> WORLD pitch shift of
+    the whole utterance (cap +/-3 st); energy -> gain in dB. F0 range, tilt and pause rate are
+    not rendered in Lite (no renderer control; reported as a limitation);
+  * focus: set M - explicit accent on the given word (WORLD pitch +2 st and +3 dB on its aligned
+    span, inside the 1c caps); set U - the word chosen by the LibriTTS emphasis model if its
+    annotations can be obtained and the model is registered here before training; otherwise
+    no focus marking in set U, and the set-U primary claim then tests renderer + emotion only.
+- D0 (ablation): D with the song pacing factor fixed at 1.0; everything else identical.
+
+Test set: 30 new sentences (section 4 Lite: set U 18, set M 12 = 4 contrastive triples), each
+with target (v, a) and intended focus word, written by a separate agent that is not shown any
+system output or model, committed before any rendering, together with B's prompt template.
+
+Metrics and rules: section 4 Lite unchanged (focus accuracy primary on set U: D > A and D > B,
+exact one-sided McNemar, Holm, alpha 0.05; emotion direction vs A; WER; Gate 4 on D and D0).
+Named before scoring: SER `audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim` (arousal,
+valence; CC BY-NC-SA 4.0, non-commercial research); predicted MOS UTMOS22 strong
+(SpeechMOS `utmos22_strong`); Whisper large-v3 (faster-whisper, as Phase 0); F0 by pYIN
+(65-500 Hz). If a named model cannot be obtained, a replacement is named here before scoring.
+Songs test: D vs D0 on focus accuracy and emotion direction (exact two-sided McNemar, pooled
+over 30 sentences) and on mean predicted MOS and WER (paired differences with sentence
+bootstrap 95% CI, 2,000, `default_rng(20261216)`). Reported, not a gate.
+
 ### 1c. Lite renderer (owner decision 2026-12-10 17:49 KST; replaces post-hoc time editing as the Gate 0 fallback; built in L3)
 - Pauses: text split at planned pauses; each chunk synthesised by Kokoro-82M (`af_heart`);
   chunks joined with exact digital silence of the planned length, 10 ms linear fades at each
