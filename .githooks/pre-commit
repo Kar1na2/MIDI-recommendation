@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /home/usr/venvs/midi/bin/python -B "$(git rev-parse --show-toplevel)/.githooks/check_staged.py"
