@@ -9,6 +9,8 @@ from phase1_recommendation.paths import repo_path  # noqa: E402
 import spacy  # noqa: E402
 from textfeat import word_info, decode  # noqa: E402
 from pacing_model import line_vec  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from emphasis_model import word_vecs, last_content  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 L2 = ROOT / 'phase5_voice' / 'l2'
@@ -27,6 +29,8 @@ def main():
         d = o['intercept']['coef'] + o['valence']['coef'] * v + o['arousal']['coef'] * a
         lo, hi = ears['clamp_5_95'][k]
         return float(np.clip(d, lo, hi))
+    emph = json.loads((HERE / 'emphasis_model.json').read_text())
+    em_model = pickle.loads(repo_path('voice_data', 'l3', 'emphasis_model.pkl').read_bytes())
     plans = {'D': {}, 'D0': {}}
     for s in json.loads((HERE / 'test_sentences.json').read_text()):
         words = s['text'].split(); info = word_info(words, nlp)
@@ -36,7 +40,12 @@ def main():
         n = len(bounds) - 1
         rate = float(np.exp(emo('rate', s['valence'], s['arousal'])))
         f0 = emo('f0_med', s['valence'], s['arousal']); gain = emo('energy', s['valence'], s['arousal'])
-        focus = {'index': s['focus_index'], 'st': 2.0, 'db': 3.0} if s['set'] == 'M' else None
+        if s['set'] == 'M':
+            focus = {'index': s['focus_index'], 'st': 2.0, 'db': 3.0, 'source': 'given'}
+        else:   # prereg 4c: model top word if it beat the last-content-word rule out of fold
+            Xw, inf = word_vecs(words, nlp)
+            k = int(np.argmax(em_model.predict(Xw))) if emph['use_model_for_set_U'] else last_content(inf)
+            focus = {'index': k, 'st': 2.0, 'db': 3.0, 'source': 'emphasis_model' if emph['use_model_for_set_U'] else 'last_content_word'}
         for name in ('D', 'D0'):
             chunks = []
             for j in range(n):
