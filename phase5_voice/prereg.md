@@ -678,3 +678,8 @@ of 1c showed that the measurement spread exceeds the 0.20 bar for short pauses (
    in chunks with the planned pauses but no duration edits; paired mean difference with
    sentence bootstrap 95% CI (2,000, `default_rng(20261221)`). Also the pre-pause word F0 fall
    (last 100 ms, semitones) chunked vs unedited.
+- Owner decision 2026-12-10 23:16 KST: score L3 with Gate 0 marked FAIL; no further
+  redefinition (four runs, two definitions; another change would be searching for a pass).
+  Remaining pause error is ~30 ms. Product note for Full: duration edits cost -0.66 predicted
+  MOS and must be fixed if D needs them; pause precision does not. Gate 4 is computed and
+  reported under 1d as registered.
