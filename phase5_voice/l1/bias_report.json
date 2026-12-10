@@ -1,0 +1,951 @@
+{
+ "prereg": "phase5_voice/prereg.md 5c bias report",
+ "words_with_mms_onset": 42735,
+ "by_style": {
+  "rap": {
+   "words": 15512,
+   "kept_rate": 0.8706162970603404
+  },
+  "sung": {
+   "words": 27223,
+   "kept_rate": 0.7254894758108952
+  }
+ },
+ "by_tempo_tertile": {
+  "high": {
+   "words": 14698,
+   "kept_rate": 0.7221390665396653
+  },
+  "low": {
+   "words": 13317,
+   "kept_rate": 0.8237591049035068
+  },
+  "mid": {
+   "words": 14720,
+   "kept_rate": 0.792866847826087
+  }
+ },
+ "tempo_tertile_cuts_bpm": [
+  83.33333333333347,
+  115.38461538461627
+ ],
+ "by_metrical_strength_8th": {
+  "0.25": {
+   "words": 20500,
+   "kept_rate": 0.775219512195122
+  },
+  "0.5": {
+   "words": 11159,
+   "kept_rate": 0.7839412133703737
+  },
+  "0.75": {
+   "words": 5431,
+   "kept_rate": 0.7974590314859142
+  },
+  "1.0": {
+   "words": 5627,
+   "kept_rate": 0.7613293051359517
+  },
+  "None": {
+   "words": 18,
+   "kept_rate": 0.0
+  }
+ },
+ "by_song_kept_rate_quantiles": [
+  0.20307692307692307,
+  0.5093938319744771,
+  0.6535933844730972,
+  0.7938274728054642,
+  0.9054640585052619,
+  0.9615043420373542,
+  0.9976415094339622
+ ],
+ "songs_kept_rate_below_0.5": 10,
+ "songs": 112,
+ "artists": 94,
+ "artists_kept_rate_quantiles": [
+  0.20307692307692307,
+  0.6501876938142647,
+  0.7898441546212156,
+  0.8954326923076923,
+  0.9976415094339622
+ ],
+ "deviation_spread_beats_unrounded": {
+  "dev_on": {
+   "kept": {
+    "n": 33248,
+    "sd": 0.5464277904582048,
+    "iqr": 0.5098633858323751
+   },
+   "all_mms_onset_words": {
+    "n": 42699,
+    "sd": 0.9548570811821737,
+    "iqr": 0.6042433212293759
+   }
+  },
+  "dev_dur": {
+   "kept": {
+    "n": 33248,
+    "sd": 0.37289900401940296,
+    "iqr": 0.25586600234822043
+   },
+   "all_mms_onset_words": {
+    "n": 42699,
+    "sd": 0.6857668585561272,
+    "iqr": 0.30530493042606466
+   }
+  },
+  "dev_rest": {
+   "kept": {
+    "n": 33248,
+    "sd": 0.4912871393481033,
+    "iqr": 0.5111998567228717
+   },
+   "all_mms_onset_words": {
+    "n": 42699,
+    "sd": 0.6505186531474011,
+    "iqr": 0.5281829236521798
+   }
+  },
+  "dev_strength": {
+   "kept": {
+    "n": 33248,
+    "sd": 0.28652957115847577,
+    "iqr": 0.25
+   },
+   "all_mms_onset_words": {
+    "n": 42699,
+    "sd": 0.2946598209493963,
+    "iqr": 0.25
+   }
+  }
+ },
+ "by_song": {
+  "0A402ZdxwQzaVdyH5Zav5X": {
+   "words": 544,
+   "kept_rate": 0.7444852941176471
+  },
+  "0F1UVfq04oh3d9F05cioVI": {
+   "words": 430,
+   "kept_rate": 0.6744186046511628
+  },
+  "0Iahiy5y1VEmuwTFb65tG8": {
+   "words": 275,
+   "kept_rate": 0.9236363636363636
+  },
+  "0LVdV9NG0y0ROxbYLpjbKc": {
+   "words": 240,
+   "kept_rate": 0.7583333333333333
+  },
+  "0LgOdrf5gtT4Q4lAgYABlC": {
+   "words": 485,
+   "kept_rate": 0.9938144329896907
+  },
+  "0QzuaeCEEOV40Pn7IvKEny": {
+   "words": 311,
+   "kept_rate": 0.6720257234726688
+  },
+  "0RYHqnmtNRfbYxP6Dn8Vse": {
+   "words": 438,
+   "kept_rate": 0.4178082191780822
+  },
+  "0Rq9lIn9fl4wiW9Tg72ifr": {
+   "words": 415,
+   "kept_rate": 0.9204819277108434
+  },
+  "0aYf2v4kpJkx4KHl49gwY0": {
+   "words": 462,
+   "kept_rate": 0.8376623376623377
+  },
+  "0i55G9XxEPCxYwzozhQun5": {
+   "words": 462,
+   "kept_rate": 0.8874458874458875
+  },
+  "0iWFz0Q5Qha9bx325ocFWq": {
+   "words": 272,
+   "kept_rate": 0.8492647058823529
+  },
+  "0l0CvurVUrr2w3Jj1hOVFc": {
+   "words": 613,
+   "kept_rate": 0.42251223491027734
+  },
+  "0vjeOZ3Ft5jvAi9SBFJm1j": {
+   "words": 726,
+   "kept_rate": 0.9132231404958677
+  },
+  "0xsACxtkQkj3tCkmg0ZPUX": {
+   "words": 177,
+   "kept_rate": 0.5028248587570622
+  },
+  "10nyNJ6zNy2YVYLrcwLccB": {
+   "words": 144,
+   "kept_rate": 0.5277777777777778
+  },
+  "16Azhyv8164hYxI8Ax3F5k": {
+   "words": 300,
+   "kept_rate": 0.7966666666666666
+  },
+  "1Jo0Zg7XlrA6z0mFTZVdkn": {
+   "words": 563,
+   "kept_rate": 0.6838365896980462
+  },
+  "1KsqB4V8UbqZFxCfTHC39v": {
+   "words": 497,
+   "kept_rate": 0.9617706237424547
+  },
+  "1bn6dqeM5Sle3rYsZXPvdx": {
+   "words": 224,
+   "kept_rate": 0.6428571428571429
+  },
+  "1esmJ8t2PRbYt2yMx2aSEW": {
+   "words": 563,
+   "kept_rate": 0.866785079928952
+  },
+  "1fgSwJYl3qOB176SLWEpXJ": {
+   "words": 434,
+   "kept_rate": 0.511520737327189
+  },
+  "1hle6BL2dCurJdd5Xoywlb": {
+   "words": 273,
+   "kept_rate": 0.5091575091575091
+  },
+  "1lEk3U3MzbDeL5MNHkE9JU": {
+   "words": 454,
+   "kept_rate": 0.5484581497797357
+  },
+  "1mvI5pGoh84IiFSbWxEkGH": {
+   "words": 748,
+   "kept_rate": 0.982620320855615
+  },
+  "1o844wI52S3TjXGBwvGcc7": {
+   "words": 286,
+   "kept_rate": 0.7412587412587412
+  },
+  "1rbpKQH9Ln0ySrOV3wtWV7": {
+   "words": 291,
+   "kept_rate": 0.8213058419243986
+  },
+  "1xLs8Mu1QEVbGCpyHQ2r2U": {
+   "words": 384,
+   "kept_rate": 0.5286458333333334
+  },
+  "1xOqGUkyxGQRdCvGpvWKmL": {
+   "words": 348,
+   "kept_rate": 0.6867816091954023
+  },
+  "20A2Xe76p9wxUFLbbzZjTM": {
+   "words": 166,
+   "kept_rate": 0.9578313253012049
+  },
+  "20on25jryn53hWghthWWW3": {
+   "words": 35,
+   "kept_rate": 0.6285714285714286
+  },
+  "21aIsunB7PfZI0vlIoaJPh": {
+   "words": 390,
+   "kept_rate": 0.8846153846153846
+  },
+  "22CRtrWC6gNsTsZfDKERSk": {
+   "words": 224,
+   "kept_rate": 0.65625
+  },
+  "22hKfTC8X8o0ERmsAZNZsj": {
+   "words": 562,
+   "kept_rate": 0.8540925266903915
+  },
+  "2D1hlMwWWXpkc3CZJ5U351": {
+   "words": 807,
+   "kept_rate": 0.9591078066914498
+  },
+  "2FDTHlrBguDzQkp7PVj16Q": {
+   "words": 682,
+   "kept_rate": 0.9721407624633431
+  },
+  "2K2kujL7erU8ItCd2Tv5lh": {
+   "words": 299,
+   "kept_rate": 0.7324414715719063
+  },
+  "2Ryp5LkAWyJwRqoFd8N7Kk": {
+   "words": 347,
+   "kept_rate": 0.729106628242075
+  },
+  "2hhFpD32iXUd4GaCu6T4wn": {
+   "words": 606,
+   "kept_rate": 0.9867986798679867
+  },
+  "2i2gDpKKWjvnRTOZRhaPh2": {
+   "words": 405,
+   "kept_rate": 0.6444444444444445
+  },
+  "2jwXtBnZoteG2BPO8jePhr": {
+   "words": 200,
+   "kept_rate": 0.915
+  },
+  "2n9fC0A4ptmWqYeMXEVaok": {
+   "words": 588,
+   "kept_rate": 0.9166666666666666
+  },
+  "2tudvzsrR56uom6smgOcSf": {
+   "words": 985,
+   "kept_rate": 0.6436548223350254
+  },
+  "2wsYPQ6r1x829NPK1yR40P": {
+   "words": 369,
+   "kept_rate": 0.8915989159891599
+  },
+  "32J2bR5gnepj9uHPGVGStr": {
+   "words": 419,
+   "kept_rate": 0.7064439140811456
+  },
+  "34pKV56b6d7Nz1l6av1nZ1": {
+   "words": 414,
+   "kept_rate": 0.8695652173913043
+  },
+  "3AjfuVk6olyesS7cVfofBE": {
+   "words": 342,
+   "kept_rate": 0.8157894736842105
+  },
+  "3IelG5zYpWWCZIH4cqWlPV": {
+   "words": 557,
+   "kept_rate": 0.6552962298025135
+  },
+  "3KwwE4sgCzMaKWq6QBebmX": {
+   "words": 356,
+   "kept_rate": 0.7668539325842697
+  },
+  "3LtpKP5abr2qqjunvjlX5i": {
+   "words": 329,
+   "kept_rate": 0.9817629179331308
+  },
+  "3Pj6u2KTgepyyidp5xfbHp": {
+   "words": 332,
+   "kept_rate": 0.8102409638554217
+  },
+  "3S1tTwSKIZgf4QGltFyCxM": {
+   "words": 121,
+   "kept_rate": 0.71900826446281
+  },
+  "3SKzTIl9mW0DadTys9SFo3": {
+   "words": 310,
+   "kept_rate": 0.9258064516129032
+  },
+  "3T4N6wohtfOJN4okuvHiWT": {
+   "words": 304,
+   "kept_rate": 0.9736842105263158
+  },
+  "3VMzQ4rh7FtfSuyjHIcuZR": {
+   "words": 368,
+   "kept_rate": 0.9429347826086957
+  },
+  "3WBRfkOozHEsG0hbrBzwlm": {
+   "words": 257,
+   "kept_rate": 0.8521400778210116
+  },
+  "3XF5xLJHOQQRbWya6hBp7d": {
+   "words": 243,
+   "kept_rate": 0.7448559670781894
+  },
+  "3vkCueOmm7xQDoJ17W1Pm3": {
+   "words": 144,
+   "kept_rate": 0.7638888888888888
+  },
+  "3w0w2T288dec0mgeZZqoNN": {
+   "words": 765,
+   "kept_rate": 0.8928104575163399
+  },
+  "3ym9bzwGG4uxVaJ0pLoQbM": {
+   "words": 458,
+   "kept_rate": 0.7685589519650655
+  },
+  "3zb9k8UUuKz5tYmKJvNqQA": {
+   "words": 475,
+   "kept_rate": 0.9810526315789474
+  },
+  "41JieZnmKWocQgwJjuJujh": {
+   "words": 556,
+   "kept_rate": 0.6133093525179856
+  },
+  "42H2fVCykCIgTV7bJ4dzdP": {
+   "words": 115,
+   "kept_rate": 0.4956521739130435
+  },
+  "44qlcokPO2RjD8791ohJFR": {
+   "words": 391,
+   "kept_rate": 0.7800511508951407
+  },
+  "4RiAKw0In5ddPdWlD2SoUd": {
+   "words": 325,
+   "kept_rate": 0.20307692307692307
+  },
+  "4nwjvcUjV7cexhwA40Bh5i": {
+   "words": 227,
+   "kept_rate": 0.973568281938326
+  },
+  "4pWhirHrE0xY4mPwDRMVfH": {
+   "words": 289,
+   "kept_rate": 0.8304498269896193
+  },
+  "4s19UCSaXZVVd3U9kTOe07": {
+   "words": 571,
+   "kept_rate": 0.9001751313485113
+  },
+  "4svZDCRz4cJoneBpjpx8DJ": {
+   "words": 456,
+   "kept_rate": 0.7763157894736842
+  },
+  "53FhswemY3bkUOAZRi7Lpo": {
+   "words": 172,
+   "kept_rate": 0.5116279069767442
+  },
+  "55pUPe9CswkhTVO9eIoIGB": {
+   "words": 511,
+   "kept_rate": 0.48336594911937375
+  },
+  "56KAsTLcOQIVrcbfHrTua4": {
+   "words": 480,
+   "kept_rate": 0.9729166666666667
+  },
+  "58ge6dfP91o9oXMzq3XkIS": {
+   "words": 202,
+   "kept_rate": 0.8217821782178217
+  },
+  "59QIYdXAL9XeNtM0j8vN0k": {
+   "words": 453,
+   "kept_rate": 0.44370860927152317
+  },
+  "5BEZtiV4ClWO0L2J0Mw7Hf": {
+   "words": 439,
+   "kept_rate": 0.9476082004555809
+  },
+  "5EcG8eMMlwkHRVa4aTR1qd": {
+   "words": 392,
+   "kept_rate": 0.461734693877551
+  },
+  "5EgvIjKtyop4T8afkuMiv6": {
+   "words": 221,
+   "kept_rate": 0.6199095022624435
+  },
+  "5Mg4ZgUgR6whGObRh6UGn0": {
+   "words": 177,
+   "kept_rate": 0.7966101694915254
+  },
+  "5OzgCc3gQsqchX95k1C1Qa": {
+   "words": 446,
+   "kept_rate": 0.9192825112107623
+  },
+  "5ShUqjq6BDhmOJEE6Bc13u": {
+   "words": 211,
+   "kept_rate": 0.919431279620853
+  },
+  "5SoRwK3gXtq0AjRnynzr4g": {
+   "words": 424,
+   "kept_rate": 0.9976415094339622
+  },
+  "5Xjcst6Rle74VteHx0zczO": {
+   "words": 88,
+   "kept_rate": 0.8863636363636364
+  },
+  "5f2CcxzZoW7hNs1O8NhG6y": {
+   "words": 268,
+   "kept_rate": 0.7910447761194029
+  },
+  "5goqVeMYUQecvpcjNxpadU": {
+   "words": 317,
+   "kept_rate": 0.7886435331230284
+  },
+  "5j4hgym3SUadjFieaAIVw0": {
+   "words": 76,
+   "kept_rate": 0.881578947368421
+  },
+  "5ln5yQdUywVbf8HhFsOcd6": {
+   "words": 207,
+   "kept_rate": 0.893719806763285
+  },
+  "5mMulPdwzvEvntI2XnmCN3": {
+   "words": 529,
+   "kept_rate": 0.77882797731569
+  },
+  "5p7GiBZNL1afJJDUrOA6C8": {
+   "words": 515,
+   "kept_rate": 0.9184466019417475
+  },
+  "5sTLGx6c7YRwnrWm6O091n": {
+   "words": 338,
+   "kept_rate": 0.7485207100591716
+  },
+  "5skCbGGAnc7Ns18Figz54h": {
+   "words": 313,
+   "kept_rate": 0.34185303514376997
+  },
+  "5yilfTuo2JyDZUoBPQ4Vjs": {
+   "words": 461,
+   "kept_rate": 0.5336225596529284
+  },
+  "5zHLswJplBXyPstFSSMIOH": {
+   "words": 162,
+   "kept_rate": 0.9320987654320988
+  },
+  "60cYr5uuMoxvyuIx45rGEW": {
+   "words": 484,
+   "kept_rate": 0.9566115702479339
+  },
+  "664FIU1PGtfB6cxGQ1vAVP": {
+   "words": 165,
+   "kept_rate": 0.6484848484848484
+  },
+  "6AI3ezQ4o3HUoP6Dhudph3": {
+   "words": 894,
+   "kept_rate": 0.9519015659955258
+  },
+  "6GUiIbJ834FcHewby3PwV0": {
+   "words": 278,
+   "kept_rate": 0.9028776978417267
+  },
+  "6NEoeBLQbOMw92qMeLfI40": {
+   "words": 264,
+   "kept_rate": 0.22727272727272727
+  },
+  "6Qs4SXO9dwPj5GKvVOv8Ki": {
+   "words": 268,
+   "kept_rate": 0.7126865671641791
+  },
+  "6ehWdR7cGDXnT7aKEASJxE": {
+   "words": 626,
+   "kept_rate": 0.7092651757188498
+  },
+  "6pcywuOeGGWeOQzdUyti6k": {
+   "words": 728,
+   "kept_rate": 0.8942307692307693
+  },
+  "6s0hf9xfbG7gqcGMXXPJSZ": {
+   "words": 182,
+   "kept_rate": 0.8351648351648352
+  },
+  "6wXYyw7TBQlJ0qh3RNP8MD": {
+   "words": 283,
+   "kept_rate": 0.5865724381625441
+  },
+  "6y0VIRo9CyIIHBdlPklTl0": {
+   "words": 326,
+   "kept_rate": 0.8588957055214724
+  },
+  "75c2zaSdDBSX0A8Jyvm4fO": {
+   "words": 173,
+   "kept_rate": 0.8092485549132948
+  },
+  "79esEXlqqmq0GPz0xQSZTV": {
+   "words": 430,
+   "kept_rate": 0.7883720930232558
+  },
+  "7ByDxFf6Xy7xPFAYafsLxI": {
+   "words": 214,
+   "kept_rate": 0.7570093457943925
+  },
+  "7GDgpad2BQVuDUzaxHFakc": {
+   "words": 550,
+   "kept_rate": 0.8654545454545455
+  },
+  "7Iiek3SL6PluRxj9IgbTC1": {
+   "words": 317,
+   "kept_rate": 0.4921135646687697
+  },
+  "7KXjTSCq5nL1LoYtL7XAwS": {
+   "words": 594,
+   "kept_rate": 0.5925925925925926
+  },
+  "7fcQLY4j4QYQKzjh7UVFx3": {
+   "words": 513,
+   "kept_rate": 0.9668615984405458
+  },
+  "7jr3iPu4O4bTCVwLMbdU2i": {
+   "words": 381,
+   "kept_rate": 0.6089238845144357
+  },
+  "7rdlpVEwdhbCyGz2Wf5r4U": {
+   "words": 227,
+   "kept_rate": 0.6696035242290749
+  },
+  "7tIJDktakabGoHjwTTa35W": {
+   "words": 288,
+   "kept_rate": 0.8958333333333334
+  }
+ },
+ "by_artist": {
+  "21 Savage": {
+   "words": 728,
+   "kept_rate": 0.8942307692307693
+  },
+  "50 Cent": {
+   "words": 807,
+   "kept_rate": 0.9591078066914498
+  },
+  "88rising": {
+   "words": 272,
+   "kept_rate": 0.8492647058823529
+  },
+  "ACRAZE": {
+   "words": 35,
+   "kept_rate": 0.6285714285714286
+  },
+  "AKASAKI": {
+   "words": 313,
+   "kept_rate": 0.34185303514376997
+  },
+  "AURORA": {
+   "words": 317,
+   "kept_rate": 0.4921135646687697
+  },
+  "Agwi": {
+   "words": 434,
+   "kept_rate": 0.511520737327189
+  },
+  "Alec Benjamin": {
+   "words": 484,
+   "kept_rate": 0.9566115702479339
+  },
+  "Arctic Monkeys": {
+   "words": 202,
+   "kept_rate": 0.8217821782178217
+  },
+  "BABYMONSTER": {
+   "words": 1307,
+   "kept_rate": 0.8699311400153023
+  },
+  "BLACKPINK": {
+   "words": 264,
+   "kept_rate": 0.22727272727272727
+  },
+  "Bella Poarch": {
+   "words": 326,
+   "kept_rate": 0.8588957055214724
+  },
+  "Billie Eilish": {
+   "words": 243,
+   "kept_rate": 0.7448559670781894
+  },
+  "Calvin Sparks": {
+   "words": 571,
+   "kept_rate": 0.9001751313485113
+  },
+  "Central Cee": {
+   "words": 329,
+   "kept_rate": 0.9817629179331308
+  },
+  "Chanpan": {
+   "words": 177,
+   "kept_rate": 0.5028248587570622
+  },
+  "Chatterbox": {
+   "words": 211,
+   "kept_rate": 0.919431279620853
+  },
+  "Christopher": {
+   "words": 268,
+   "kept_rate": 0.7910447761194029
+  },
+  "Civ": {
+   "words": 562,
+   "kept_rate": 0.8540925266903915
+  },
+  "Connor Price": {
+   "words": 1919,
+   "kept_rate": 0.9661281917665451
+  },
+  "Dave": {
+   "words": 682,
+   "kept_rate": 0.9721407624633431
+  },
+  "Dhruv": {
+   "words": 311,
+   "kept_rate": 0.6720257234726688
+  },
+  "Dominic Fike": {
+   "words": 384,
+   "kept_rate": 0.5286458333333334
+  },
+  "Dove Cameron": {
+   "words": 278,
+   "kept_rate": 0.9028776978417267
+  },
+  "Dua Lipa": {
+   "words": 381,
+   "kept_rate": 0.6089238845144357
+  },
+  "Elevation Worship": {
+   "words": 729,
+   "kept_rate": 0.6899862825788752
+  },
+  "Emei": {
+   "words": 531,
+   "kept_rate": 0.7928436911487758
+  },
+  "Ethan Bortnick": {
+   "words": 214,
+   "kept_rate": 0.7570093457943925
+  },
+  "Future": {
+   "words": 985,
+   "kept_rate": 0.6436548223350254
+  },
+  "Gunter Kallmann Choir": {
+   "words": 227,
+   "kept_rate": 0.6696035242290749
+  },
+  "HAARPER": {
+   "words": 304,
+   "kept_rate": 0.9736842105263158
+  },
+  "HUH YUNJIN": {
+   "words": 289,
+   "kept_rate": 0.8304498269896193
+  },
+  "Halogen": {
+   "words": 325,
+   "kept_rate": 0.20307692307692307
+  },
+  "Halsey": {
+   "words": 517,
+   "kept_rate": 0.9129593810444874
+  },
+  "ISTERIF": {
+   "words": 172,
+   "kept_rate": 0.5116279069767442
+  },
+  "IVE": {
+   "words": 338,
+   "kept_rate": 0.7485207100591716
+  },
+  "Isabel LaRosa": {
+   "words": 173,
+   "kept_rate": 0.8092485549132948
+  },
+  "Jack O\u2019Connell": {
+   "words": 563,
+   "kept_rate": 0.866785079928952
+  },
+  "Jake Daniels": {
+   "words": 224,
+   "kept_rate": 0.6428571428571429
+  },
+  "Jenevieve": {
+   "words": 299,
+   "kept_rate": 0.7324414715719063
+  },
+  "Jesus Culture": {
+   "words": 88,
+   "kept_rate": 0.8863636363636364
+  },
+  "Jim Croce": {
+   "words": 166,
+   "kept_rate": 0.9578313253012049
+  },
+  "Joji": {
+   "words": 419,
+   "kept_rate": 0.7064439140811456
+  },
+  "Jon Lajoie": {
+   "words": 606,
+   "kept_rate": 0.9867986798679867
+  },
+  "Joy Crookes": {
+   "words": 317,
+   "kept_rate": 0.7886435331230284
+  },
+  "Juicy J": {
+   "words": 556,
+   "kept_rate": 0.6133093525179856
+  },
+  "Jung Kook": {
+   "words": 626,
+   "kept_rate": 0.7092651757188498
+  },
+  "KATSEYE": {
+   "words": 348,
+   "kept_rate": 0.6867816091954023
+  },
+  "KISS OF LIFE": {
+   "words": 1349,
+   "kept_rate": 0.6582653817642699
+  },
+  "Kali Uchis": {
+   "words": 405,
+   "kept_rate": 0.6444444444444445
+  },
+  "Kendrick Lamar": {
+   "words": 1488,
+   "kept_rate": 0.8084677419354839
+  },
+  "Khantrast": {
+   "words": 497,
+   "kept_rate": 0.9617706237424547
+  },
+  "Laufey": {
+   "words": 389,
+   "kept_rate": 0.9562982005141388
+  },
+  "League of Legends": {
+   "words": 221,
+   "kept_rate": 0.6199095022624435
+  },
+  "Lil Revive": {
+   "words": 424,
+   "kept_rate": 0.9976415094339622
+  },
+  "Lorde": {
+   "words": 121,
+   "kept_rate": 0.71900826446281
+  },
+  "Luke Muzzic": {
+   "words": 511,
+   "kept_rate": 0.48336594911937375
+  },
+  "Mac Miller": {
+   "words": 515,
+   "kept_rate": 0.9184466019417475
+  },
+  "Maverick City Music": {
+   "words": 544,
+   "kept_rate": 0.7444852941176471
+  },
+  "Meghan Trainor": {
+   "words": 969,
+   "kept_rate": 0.5490196078431373
+  },
+  "Metro Boomin": {
+   "words": 726,
+   "kept_rate": 0.9132231404958677
+  },
+  "Milena": {
+   "words": 165,
+   "kept_rate": 0.6484848484848484
+  },
+  "Miso": {
+   "words": 288,
+   "kept_rate": 0.8958333333333334
+  },
+  "Mitski": {
+   "words": 144,
+   "kept_rate": 0.7638888888888888
+  },
+  "NF": {
+   "words": 748,
+   "kept_rate": 0.982620320855615
+  },
+  "NIKI": {
+   "words": 462,
+   "kept_rate": 0.8376623376623377
+  },
+  "Playboi Carti": {
+   "words": 588,
+   "kept_rate": 0.9166666666666666
+  },
+  "Porter Robinson": {
+   "words": 257,
+   "kept_rate": 0.8521400778210116
+  },
+  "Promoting Sounds": {
+   "words": 224,
+   "kept_rate": 0.65625
+  },
+  "Radiohead": {
+   "words": 144,
+   "kept_rate": 0.5277777777777778
+  },
+  "Rihanna": {
+   "words": 955,
+   "kept_rate": 0.5926701570680628
+  },
+  "Rob Cantor": {
+   "words": 368,
+   "kept_rate": 0.9429347826086957
+  },
+  "S3RL": {
+   "words": 273,
+   "kept_rate": 0.5091575091575091
+  },
+  "Sam Smith": {
+   "words": 268,
+   "kept_rate": 0.7126865671641791
+  },
+  "SawanoHiroyuki[nZk]": {
+   "words": 177,
+   "kept_rate": 0.7966101694915254
+  },
+  "Shady Moon": {
+   "words": 462,
+   "kept_rate": 0.8874458874458875
+  },
+  "Shawn Mendes": {
+   "words": 430,
+   "kept_rate": 0.7883720930232558
+  },
+  "Shotgun Willy": {
+   "words": 480,
+   "kept_rate": 0.9729166666666667
+  },
+  "Sickick": {
+   "words": 369,
+   "kept_rate": 0.8915989159891599
+  },
+  "Stellar": {
+   "words": 632,
+   "kept_rate": 0.8037974683544303
+  },
+  "TIDES": {
+   "words": 200,
+   "kept_rate": 0.915
+  },
+  "TWICE": {
+   "words": 115,
+   "kept_rate": 0.4956521739130435
+  },
+  "Taylor Swift": {
+   "words": 456,
+   "kept_rate": 0.7763157894736842
+  },
+  "Tommee Profitt": {
+   "words": 529,
+   "kept_rate": 0.77882797731569
+  },
+  "XG": {
+   "words": 557,
+   "kept_rate": 0.6552962298025135
+  },
+  "YAS": {
+   "words": 76,
+   "kept_rate": 0.881578947368421
+  },
+  "YUQI": {
+   "words": 390,
+   "kept_rate": 0.8846153846153846
+  },
+  "aespa": {
+   "words": 1130,
+   "kept_rate": 0.6353982300884956
+  },
+  "brb.": {
+   "words": 347,
+   "kept_rate": 0.729106628242075
+  },
+  "i-dle": {
+   "words": 697,
+   "kept_rate": 0.7546628407460545
+  },
+  "payton": {
+   "words": 439,
+   "kept_rate": 0.9476082004555809
+  },
+  "siouxxie sixxsta": {
+   "words": 438,
+   "kept_rate": 0.4178082191780822
+  },
+  "\u00a5$": {
+   "words": 765,
+   "kept_rate": 0.8928104575163399
+  },
+  "\u30a4\u30a4\u30c0\u30b5\u30c8\u30df": {
+   "words": 182,
+   "kept_rate": 0.8351648351648352
+  }
+ }
+}

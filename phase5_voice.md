@@ -353,3 +353,35 @@ added to the fit, so the audit refit raises "Unknown explanation instrument". No
 was mid-write (transcription finished 2026-11-24; no Task K process since 12-07). The code
 requires branch `codex/library-replication` and the pre-reorg layout; run state (14 GB) is in
 `../MIDI-recommendation-removed-2026-12-08/phase4_emotion/emotion_r2/replication/`.
+
+### L1 Features - blocked (Gate 1 fail) - 2026-12-10 KST
+**Did:** registered 5c (two-aligner rule, kept+dropped Gate 1, bias report, line-level
+fallback) and 1c (Lite renderer) before running (`334b158`); drop breakdown; WhisperX second
+alignment on the same stems/text/windows (GPU, 537 s); agreement rule; Gate 1 sample; Lite
+features (8th-note resolution) and bias report; independent Gate 1 verifier (own code).
+
+**Numbers**
+- Breakdown of the 5b drop: text-mismatch sections hold 2.6% of dropped words; WhisperX-text
+  sections (text = what ASR heard) drop 89.6%; 41% of drops are in songs with no ASR reference;
+  rap 71.5% vs sung 81.1% dropped; 0 repeat markers detected. Rule: no text fix
+  (`phase5_voice/l1/drop_breakdown.json`).
+- WhisperX: 42,878 words timed, 150 in groups with a word-count mismatch
+  (`align_wx_summary.json`).
+- Agreement (1/16 note at local tempo): 33,255 kept, 9,323 disagree, 282 + 11 MMS failures,
+  18 off grid, 139 count mismatch; dropped 22.7% (stop limit 40%, not fired)
+  (`agree_summary.json`). Median MMS-WX onset difference 0.021 s.
+- Gate 1 (independent verifier, `gate1_verify.json`, code `gate1_verify_independent.py`):
+  (a) beat position 60/60 exact; (b) voice-MIDI note within 1/16: kept 11/30, dropped 9/30;
+  chance baseline (kept shifted +0.37 s) 8/30. Most failures are 1-232 beats from any voice
+  note (voice track covers only parts of several songs). Restricted to words within 4 beats
+  of a voice note: kept 11/14, dropped 9/12 (post hoc, not a gate).
+- Bias (`bias_report.json`): kept rate by song p10 0.51, median 0.79; 10 of 118 songs < 0.5;
+  similar by metrical strength (0.76-0.80) and style. Onset-deviation SD kept 0.55 beat vs
+  0.95 for all MMS-onset words (selection narrows the target).
+- Lite features written for 33,248 kept words (`features_summary.json`); not used until Gate 1
+  passes.
+
+**Gate:** Gate 1 FAIL (11/30 kept words pass, need >= 27). Nothing adjusted. The kept vs dropped
+pass rates (37% vs 30%) do not show that agreement selects better-timed words.
+
+**Needs owner:** see thread options. **Next:** waits on the owner.
