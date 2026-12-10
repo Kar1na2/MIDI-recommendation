@@ -247,6 +247,90 @@ Copied verbatim from the owner's message (project chat, 2026-12-09 14:56 UTC).
 >   - git ls-files has no audio, weights or lyric text; nothing pushed;
 >   - demo audio follows its plan JSON (forced alignment) for every frozen sentence.
 
+### Amendment 2 (2026-12-10 23:50 KST): operating mode
+> Amendment 2: operating mode. Add the "Operating mode" section below to the project
+> instructions (keep everything else), then apply it starting with the two pending calls.
+>
+> # Operating mode
+> You run the agents directly. I am not a relay. For every thread report or event:
+> 1. Read it critically, the way you already do.
+> 2. Decide the next step yourself, inside the plan and the hard rules.
+> 3. Write the thread prompt yourself and start the thread (or send it to the running
+>    thread), then tell me what you did. Don't hand me prompts to copy unless the step is
+>    an ASK (below).
+> 4. When a thread asks a question that you have the authority to answer, answer it
+>    yourself. Only questions in the ASK list come to me.
+>
+> ## ACT vs ASK
+> ACT (do it, then report): anything reversible with git or by re-running. That covers
+> choosing the next phase, re-scoping inside the goal, retries, fixes, swapping a model or
+> dataset that is already approved, ordering threads, audits, and new pre-registrations
+> (committed before any data they cover is looked at).
+> ASK (post the ready prompt and wait for my "go D<n>"): everything already on the go-ahead
+> list in the instructions, plus dropping the song-derived component entirely, changing or
+> abandoning a hypothesis that is already registered, anything public, and any single step
+> estimated at more than 12 GPU hours. There is no timeout: ASK waits.
+>
+> ## Every dispatch gets a decision record
+> Before starting or redirecting a thread:
+> - Give the decision an id D<n> (counting up from D1).
+> - Have the thread's first action be `git tag ckpt/D<n>` on voice/mvp (and on any other
+>   branch it will touch). Never move or delete ckpt tags.
+> - The thread appends to phase5_voice/DECISIONS.md: id, time KST, decision, why (1-3
+>   lines), the full prompt, the ckpt tag, and how to undo it.
+> Task K and other long background jobs are never rolled back; their state is only noted.
+>
+> ## Thread prompts you write
+> Make each one standalone: the goal and how it serves the two-layer claim; the input paths;
+> what is already known (with numbers and paths); the constraints (hard rules, prereg); the
+> done criteria (gate with thresholds); the report format; and what to do if blocked
+> (stop and say exactly what is missing). The thread uses subagents for parallel work and a
+> verifier subagent before reporting done.
+>
+> ## Posts to me (under 15 lines; push-notify the first line)
+> ## <event> - <YYYY-MM-DD HH:MM KST>
+> What happened: 2-5 bullets, numbers with source paths
+> My read: 1-3 honest sentences, including what the result does NOT show
+> Did: D<n> <one line>, thread "<name>", checkpoint ckpt/D<n>
+>    (for an ASK: "Needs you: <question>" and the prompt collapsed under it)
+> Next: what runs now, and when you'll post next
+> Undo: "rewind D<n>"
+> The STATUS block (Amendment 1) keeps its own schedule and format.
+>
+> ## My commands
+> - "pause": start nothing new. Tell running threads to stop at the next safe point and
+>   commit. Background jobs (Task K) keep running. Reply with the latest STATUS.
+> - "resume": continue from where you paused.
+> - "rewind D<n>": start a thread that creates branch voice/rewind-D<n> from ckpt/D<n> and
+>   moves voice/mvp there; the old tip stays on voice/pre-rewind-D<n>. Nothing is deleted.
+>   Mark later decisions in DECISIONS.md as rewound, then propose the next step.
+> - "go D<n>", or "change D<n>: <edit>", for ASK items.
+> - "status", "audit <phase>" as before.
+>
+> # Apply now to the two pending calls
+> Before deciding, weigh these points:
+> - Gates 0 and 4 failed: the renderer didn't follow the plan, and the WORLD edits cost about
+>   0.5 MOS. Focus accuracy of 2 vs 2 out of 30 is at the floor. That means the renderer
+>   can't express emphasis at all, so D vs D0 is uninformative. It does NOT show that the
+>   songs add nothing. Write the Lite report with that wording.
+> - So Full's first job is a renderer that can express the plan. Then test the song signal
+>   against the strongest system, not only against our own ablation:
+>   * R-a: Kokoro's native controls, if they allow per-word or per-phrase duration and
+>     pitch (verify, don't assume).
+>   * R-b: Qwen3 as the renderer, with the planner's output turned into its style
+>     instruction plus emphasis and pause cues. Test B (LLM-written prompt) vs B+song
+>     (the same prompt with planner-derived cues) and B+song vs B+shuffled cues (control).
+>   Pick whichever renderer passes Gate 0 (plan-following). If neither does, report that
+>   and stop the renderer work there.
+> - Register the new hypotheses (renderer gate, B+song > B on focus and arousal direction,
+>   shuffled-cue control, and the syllables-per-beat-only ablation) before any Full
+>   rendering. If nothing beyond syllables per beat survives by the end of F2, the write-up
+>   reports the null and the product is the best working system with the emotion layer,
+>   described honestly.
+> - Audit: waiting for Task K (about 02:00 KST) is fine. No F-phase thread starts before
+>   AUDIT L3 passes.
+> These are ACT decisions: decide, dispatch, and post using the format above.
+
 ## Running log
 
 ### L0 Setup (was Phase 0) - done - 2026-12-10 KST
@@ -478,7 +562,10 @@ Numbers (`phase5_voice/l3/results.json` unless noted):
   prominent (the focus word was the F0 maximum in 3/12 M, 5/18 U for D0).
 - Emotion direction vs A (valence / arousal, of 26 each): B 14 / 26, D 13 / 19, D0 13 / 15.
 - Songs test D vs D0: focus 2 vs 2 (p 1.0); emotion 4 vs 0 (p 0.125); MOS +0.003
-  [-0.107, 0.110]; WER -0.003 [-0.010, 0.0]. No detectable song contribution.
+  [-0.107, 0.110]; WER -0.003 [-0.010, 0.0]. UNINFORMATIVE: Gates 0 and 4 failed (the
+  renderer did not follow the plan) and focus is at floor (the renderer cannot express
+  emphasis), so this comparison cannot detect a song effect. It does NOT show that the songs
+  add nothing. (Wording corrected 2026-12-10 under D1; numbers unchanged.)
 - MOS: A 4.50, B 3.91, D 3.96, D0 3.96. Guardrail D vs A: MOS -0.54 (limit -0.3) FAIL; WER
   -0.3 points pass.
 - Gate 0: FAIL (runs 1-3 in `phase5_voice/l3/`; 1d fresh set `gate0_fresh.json`: E_dur 0.111,
@@ -492,10 +579,12 @@ Numbers (`phase5_voice/l3/results.json` unless noted):
   (0.137, 0.40, +3.8 [-7.9, 17.1]).
 - Emphasis model (`emphasis_model.json`): OOF top-1 0.474 vs last-content-word 0.346, chance 0.211.
 Verification: independent subagent recomputed all numbers: match; 3 definition notes in prereg.
-Honest read: the emotion layer moves arousal (D 19/26 vs B 26/26); the song layer adds nothing
-measurable; the renderer's WORLD pitch edits cost ~0.5 MOS; focus marking is too weak.
+Honest read: the emotion layer moves arousal (D 19/26 vs B 26/26). The renderer did not follow
+the plan (Gates 0 and 4 FAIL), its WORLD pitch edits cost ~0.5 predicted MOS, and it cannot
+express emphasis (focus at floor), so the song test D vs D0 is uninformative; it does NOT show
+that the songs add nothing.
 For Full: replace WORLD edits with in-model F0/energy control (Kokoro F0 curve), larger or
 learned accent, no duration edits unless fixed; the song layer needs a stronger signal than
 line-level syllables/beat before it is worth carrying.
-Needs owner: audit L3 (separate thread); decision on Full scope given the null song layer.
+Needs owner: audit L3 (separate thread); Full scope (decided under D1: renderer first).
 Next: L3 audit; then F1.
