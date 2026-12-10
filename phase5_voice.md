@@ -385,3 +385,25 @@ features (8th-note resolution) and bias report; independent Gate 1 verifier (own
 pass rates (37% vs 30%) do not show that agreement selects better-timed words.
 
 **Needs owner:** see thread options. **Next:** waits on the owner.
+
+### L1 Features - partial (Gate 1 fail under 5d; line-level fallback) - 2026-12-10 KST
+**Did:** registered 5d before reading LRCLIB for it (`c28d3f8`); scored Gate 1 on LRCLIB word
+starts (`gate1_lrclib.py`); independent verifier reimplemented it; switched to the registered
+line-level layer without waiting, as the owner instructed (`line_features.py`).
+**Numbers** (`phase5_voice/l1/gate1_lrclib.json`)
+- 41/41 songs qualify (LRCLIB duration within 2 s). Test halves: 4,171 kept, 737 dropped words.
+- Kept within 1/16: 0.718 [95% CI 0.621, 0.824]; dropped 0.273 [0.187, 0.388]; difference
+  0.446 [0.301, 0.563]; chance (kept +0.37 s) 0.068. Median error kept 0.10 beat, dropped 1.02.
+- Secondary 30-word sample: 23/30.
+- Verifier (own code): kept 0.721 [0.625, 0.824], dropped 0.254, diff 0.467, chance 0.066;
+  same verdict. Small count differences come from line matching (it parsed the YAML with
+  BaseLoader; `yaml.safe_load` in the builder turns words such as "yes"/"no" into booleans,
+  which unmatches those lines) and the word order of the split. No reading of the unspecified
+  details reaches 0.90 (best 0.735, highest CI bound ~0.84).
+- Line-level layer: 6,135 lines; edges from kept words 3,696, WhisperX windows 665, missing
+  1,774; coverage syllables/beat 71%, final lengthening 66%, pause before/after 52%
+  (`line_features_summary.json`). Medians: 2.34 syllables/beat, lengthening 1.66.
+**Gate:** Gate 1 (5d) FAIL: criterion (i) 0.718 < 0.90; criterion (ii) passes. The agreement rule
+does select better-timed words (kept 72% vs dropped 27% vs chance 7%), but not precisely enough
+for word-level features. Word-level emphasis comes from the LibriTTS model (5c fallback).
+**Next:** text features and line/section aggregates on the line layer; then L2.
