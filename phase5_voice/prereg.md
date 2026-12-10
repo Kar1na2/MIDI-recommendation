@@ -174,6 +174,9 @@ here before use.
   arousal (22 points). 95% CIs by speaker bootstrap (2,000, `default_rng(20261214)`). Controls
   are clamped to the 5th-95th percentile of the per-emotion medians.
 - Reported, not gating. The planner uses these deltas as the global layer in Lite.
+- Amendment 2026-12-10 (after reading the lexicon, before any EARS audio is analysed): NRC VAD
+  v1 has no entry for "cuteness", so that emotion is excluded (21 emotions in the model); no
+  substitute word or hand-set value is used.
 
 ## 4. Phase 5 evaluation
 
