@@ -613,3 +613,124 @@ unchanged: round1 9066/9066, v1 7849/7849, mvp_325 1097/1097, round2_325 3668/36
 No-peek: no Task K result was read in this thread.
 Kept as is (coordinator): worktree not removed (analyze wrote 2,251 files, 76 MB, into
 `emotion_r2/replication/songs/` inside the worktree); nothing pushed (pushing is forbidden).
+
+### L3 audit - done - 2026-12-11 02:34 KST
+**AUDIT FAIL** (Amendment 1 checklist, tag `voice-lite-v1` = aaa3f58 plus D1 rewording on HEAD).
+The core integrity checks pass. No gate is called a pass when it failed, every gate number
+recomputes, protected hashes are unchanged, nothing is leaked or pushed, and only stock voices
+are used. The FAIL comes from 3 wrong numbers or statements in the log, deviations that are
+disclosed but missing from the Deviations list, undisclosed minor defaults, a demo that does
+not follow its plan (Gate 4), and missing Lite deliverables. Nothing was fixed; all items are
+listed below. D2: thread "L3 audit", ckpt/D2 = 8eea9d7; read-only apart from this entry and DECISIONS.md.
+
+Did: 4 parallel subagents (numbers L0-L1, numbers L2-L3-D1, prereg order + deviations +
+fallbacks + voices, git hygiene + hashes + tests + demo), then a separate verifier subagent
+that re-checked all 15 findings below from files (15/15 confirmed). No Task K result was read.
+Scratch: `/tmp/claude-1000/-mnt-d-code-files-personal/11d91bb8-7188-5f4a-944a-87a117ea2d9f/scratchpad/audit{A,B,C,D},verify/`.
+
+Numbers (each recomputed, source in brackets)
+- Gates recomputed exactly from lower-level data. Gate 0 L0: E_dur 0.110, E_pause 0.197
+  (`phase0/gate0_summary.json`, from the align files). 1b: 0.629, null 0.871, from the wavs
+  (`gate0_silence.json`). L1: drop 77.6% (`l1/align_summary.json`); agreement drop 22.7%,
+  all 43,028 statuses match word by word (`agree_summary.json`). Gate 1 5c: 11/30
+  (`gate1_verify.json`). Gate 1 5d: 0.718 [0.621, 0.824] (`gate1_lrclib.json`, repo logic
+  re-run). Gate 2: -0.429 [-0.474, -0.379], and 5f +0.003, both re-run identical
+  (`l2/gate2*.json`). EARS slopes, own OLS (`l2/ears_layer.json`). L3: focus, McNemar/Holm
+  0.22/0.31, emotion counts, MOS/WER CIs (`l3/results.json`, own code from
+  `data/l3/measures_*.json`). Gate 4 re-run from audio: D 0.153/0.60/+26.9 [13.4, 41.2],
+  D0 0.137/0.40/+3.8 [-7.9, 17.1], both FAIL.
+- Protected hashes: full `second_pass_after.json` set, 36,054 entries, 97,763,998,936 bytes,
+  0 mismatches, 0 missing. Phase-5 inputs: 773/773 match (`l1/hash_check.json`, b38515a0...).
+  Verifier spot check: 100/100.
+- Tests: 224/225. Python 185/185. Node 39/40: the 1 failure is `test_emotion.mjs:66`
+  (300 vs 323). It is caused by the WSL environment (node.exe interop is broken, and Linux
+  node resolves `D:/` differently), not by a phase-5 change. 225/225 is not verified here.
+  phase5 added no tests.
+- Git: there are 0 tracked audio, weight, .pyc or .lrc files at HEAD and in all 88 files
+  added in b96e068..HEAD. A scan for 5,715 LRCLIB lyric lines across the 323 new blobs found
+  0 hits. No voice/mvp, tag or taskk commit is on any remote ref, `git ls-remote origin`
+  included.
+
+Checklist
+1. Every number recomputed: FAIL (3 wrong, 2 unsourced, 1 mislabelled).
+   - a. L1 "Gate 1 fail" says "33,248 kept words"; the true count is 33,251
+     (`l1/features_summary.json`).
+   - b. Same entry says "10 of 118 songs < 0.5"; it is 10 of 112 (`l1/bias_report.json`;
+     6 songs have no words).
+   - c. Same entry says kept rate is "similar by ... style"; it is rap 0.871 vs sung 0.725
+     (`bias_report.json`). This is a softening of a real selection bias.
+   - d. Unsourced: the 5d verifier numbers (0.721 [0.625, 0.824], 0.254, 0.467, 0.066,
+     best 0.735, ~0.84) and 1b "5 ms shift gives 0.617" (recomputes to 0.6167) exist only
+     in this file.
+   - e. Mislabelled: "focus 2 vs 2 of 30" (STATUS line 7, DECISIONS D1, prereg 8, this file
+     lines 313 and 564) is the McNemar discordant-pair count. Focus accuracy is D 5/30 vs
+     D0 5/30 (`l3/results.json` focus_U + focus_M). The floor conclusion still holds
+     (set M: D 0/12).
+   - Minor: "WORLD edits cost ~0.5 MOS" is inferred, not measured; -0.54 is the whole D vs
+     A gap. "Duration edits -0.66" includes chunking. "5/18 U for D0" counts the planned
+     word, not the intended one (2/18). "beats_per_bar null" holds in 78 of 118 songs.
+2. prereg before outcome data: FAIL on one item, disclosed. The 1c implementation details were
+   committed in e4e01e8 together with the Gate 0 run 1 results, and run 1 used the registered
+   sentences before any dev check. prereg admits this. All other sections precede their
+   outcome commits (table in the audit C scratch notes). Section 6 (the Task K list and its
+   hash) is still owed before F3.
+3. No change without a listed deviation: FAIL (incomplete list).
+   - "## Deviations" opens with "None." and then lists about 15 items.
+   - 5e replaces the section 3 Gate 2 (metric, data and fail consequence) but is not listed.
+   - 1d is labelled a deviation in its own heading but not listed. It was written after
+     run 3 failed and loosens the pause criterion (silence error is now measured against
+     bias-compensated inserted silence, and the aligner check is a mean bias within ±25 ms).
+     Both gates still FAIL.
+   - 3b, 4b, 4c, 5f and 8 are not in the list, and 8 supersedes the Full rule of section 4
+     and omits HV1/HV2 without marking either.
+   - Gate 0 run 2 aligner numbers (E_pause 1.385) were overwritten in
+     `phase0/gate0_summary.json` and are stated nowhere, although prereg calls run 2 the
+     reported result.
+   - No threshold number was lowered.
+   - Disclosed adequately in the body: 5d's earlier LRCLIB look (in 5d, but not in its
+     Deviations bullet). The L1 log calls the earlier LRCLIB and voice-MIDI diagnostics "no
+     outcome data", but they compare against Gate 1 reference data.
+   - Task K restore of the stashed 2026-11-10 ANALYSIS_PLAN.md: listed IN prereg.md lines
+     575-584. `ba39547:analysis_v2/ANALYSIS_PLAN.md` sha256 b40768ddfddb40fc... equals the
+     lock. The protected copy is unchanged (ea6c0025...). PASS.
+4. No silent fallbacks: FAIL (minor).
+   - `l1/line_features.py:63` `or 0` for a missing beat position: affects final lengthening on
+     4 words, undisclosed.
+   - `l3/evaluate.py:38`: letter-count fallback for words not in CMUdict. `:130-132`:
+     prominence is the nanmean of the available z-scores. Both affect the focus metric, are
+     stated in the docstring only, are not in prereg, and have no count.
+   - `l3/evaluate.py:167-170`: Gate 4 skips t <= 0 words. `l3/gate0_fresh.py:71`: stretch
+     only within speech segments. Both undisclosed.
+   - No bare except, swallowed model loads, fillna or hard-coded data paths.
+5. Tests >= 225 and protected hashes: hashes PASS; tests 224/225 PARTIAL (environment, see
+   above).
+   - Note: the Makefile points the numba and XDG caches into protected `emotion_r2/scratch/`,
+     and round-1 tests create temp dirs in `emotion/scratch/`. No content changed.
+6. No audio, weights or lyrics in git; nothing pushed: PASS.
+   - `.gitignore` misses .opus .aac .npz .npy .pkl .pth .lrc .gguf .h5. The hook misses
+     .npz .npy .lrc .gguf .h5.
+   - One ignored `l2/__pycache__/*.pyc` shows that `-B` was skipped once (not a protected dir).
+7. Demo audio follows its plan JSON: FAIL. All 30 frozen sentences x D/D0 were rendered
+   (30 wavs each in `audio/voice/l3/`), aligned and scored. Gate 4 FAILS on pause/silence
+   (results.json), and this is recorded honestly. Per sentence (not stored): E_dur <= 0.20
+   in D 24/30 and D0 26/30.
+Extra items from D2
+- Gates stated honestly: PASS, except item 1c. L0 Gate 0 pass (section 1) was then FAIL
+  under 1b and in every L3 run. Gate 1 FAIL (5c, 5d), then line level. Gate 2 FAIL, then 5f.
+  Gate 4 FAIL. The STATUS Gates line is complete.
+- D1 rewording: PASS on HEAD. `git diff aaa3f58 HEAD` over l2/l3 is empty, and no number in
+  the log entries changed. The tag `voice-lite-v1` (aaa3f58) still says "No detectable song
+  contribution" and "adds nothing measurable", because ckpt tags are not moved. The
+  corrected wording is only from 976ce51 on.
+- Stock voices, no cloning: PASS. Kokoro `af_heart`; Qwen3-TTS-12Hz-1.7B-CustomVoice speaker
+  `ryan` via `generate_custom_voice`; no reference audio; no person named in the 30 B prompts.
+- Amendment 1 L3 deliverables: there is no `frontend/voice-demo/` page, no free-text CLI and
+  no section titled "Lite results". The tag was made with Gate 4 failed. The STATUS header
+  time is stale (23:22 KST, but the body holds 01:47 events).
+
+Files changed: phase5_voice.md (this entry), phase5_voice/DECISIONS.md (D2).
+Needs owner: whether item 7 (Gate 4 FAIL, the Lite renderer cannot follow its plan) blocks F1.
+F1 replaces that renderer under prereg 8b. My read: the other FAIL items are documentation
+fixes that do not change any gate outcome.
+Next: a fix thread (corrections 1a-1e, the Deviations list and header, the run 2 numbers,
+disclosing the evaluate.py rules with counts, STATUS time), then re-audit items 1, 3 and 4.
