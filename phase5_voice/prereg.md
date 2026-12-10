@@ -417,6 +417,9 @@ Missing vs zero.
 - Missingness is reported per target by rap/sung (5c step 1 rule), artist and tempo tertile
   (cuts from `bias_report.json`), before any model is trained.
 - Each target is trained only on lines where it is present. No imputation.
+- Clarification (2026-12-10, before L2, after the L1 verifier flagged it): a line with no
+  countable syllables (n_syll = 0: digits/symbols only) has syllables per beat missing, not 0
+  (31 lines).
 
 Inference unit. Input text at inference has no lyric lines. The task is (1) split text into
 phrases, (2) pace each phrase and place pauses at the breaks.
