@@ -406,6 +406,40 @@ stays reported as a failure.
 - If this gate fails, L1 switches to the registered line-level fallback (5c) without waiting
   for the owner, and the failure is reported.
 
+### 5e. L2 rules for the line-level layer (owner decision 2026-12-10 19:33 KST; registered before L2 starts)
+
+Missing vs zero.
+- A line target is "missing" when it cannot be computed, never 0: syllables per beat is missing
+  when the line has no edges (edge_source 'missing') or its span is <= 0 beats; pause before/after
+  is missing when the neighbouring line in the same section does not exist or either edge is
+  missing; final lengthening is missing under the 5c rule (< 3 agreed words or last word not
+  kept). A computed value of 0 (e.g. a pause that rounds to 0 at 8th resolution) is a real zero.
+- Missingness is reported per target by rap/sung (5c step 1 rule), artist and tempo tertile
+  (cuts from `bias_report.json`), before any model is trained.
+- Each target is trained only on lines where it is present. No imputation.
+
+Inference unit. Input text at inference has no lyric lines. The task is (1) split text into
+phrases, (2) pace each phrase and place pauses at the breaks.
+- (1) Break model: consecutive lyric lines of a section are joined into one word stream; at each
+  word juncture the target is 1 if the artist's line break falls there, else 0. Inputs are
+  text-only (token, punctuation if present, POS, dependency clause boundary, syllables since
+  the last break, stress of the next word). Split by artist (grouped 5-fold); the decision
+  threshold is the one that maximises F1 on the song validation folds, fixed before LibriTTS.
+- (2) Pacing model: per-line targets (syllables per beat, final lengthening, pause after),
+  each trained on lines where present, from the same text-only inputs pooled per line.
+
+Gate 2 (break level). Data: LibriTTS test-clean (CC-BY-4.0), 500 utterances of >= 8 words drawn
+with `numpy.random.default_rng(20261212)` from sorted utterance ids, all speakers. A word
+juncture is a pause when the longest run of silent frames (section 1b definition: 20 ms frames,
+10 ms hop, <= speech median - 20 dB) between the midpoints of the two words (MMS_FA alignment
+of the normalized text) is >= 150 ms. Compared on all junctures: the song-trained break model vs
+punctuation alone (break iff the juncture carries , ; : . ! ? or a dash). Metric F1 for the
+pause class. Gate 2 passes if F1(song) - F1(punctuation) >= 0.10 with the lower bound of its 95%
+CI > 0 (speaker-cluster bootstrap, 2,000 resamples, `default_rng(20261213)`, percentile).
+If it fails: breaks come from a LibriTTS-trained break model (same inputs, trained on LibriTTS
+train-clean-100 junctures with the same pause rule) and songs set only per-phrase pacing; the
+report says so.
+
 ## 6. Task K confirmation set (Full)
 
 - Membership: the Task K (library) songs whose backend and all registered scoring stages are
