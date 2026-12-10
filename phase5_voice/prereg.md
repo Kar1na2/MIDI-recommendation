@@ -200,6 +200,23 @@ error (E_dur and E_pause as in section 1). Also reported, not gating (added 2026
 the L0 verifier found 4 of 5 aligner-measured 150 ms gaps within 4 dB of speech level): for
 each planned pause, gap RMS level relative to median speech level, and the fraction of planned
 pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
+Owner go-ahead 2026-12-10 KST: real silence >= 20 dB is a hard Gate 4 requirement. Gate 4
+therefore also requires E_pause_sil <= 0.20 (section 1b), in addition to E_dur and E_pause.
+
+### 1b. Silence-based pause error (added 2026-12-10 KST at the owner's request, before computing it)
+Purpose: re-check Gate 0's E_pause with acoustic silence instead of aligner boundaries.
+- Frames: 20 ms windows, 10 ms hop, RMS in dBFS of the mono render at its native rate.
+- Speech level L(s) per sentence: median frame dB over frames whose centre lies inside an
+  aligned word span (same alignment as section 1).
+- A frame is silent when its dB <= L(s) - 20.
+- Search window for a scheduled pause after word k: from the midpoint of word k to the
+  midpoint of word k+1 (aligned spans), so a silence the aligner misplaced still counts.
+- Observed silent pause = duration (n_frames x 10 ms) of the longest run of consecutive silent
+  frames whose centres lie in the search window; 0 ms if there is none.
+- E_pause_sil = median over the 10 scheduled pauses of |observed - target| / target, targets
+  as in section 1 (150 ms, 400 ms). Null: the same on the default renders.
+- Gate 0 re-check passes if E_pause_sil <= 0.20 and below its null. Outcome is reported as
+  Gate 0 pass or fail under 1b; no threshold, window or level changes after seeing results.
 
 ## 5. Phase 1 (L1) feature rules fixed in advance
 
@@ -307,3 +324,6 @@ None. (Section 3 dataset paragraph added 2026-12-09 fills an item the plan left 
 "fixed when the dataset is chosen", before any data was downloaded. Section 4 non-gating acoustic pause check added the same
 day; it changes no gate. Section 5b added 2026-12-10 KST before any L1 alignment or feature
 output: implementation details that section 5 left open; no threshold or rule changed.)
+- 2026-12-10 KST, owner request: section 1b silence-based pause error added (re-check of Gate 0,
+  hard requirement for Gate 4), registered before it was computed. This adds a gate criterion
+  with the owner's approval; it lowers none.

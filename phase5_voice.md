@@ -285,3 +285,57 @@ restore vs rewrite.
 **Next:** L1 Features (word re-alignment on vocal stems, prereg section 5, Gate 1). Notes for
 L1: 4 pilot songs live only under `phase3_pipeline/mvp_325/songs/`; keep torchaudio <= 2.8
 (`forced_align`).
+
+### L1 Features - blocked - 2026-12-10 KST
+**Did:** registered L1 implementation details (prereg 5b, `dca7c0d`, `0de9ac6`) before any
+alignment output; rebuilt each section's lyric text with the round-1 rule and checked it
+against the round-2 `text_sha256` (0 mismatches); re-aligned every word of the 118 English
+vocal songs on `stems/vocals.wav` with MMS_FA (GPU, 184 s); applied the registered 0.50
+confidence drop. The registered stop rule fired, so no rhythm or text feature was computed
+and Gate 1 was not run. Timing-only diagnostics (no outcome data) were run to inform the
+decision.
+
+**Numbers**
+- 43,028 words in 880 aligned sections: 9,634 kept, 33,101 below 0.50, 282 unalignable,
+  11 in 1 line window too short to align. Dropped 77.6% overall, above the 40% stop limit
+  (`phase5_voice/l1/align_summary.json`).
+- Word confidence quantiles p10/p25/p50/p75/p90 = 0.006 / 0.034 / 0.204 / 0.475 / 0.747
+  (`phase5_voice/l1/align_diagnostics.json`). Per-song kept share median 0.18; 5 of 118
+  songs keep >= 60% (`align_summary.json`).
+- Not a window artefact: lines aligned in WhisperX windows keep 10.4% (993 / 9,535); whole
+  LRCLIB sections keep 25.8% (8,641 / 33,493) (computed from `<voice_data>/l1/align/*.json`).
+- Timing check vs LRCLIB word starts (41 songs, cross-check only): kept words median
+  |diff| 0.162 s (63.0% within 0.25 s); dropped words 0.306 s (44.1%)
+  (`align_diagnostics.json`). Confidence carries timing information, but even kept words are
+  often more than one 16th note off.
+- Voice-track MIDI is a weak reference: at least 25% of word onsets are more than
+  23 s from any voice note; within 0.10 s: kept 45.1%, dropped 41.6%, onset-shift null 32.6%
+  (`align_diagnostics.json`).
+- Protected inputs (773 files) hashed before and after: 0 changed, 0 missing; manifest sha256
+  `b38515a0…` both times (`phase5_voice/l1/hash_check.json`).
+
+**Gate:** L1 not reached. Prereg 5 stop rule: fail (77.6% dropped > 40%).
+
+**Files changed:** phase5_voice/prereg.md (section 5b), phase5_voice/l1/{align.py,
+align_diagnostics.py, hash_inputs.py, align_summary.json, align_diagnostics.json,
+hash_check.json}, STATUS.md. Ignored: `<voice_data>/l1/` (word alignments with lyric words,
+hash manifests). Venv /home/usr/venvs/voice-feat (spaCy 3.8 + en_core_web_sm 3.8.0, cmudict,
+pyphen) for the feature step.
+
+**Needs owner:** choose how L1 continues (any change is a listed deviation; 0.50 is not
+lowered by me): (1) replace the confidence rule with a two-aligner agreement rule (keep a word
+when MMS_FA and WhisperX word starts agree within one 16th note), 40% stop rule kept, one
+re-run; (2) stop the song-based local layer for Lite (L2 local layer = speech-trained model,
+song data feeds emotion only); (3) another rule you name.
+
+**Next:** waits on the owner's choice. Under (1): register the rule in prereg first, then
+WhisperX word alignment of the 118 songs (~2-3 h), features, Gate 1.
+
+### Owner decisions on L0 - 2026-12-10 KST (owner message in the project thread, 16:17 KST)
+1. Backbone Kokoro-82M: approved. 2. Baseline Qwen3-TTS-12Hz-1.7B-CustomVoice, Parler-TTS
+Mini fallback: approved. 3. Emotion corpus: EARS (CC BY-NC) now; MSP-Podcast licence will
+not be signed during this MVP. 4. Prominence set LibriTTS crowdsourced emphasis: approved.
+5. Task K: restore (not rewrite). 6. Real silence >= 20 dB below speech is a hard Gate 4
+requirement; re-check Gate 0's pause error with it (prereg section 1b, registered before
+computing). L1: if re-alignment does not bring the word drop under 40%, stop and give options;
+the 0.50 threshold is not lowered.
