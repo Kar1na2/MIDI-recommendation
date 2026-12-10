@@ -30,3 +30,25 @@ Prompt (coordinator, verbatim):
 >    - Stopping rule: if nothing beyond syllables per beat survives by end of F2, the write-up reports the null and the product is the best working system with the emotion layer, described honestly.
 > 3. Verifier subagent: confirm that the prereg commit precedes any Full output and that the Lite numbers are unchanged.
 > Then report in the thread-report format and keep monitoring Task K. Do not start the L3 audit; that will be a separate thread after Task K finishes.
+
+## D2 - 2026-12-11 02:00 KST
+Decision: independent L3 audit of Voice Lite (tag `voice-lite-v1` plus the D1 rewording), as a
+separate thread. Read-only except for the audit report (appended to phase5_voice.md) and this file.
+Why: Amendment 1 requires an audit after L3, and Amendment 2 says no F-phase thread starts
+before AUDIT L3 passes.
+Ckpt: `ckpt/D2` on voice/mvp = 8eea9d7.
+Task K state at dispatch: complete 724/728 (4 timeouts), analysis done 01:47 KST, commit 93f113f
+on taskk/resume; not read, not touched (no-peeking).
+Undo: "rewind D2" (the audit only writes a report; nothing else changes).
+Prompt (coordinator, verbatim):
+> Decision D2: run an independent audit of Voice Lite (after L3) as its own thread. You are the only thread working in the repo right now.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp, current tip 8eea9d7. Read CLAUDE.md and phase5_voice.md first. Use the Python path in CLAUDE.md. Data paths come only from paths.toml.
+>
+> First action: run `git tag ckpt/D2` on voice/mvp. Then append a D2 entry to phase5_voice/DECISIONS.md with the id, the time in KST, the decision (L3 audit), why (the plan requires an audit after L3 and before any F-phase), this prompt, the ckpt tag, and how to undo it (rewind D2; the audit only writes a report).
+>
+> Task: report AUDIT PASS or FAIL against the audit checklist in phase5_voice.md for tag voice-lite-v1. Check every item. That includes: each reported number recomputed from its source file; gate outcomes stated honestly (Gates 0, 1, 2 and 4 failed or were replaced, as the log records); prereg.md committed before outcome data was looked at, with all deviations listed (in particular the Gate 1 LRCLIB check, and the Task K restore of the stashed Nov 10 plan amendment that was used to clear the source lock, which must be listed as a deviation in prereg.md and not only logged); D1's rewording of the Lite report as "uninformative" with no numbers changed; protected phase 3/4 hashes unchanged; no audio, stems, lyrics, weights or generated speech tracked in git; stock voices only, with no cloning; no silent fallbacks.
+>
+> Constraints: this is read-only except for the audit report and DECISIONS.md. Do not fix anything you find; list it. Do not read Task K results (the no-peeking rule applies). Never push. Never remove the taskk worktree. Use subagents for parallel checks, and use a separate verifier subagent before you report.
+>
+> Report in the standard thread format (### L3 audit - done|partial|blocked - date; Did / Numbers with source paths / AUDIT PASS|FAIL with each failed item / Files changed / Needs owner / Next). Append it to phase5_voice.md and commit locally. If something you need is missing, stop and say exactly what it is.
