@@ -690,3 +690,63 @@ of 1c showed that the measurement spread exceeds the 0.20 bar for short pauses (
   internal sentence ends, so Gate 4 covers only 31 planned 150 ms pauses (inserted 50 ms after
   1d calibration); at 50 ms the 10 ms frame step dominates the silence error. (3) Gate 4 checks
   E_dur <= 0.20 without a null (none exists for D/D0). Outcome FAIL either way.
+
+## 8. Voice Full plan after Lite (D1; registered 2026-12-10 ~23:58 KST, before any Full rendering)
+
+Lite outcome this builds on (`phase5_voice/l3/results.json`, `phase5_voice.md` L3 entry): the
+Lite renderer failed Gates 0 and 4 and cannot express emphasis (focus 2 vs 2 of 30, D vs D0),
+so the Lite song test is uninformative. Full's first job is a renderer that follows the plan.
+
+### 8a. R-a feasibility, verified from code (kokoro 0.9.x, `kokoro/model.py`, `pipeline.py`)
+- Public API: one global `speed` (durations divided by speed before rounding). No per-word or
+  per-phrase duration or pitch argument.
+- Model internals (no retraining, no post-hoc DSP), already used in this repo
+  (`phase5_voice/phase0/backbones/kokoro_render.py`): per-phoneme frame durations can replace
+  the duration predictor's output (L0 Gate 0 E_dur 0.11), and the predicted F0 and energy (N)
+  curves can be scaled/offset per frame before the decoder (L0 demo: +3.86 st requested on one
+  word -> +3.19 st measured, other words -0.04 st; N +1.0 -> +1.6 dB; `data/phase0/kokoro/demo.json`).
+- So R-a = Kokoro with in-model duration override and F0/N curve edits (no WORLD), pauses by
+  chunking with exact silence (chunk cost -0.03 MOS, `l3/chunk_cost.json`).
+- R-b = Qwen3-TTS-12Hz-1.7B-CustomVoice (speaker `ryan`, seed per sentence as in L3), planner
+  output turned into its style instruction plus emphasis cues (the focus word named, and
+  written in capitals in the text) and pause cues (chunking with exact silence at planned
+  breaks, same instruction per chunk). Per-phrase pace as instruction words (slower/faster)
+  mapped from the planned rate.
+
+### 8b. F-renderer gate (before any hypothesis test)
+On 20 FRESH sentences (new, separate agent, each with a planned focus word, 2 breaks and a
+per-phrase rate plan), each candidate renderer is scored against its own unmarked render:
+- Pauses: 1d definition (silence error vs inserted <= 0.20; mean aligner bias CI inside
+  +/-25 ms; calibration re-run for each renderer on 20 calibration sentences).
+- Durations: R-a: E_dur <= 0.20 and below null (1d iii). R-b has no word-duration interface:
+  per-phrase rate instead, median |observed/planned - 1| of phrase syllable rate (aligned
+  span, relative to the unmarked render) <= 0.20.
+- Emphasis: planned focus word = highest-prominence word (section 4 metric) in >= 50% of the
+  20, with the Wilson 95% lower bound > 0.25.
+- Quality: mean UTMOS22 drop vs the same renderer unmarked <= 0.30.
+Pass = all four. Pick the renderer that passes (both: higher emphasis rate, then MOS). If
+neither passes: report it and stop the renderer work (no hypothesis tests on a failing
+renderer). No redefinition of this gate after results (owner, 2026-12-10).
+
+### 8c. Hypotheses (Full test set: section 4, 60 new sentences, set U 36 + set M 24, frozen
+before rendering; B's LLM prompt template as in L3)
+Systems on the chosen renderer R: R+LLM (for R-b this is B), R+song (same prompt/emotion layer
+plus planner-derived cues from the full song signal), R+shuffled (the same cues re-assigned
+within each sentence: focus to a uniformly random other content word, breaks to random word
+junctures with the same count, phrase rates permuted across phrases; `default_rng(20261222)`),
+R+spb (song cues limited to syllables-per-beat pacing). B (Qwen3 + LLM prompt) is always
+included as the strongest external system.
+- H1: R+song > B on focus accuracy (set U, 36) and on arousal direction (sentences with
+  |arousal| >= 0.25, vs the renderer's unmarked render).
+- H2: R+song > R+shuffled on focus accuracy (all 60).
+- Ablation (A-spb): R+song > R+spb on focus accuracy or arousal direction ("a song signal
+  beyond syllables per beat survives").
+- Test: exact one-sided McNemar on paired sentences, alpha 0.05, Holm over the four tests
+  (H1 focus, H1 arousal, H2, A-spb); a test supports its claim only if also the difference
+  is >= +10 percentage points. n fixed at 60 (power is limited; a null is reported as a null).
+- Guardrails (reported next to H1): WER <= A's + 2 points; UTMOS >= A's - 0.30.
+- Full song signal = syllables-per-beat pacing plus any song-derived cue registered in F1
+  before its outcome data is examined (registered in its own subsection).
+- Stopping rule: if nothing beyond syllables per beat survives (A-spb not supported) by the end
+  of F2, the write-up reports the null and the product is the best working system with the
+  emotion layer, described honestly.
