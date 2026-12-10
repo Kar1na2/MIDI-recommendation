@@ -629,3 +629,17 @@ output: implementation details that section 5 left open; no threshold or rule ch
   `libritts-emphasis-annotations.json`, sha256 2ac47d39...1fbc, 298 batches, 10,130 annotation
   records, 3,626 utterances, 17 speakers (the paper reports 18). An emphasis model will be
   registered here before it is trained.
+
+### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
+- Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its
+  0/1 scores over that utterance's annotation records. All 3,626 utterances.
+- Inputs, text only, no punctuation (the annotation words carry none): spaCy POS and dependency
+  of the word and its neighbours, content flag, syllables, first-syllable stress, word length,
+  negation word, relative position in the utterance, last-content-word flag.
+- Model: HistGradientBoostingRegressor (max_iter 300, learning rate 0.05, max_leaf_nodes 31,
+  random_state 20261218); 5-fold GroupKFold by speaker.
+- Reported (not a gate): out-of-fold top-1 accuracy = share of utterances whose highest-
+  predicted word has the highest mean score (any tied maximum counts), against the
+  last-content-word rule and chance (mean of 1/words). Decided now: D's set-U focus is the
+  model's top word if its OOF top-1 >= the last-content-word rule's; otherwise the rule's word.
+  Either way the focus is rendered as in 4b (+2 st, +3 dB on the word's span).
