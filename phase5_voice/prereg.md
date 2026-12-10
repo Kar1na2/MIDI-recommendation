@@ -203,6 +203,22 @@ pauses >= 20 dB below speech. Making this gating needs the owner's go-ahead.
 Owner go-ahead 2026-12-10 KST: real silence >= 20 dB is a hard Gate 4 requirement. Gate 4
 therefore also requires E_pause_sil <= 0.20 (section 1b), in addition to E_dur and E_pause.
 
+### 1c. Lite renderer (owner decision 2026-12-10 17:49 KST; replaces post-hoc time editing as the Gate 0 fallback; built in L3)
+- Pauses: text split at planned pauses; each chunk synthesised by Kokoro-82M (`af_heart`);
+  chunks joined with exact digital silence of the planned length, 10 ms linear fades at each
+  chunk edge. No time-stretching for pauses.
+- Lengthening: Kokoro's own duration control first; WORLD/PSOLA time-stretch only where the
+  aligned word is still more than 20% from target, with the stretch factor capped to
+  [0.8, 1.4].
+- Accent/energy: WORLD/PSOLA pitch shift on the accented word capped at +/-3 semitones, plus
+  gain on its aligned span.
+- Gate 0 is re-run on this renderer with section 1 (E_dur, E_pause) and section 1b
+  (E_pause_sil) all required, thresholds unchanged. Also reported (not gating): predicted MOS
+  (UTMOS22 strong, or the nearest available UTMOS checkpoint named before scoring) of edited vs
+  unedited Kokoro on the same 5 sentences, and whether chunk ends sound sentence-final
+  (pre-pause word F0 fall over its last 100 ms in semitones, edited vs the same word in the
+  unedited render, plus a listening note).
+
 ### 1b. Silence-based pause error (added 2026-12-10 KST at the owner's request, before computing it)
 Purpose: re-check Gate 0's E_pause with acoustic silence instead of aligner boundaries.
 - Frames: 20 ms windows, 10 ms hop, RMS in dBFS of the mono render at its native rate.
@@ -296,6 +312,65 @@ These fill items section 5 leaves open. None changes a threshold or rule above.
 - Protected inputs read by L1 (phase-3 outputs incl. `stems/vocals.wav`, phase-4 round-2
   section files) are sha256-hashed before and after; any change stops the phase.
 
+### 5c. L1 amendment (owner decision 2026-12-10 17:49 KST; registered before any step below is run)
+
+Replaces the section 5 confidence-drop rule after it fired (77.6% dropped, `phase5_voice/l1/align_summary.json`).
+The 0.50 MMS_FA confidence is no longer the keep rule; it is still reported.
+
+Step 1, drop breakdown (diagnostic only, no labels or outcome data, CPU). For every one of
+the 43,028 words of the 5b alignment, and aggregated per section, song, artist and style:
+- Text match: the song's stored WhisperX ASR lines (`whisperx.json`, lines overlapping the
+  section window) give an ASR word multiset. Word-level text recall of a section = share of
+  its lyric tokens found in that multiset (case-folded, 5b tokenisation); ad-lib share = share
+  of ASR tokens in the window not found in the lyric tokens. A section is "text mismatch" if
+  recall < 0.50 (sections whose text source is WhisperX itself are reported separately, since
+  their recall is 1 by construction). Repeat markers: a line containing "x2", "x3", "(2x)",
+  "repeat" or "[" ... "]" is counted as an unexpanded repeat or tag.
+- Missing text: per song, the vocal-active time (WhisperX ASR line spans) lying outside every
+  aligned section, in seconds and as a share.
+- Low confidence on matching text: dropped words in sections with recall >= 0.50.
+- Style: a section is "rap" if its lyric syllables per second of aligned span (first to last
+  word, 5b syllable rule) is >= 4.0, else "sung". This is a proxy and is reported as such.
+- Decision rule fixed now: if text-mismatch sections hold more than half of all dropped words,
+  the text is fixed first (only by rules written here before they are applied: expand marked
+  repeats, remove bracketed tags and parenthesised ad-lib markers), the 5b alignment is re-run
+  and the breakdown re-checked, before step 2. A text fix never uses the audio-derived ASR text
+  to replace lyric text.
+
+Step 2, two-aligner agreement. Second aligner: WhisperX forced alignment (its default English
+wav2vec2 alignment model) on the same `stems/vocals.wav`, the same text and the same windows
+as 5b. Tolerance per word = one 16th note at the song's local tempo: 0.25 x the beat interval
+of the `select_grid(..., 'auto')` grid at the MMS_FA onset. A word is kept when both aligners
+return an onset and |onset_MMS - onset_WX| <= tolerance; its onset = mean of the two; its end =
+mean of the two ends. Otherwise it is dropped (reason recorded: no WhisperX time, unalignable,
+disagreement, off grid). Drop rate = dropped / 43,028 (all words of the 5b alignment, plus or
+minus words changed by a step-1 text fix, stated). Stop rule: more than 40% dropped.
+
+Registered fallback if the drop rate is above 40% (run without waiting, reported): a
+line-level layer. Features per lyric line: pause before and after the line (gap between
+lines, beats), line-final lengthening (last kept-or-agreed word duration / the line's median
+word duration; lines with < 3 agreed words are missing), syllables per beat per line (line
+syllables / line span in beats). Line onsets/ends come from words kept under step 2 at the
+line edges, else from WhisperX line windows (flagged). Word-level emphasis then comes from the
+LibriTTS-trained prominence model, not from songs.
+
+Gate 1 (replaces the 5b Gate 1 sample, same seed and draw rule): 30 kept words (10 songs x 3,
+as 5b) and 30 dropped words (same 10 songs x 3, same generator, drawn after the kept words).
+Each is checked as in 5b (a) and (b) against beats.json and the voice-track MIDI, using the
+word's final onset (mean onset for kept words; MMS_FA onset for dropped words). Gate 1 passes
+if >= 27 of 30 kept words pass. The dropped-word pass rate is reported; if it is not lower
+than the kept-word pass rate, that is reported as "agreement rule not discriminating" (not
+gating). Every failure is listed with its reason.
+
+Bias report (reported, not gating): kept rate by song, artist, rap/sung, tempo (BPM
+tertiles) and metrical position (strength class); and for each deviation target, the spread
+(SD, IQR) over kept words vs over all words with an MMS_FA onset.
+
+Lite feature resolution (coarser than the tolerance): rests (rest after a word, in 8th
+notes), held notes and lengthening (duration in 8th notes and its deviation), metrical
+position at 8th-note resolution (strength classes 1.0/0.75/0.5/0.25, onsets snapped to the nearest 8th), syllables per
+beat. No sub-16th microtiming feature is computed in Lite.
+
 ## 6. Task K confirmation set (Full)
 
 - Membership: the Task K (library) songs whose backend and all registered scoring stages are
@@ -327,3 +402,7 @@ output: implementation details that section 5 left open; no threshold or rule ch
 - 2026-12-10 KST, owner request: section 1b silence-based pause error added (re-check of Gate 0,
   hard requirement for Gate 4), registered before it was computed. This adds a gate criterion
   with the owner's approval; it lowers none.
+- 2026-12-10 KST, owner decision after the section 5 stop rule fired: section 5c replaces the
+  0.50 confidence keep rule with two-aligner agreement, adds a registered line-level fallback,
+  extends Gate 1 to 30 kept + 30 dropped words, and limits Lite features to 8th-note
+  resolution. Section 1c fixes the Lite renderer. Both registered before being run.
