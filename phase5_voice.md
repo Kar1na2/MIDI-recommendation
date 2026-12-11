@@ -960,3 +960,58 @@ Needs owner: nothing new. (D4's open ASKs remain: Gate 4 vs F1, section 8 vs sec
 claim and HV1/HV2, A-spb as one or two tests.)
 Next: separate re-check of audit item 3. Full renderer (R-a) must enforce the registered
 focus cap, or register a different cap before F1 rendering.
+
+### Lite item-3 recheck - done - 2026-12-11 11:03 KST
+**AUDIT FAIL** (item 3). D6: thread "Lite item-3 recheck", ckpt/D6 = 512539c. Fresh session (did
+none of D2-D5); read-only apart from this entry and DECISIONS.md D6. Task K not read.
+
+Did: walked `git log -p` of prereg.md (29 commits) and phase5_voice.md (19 commits) myself;
+recounted the focus cap from plans.json; diffed 5e69a4a..512539c and a57c5a5..512539c; a separate
+verifier subagent re-checked every claim from git and files (all CONFIRMED, two refinements and
+two extra timing gaps, included below).
+
+Numbers
+- Focus cap (`phase5_voice/l3/plans.json`, `l3/renderer.py:90-93`): focused-word planned shift
+  > +3 st in 15/30 for D and 15/30 for D0 (M01-M06, U01-U08, U15 at +3.004); max +5.0 (U01, U03,
+  U04, U06, U08); min +1.686; D and D0 identical in all 30. D5's numbers MATCH.
+- D5 diff 5e69a4a..512539c: only phase5_voice.md (+34), DECISIONS.md (+25), prereg.md (+50/-3);
+  in prereg.md only "## Deviations" differs (all 24 sections otherwise byte-identical to 352583c).
+  Records only: CONFIRMED.
+- Plan text of phase5_voice.md (before "## Running log"): never modified, only insertions.
+- Focus accuracy D 5/30, D0 5/30 (`l3/results.json`). No code or data change since a57c5a5.
+
+Checklist
+1. Numbers: PASS (no regression; D5's new numbers recompute). Note outside item 3: 1d item 1
+   requires a "Units table" in the report; none exists anywhere (only a code comment,
+   `l3/render_d.py:17`, says planner constants are aligner units).
+3. Deviations: FAIL. D5's two items are now listed correctly. Missing or incomplete:
+   a. MATERIAL. D/D0 rendered pauses changed after outcome data. 4b registers 150 ms pauses;
+      under 1d item 3, `render_d.py` was changed to insert `inserted_for(150)` = 50.0 ms
+      (`l3/calibration.json`), so all 31 D and 31 D0 pauses were rendered as 50 ms digital
+      silence. D/D0 were re-rendered ~23:17 KST (render_D/D0.json and wav mtimes), after 1d
+      (23:06), the fresh Gate 0 FAIL (73fa18b 23:10) and the owner decision (8e6d5c1 23:16);
+      first D/D0 renders were e082f6e 22:33. The code change was committed with the results
+      (9b067c2 23:20). Every scored D/D0 metric (focus, SER, MOS, WER, Gate 4) uses these
+      renders. Equal for D and D0, so the songs test is unbiased; D vs A/B is affected. The 1d
+      Deviations entry describes only the pause criterion; the only mention is "(inserted 50 ms
+      after 1d calibration)" in the fb0bda9 note.
+   b. 1d Gate 4 code (`evaluate.py gate4`) was rewritten in the results commit 9b067c2, after
+      the "before results" stats stage 4888376 22:35; not stated (1c's equivalent is).
+   c. 8e6d5c1 (23:16): owner decision appended to registered 1d after the fresh Gate 0 FAIL;
+      changes no gate; not listed.
+   d. 1b (d26f69c 17:17): listed, but no timing against the L0 Gate 0 PASS (9260180 00:30)
+      it re-checks; it tightens Gate 4.
+   e. 8cb9a25 (19:58): clarification to registered 5e (n_syll=0 missing, 31 lines) after the L1
+      verifier flag, before any L2 outcome (c72e358 20:28); not listed. Minor.
+   f. Section 3 dataset and section 4 non-gating check are dated "2026-12-09" (US date); KST
+      commits 9260180 00:30 and 88d4ec9 00:34 12-10, the latter after the L0 Gate 0 results.
+      Minor.
+4. No silent fallbacks: PASS (no code changed since a57c5a5).
+
+Gate: AUDIT L3 still not passed (item 3 FAIL; a is the blocking item, b-f should go in the
+same fix so the next re-check can close).
+Files changed: phase5_voice.md (this entry), phase5_voice/DECISIONS.md (D6).
+Needs owner: nothing new (D4's three open ASKs remain).
+Next: a fix thread adds 3a-3f to Deviations (and the 1d units table as a report note); then a
+separate re-check of item 3. Not fixed here.
+Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/72811722-2d17-5aac-b420-e58415f14d8f/scratchpad/verify/

@@ -137,3 +137,24 @@ Prompt (coordinator, verbatim):
 > Also remove/qualify any claim that the Deviations list is complete unless you've checked it.
 >
 > Hard rules: no gate/threshold changes, no code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Use a separate verifier subagent. Report in standard format (### D5 deviations - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. Don't re-audit; a separate session re-checks item 3.
+
+## D6 - 2026-12-11 10:56 KST
+Decision: independent re-check of Lite audit item 3 (prereg Deviations) after D5 (512539c),
+plus a no-regression check of items 1 and 4. Fresh session (did none of D2/D3/D4/D5); edits
+no records except its own D6 entries.
+Why: D4 failed AUDIT L3 only on item 3; D5 added the two missing deviations. No F-phase thread
+may start until AUDIT L3 passes, so a session that did not write them re-checks them from source.
+Ckpt: `ckpt/D6` on voice/mvp = 512539c (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K: not read, not touched.
+Undo: "rewind D6".
+Prompt (coordinator, verbatim):
+> Decision D6: independent re-check of Lite audit item 3 (prereg Deviations) after D5 (commit 512539c). You are a fresh session; you did none of D2/D3/D4/D5. Edit nothing except your own D6 records.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md, phase5_voice.md (D4 "Lite re-audit" and D5 entries) and the audit checklist. Python path from CLAUDE.md; data paths from paths.toml.
+>
+> First: verify HEAD is 512539c and tree is clean (else stop), `git tag ckpt/D6`, append D6 entry to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D6, undo "rewind D6").
+>
+> Check item 3 against the checklist: every change to registered prereg text or gate/analysis definitions after outcome data was seen is listed as a deviation, with timing relative to outcome data. Walk `git log -p` of prereg.md and phase5_voice.md yourself; don't rely on D4's list. Recount the focus pitch cap breach from phase5_voice/l3/plans.json (D5: 15/30 D and D0, max +5.0 st). Confirm D5 changed only records (diff 5e69a4a..512539c). Also confirm items 1 and 4 still pass (no regressions).
+>
+> Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Use a separate verifier subagent. Report AUDIT PASS/FAIL for item 3 in standard format (### Lite item-3 recheck - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If FAIL, list exactly what's missing; don't fix it.
