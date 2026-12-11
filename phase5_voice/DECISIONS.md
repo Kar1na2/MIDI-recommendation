@@ -89,3 +89,26 @@ Correction note on D1 (added under D3; the D1 prompt above stays verbatim): "Foc
 D 5/30 vs D0 5/30 (`phase5_voice/l3/results.json`, `systems` focus_U + focus_M); the floor
 conclusion holds (set M: D 0/12). "WORLD edits cost about 0.5 predicted MOS" is inferred, not
 measured (-0.54 is the whole D vs A gap).
+
+## D4 - 2026-12-11 10:20 KST
+Decision: re-audit Voice Lite (full Amendment 1 checklist) after the D3 record fixes, with
+special attention to D2's failed items 1, 3 and 4. Separate thread: did neither the D2 audit
+nor the D3 fixes; edits no records except its own D4 entries.
+Why: the L3 audit (D2, ad2253f) failed on records; no F-phase thread may start until an audit
+passes. An independent re-audit checks D3's fixes from source files.
+Ckpt: `ckpt/D4` on voice/mvp = a57c5a5 (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K state at dispatch: complete 724/728 (93f113f on taskk/resume); not read, not touched.
+Undo: "rewind D4".
+Prompt (coordinator, verbatim):
+> Decision D4: re-audit Voice Lite after the D3 record fixes. You are a fresh session that neither did the original L3 audit (D2, ad2253f) nor the D3 fixes (a57c5a5); stay independent and edit no records except your own D4 entries.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md and phase5_voice.md first, including the "L3 audit" and "D3 audit fixes" entries, and the audit checklist in phase5_voice.md. Python path from CLAUDE.md; data paths only from paths.toml.
+>
+> First action: `git tag ckpt/D4` on voice/mvp (verify HEAD is a57c5a5 or later D3 commit; if the tree is dirty, stop and report). Append a D4 entry to phase5_voice/DECISIONS.md: id, time KST, decision, why (D2 failed on records; Full is blocked until an audit passes), this prompt, ckpt/D4, undo "rewind D4".
+>
+> Re-audit the full checklist, with special attention to D2's failed items 1, 3 and 4: L1 log numbers (33,251; 10/112; rap 0.871 vs sung 0.725; unsourced 5d/1b marks; focus relabeled as McNemar discordant pairs with accuracy D 5/30 vs D0 5/30), prereg.md Deviations (1c, 1d, 5e, 3b, 4b, 4c, 5f, 8 and the recovered Gate 0 run 2 numbers E_dur 0.109, E_pause 1.385 null 0.665, E_pause_sil 1.108), and disclosed defaults with counts (phase5_voice/d3/*_default_counts.json). Recompute each number yourself from source files; don't trust D3's report. Confirm no gate outcome, threshold or code path changed between ad2253f and HEAD (diff it), protected phase 3/4 hashes unchanged, no audio/lyrics/weights committed, nothing pushed.
+>
+> Gate 4 is FAIL and stays FAIL; that is a recorded failed gate, not a record defect. Judge whether it is disclosed honestly, and report separately whether it should block F1 (F1 replaces the renderer) as a question for the owner, not as part of PASS/FAIL. Also note: D3 flagged that prereg section 8 doesn't say whether it replaces the section 4 Full claim (D > A, D > B) and HV1/HV2; check and report.
+>
+> Hard rules: no gate/threshold changes, no pushing, don't touch the taskk worktree or Task K results (no-peeking), phase 3/4 outputs read-only. Use subagents in parallel per checklist area and a separate verifier subagent before reporting. Report AUDIT PASS or AUDIT FAIL in standard format (### Lite re-audit - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If blocked, stop and say exactly what's missing.
