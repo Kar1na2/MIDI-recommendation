@@ -1084,3 +1084,88 @@ Listed under Deviations as owner-approved. Registered text above is not edited i
   H2 focus (60), A-spb focus (60); alpha 0.05, exact one-sided McNemar, each supports its claim
   only if Holm-significant AND the difference is >= +10 percentage points (8c). A-spb on arousal
   direction is reported as secondary (same test, unadjusted p shown), with no confirmatory claim.
+
+### 8g. F2 implementation of 8c on R-a (D10; registered 2026-12-11 ~17:25 KST, before any F2 sentence is written, any F2 audio is rendered or any F2 score exists)
+Fills in what 8c leaves open, with 8f applied. 8c's hypotheses, test, Holm family (8f), +10 pp
+margin, guardrails and stopping rule are unchanged. Code: `phase5_voice/f2/`; audio under
+`<voice_audio>/f2/` (ignored); measures under `<voice_data>/f2/` (ignored); results
+`phase5_voice/f2/results.json`. No Task K song output and no phase 3/4 output is read in F2
+(8c registers none for F2; section 6 confirmation is F3).
+
+Test set (section 4, 8c). 60 new sentences written by a separate agent that sees no renderer,
+model, plan or output; not lyrics; not in the L0 Gate 0, 1d, L3 or F1 sets (checked by exact
+text match after writing). Set U 36 (focus word = the word the writer judges natural from the
+text alone; no system is told it), set M 24 = 8 contrastive triples (identical words, three
+different focus words). Each: 8-20 words, target valence and arousal in [-1, 1] (one decimal),
+focus word index. Writer instruction: at least 40 of 60 with |arousal| >= 0.25, both signs of
+arousal and of valence represented. Committed as `phase5_voice/f2/test_sentences.json` before
+any render. B's prompt template is the L3 template unchanged (`phase5_voice/l3/b_prompt_template.md`);
+B's style prompts are written by another separate agent that sees only the template inputs
+(text, valence, arousal; set M also the focus word), committed before any render.
+
+Systems (8c), all stock voices:
+- A = R-a unmarked: Kokoro-82M `af_heart`, whole sentence, one pass, no edits. Reference for
+  R-a systems' emotion direction ("the renderer's unmarked render") and for the guardrails.
+- B: Qwen3-TTS-12Hz-1.7B-CustomVoice, speaker `ryan`, bf16, LLM style prompt as instruct, text as
+  written, `torch.manual_seed(20261229 + i)` (i = 0-based index in file order).
+- B-unmarked: the same model and speaker, `instruct=None`, seed 20261230 + i. Reference for B's
+  emotion direction only (8c: vs the renderer's unmarked render). Not a tested system.
+- R+song: R-a marked render (frozen F1 code and settings, `f1/settings.json` "ra", `f1/calibration_ra.json`)
+  of the planner-v2 plan below.
+- R+spb: 8c "song cues limited to syllables-per-beat pacing". F1 registered no song-derived cue
+  beyond syllables per beat (8d and 8e contain none), so by 8c's own definition the full song
+  signal IS syllables-per-beat pacing and R+spb's plan equals R+song's. Stated now, before any F2
+  data: A-spb compares identical plans (same seeds, so identical audio, checked by hash); it cannot
+  be supported, and the stopping-rule condition "nothing beyond syllables per beat survives" holds
+  by construction. It is still rendered and tested as registered. Two-layer reading: no
+  song-derived INTENTION cue (emphasis, pause or lengthening placement) exists to test, because
+  word-level song timing failed Gate 1 (5c, 5d; so no word-level emphasis or lengthening model)
+  and song phrase breaks failed Gate 2 on speech (5e); the 5e song pause and final-lengthening
+  targets have OOF R2 < 0. Adding a cue now would be a new hypothesis (owner ASK), not F2.
+- R+shuffled: R+song's cues re-assigned within each sentence, `default_rng(20261222)`, sentences in
+  file order, per sentence in this order: (1) focus -> `rng.choice` over the content words
+  (`textfeat.word_info` content flag) other than the planned focus (if none: over all other
+  words); (2) if the plan has k >= 1 breaks: `rng.choice(n-1, k, replace=False)` over the
+  junctures (sorted), pause lengths re-derived by the planner rule below at the new positions;
+  (3) if >= 2 phrases: phrase rates `rng.permutation` across the new phrases. Emotion layer
+  unchanged.
+- R+LLM: R-a takes no style prompt and no registered test uses R+LLM; not rendered (B is the
+  LLM-prompted system).
+- All R-a renders of sentence i (A, R+song, R+spb, R+shuffled) start from
+  `torch.manual_seed(20261231 + i)` (Kokoro's vocoder draws noise).
+
+Planner v2 = the 4b planner on R-a (only the renderer changes; `l3/plan_d.py` logic):
+- Breaks: 5f LibriTTS break model, greedy decode (in practice punctuation). Pause after a
+  non-final phrase: 400 ms if the phrase ends in . ! ? else 150 ms, aligner units (8d), inserted
+  silence = target - R-a calibrated bias (`f1/calibration_ra.json`), floor 50 ms, exact zeros.
+- Phrase rate = exp(EARS rate delta at (v, a), 3b clamp) x song factor, song factor =
+  clip(predicted syllables per beat / 2.354, 0.85, 1.15) from the L2 pacing model (4b).
+- Word duration factor = (1 / phrase rate) x (1.25 on the focus word); 8e (2) for words next to
+  a pause (chunk's own prediction at rate 1, x 1.25 if the focus). Every factor is clipped to the
+  8d cap [0.6, 1.6] (instead of raising: with emotion and song rates combined a focus word can
+  reach 1.98); the number of clipped words is reported per system.
+- Emotion F0: EARS f0_med delta at (v, a) (3b clamp) as an utterance-level offset in the R-a F0
+  curve, summed with the focus (+3) / non-focus (-2) curve, then clipped to +/-3 st per frame
+  (8d: summed then clipped). So with a positive emotion shift the focus contrast shrinks; this is
+  the registered cap and is not changed.
+- Emotion energy: EARS energy delta (3b clamp) as a whole-utterance gain in dB (4b). If the peak
+  after gain exceeds 0.999, the gain is lowered until the peak is 0.999; count reported.
+- Focus: set U = the 4c emphasis model's top word (`emphasis_model.json` use_model_for_set_U is
+  true); set M = the given word. Rendered with the frozen R-a values (focus +3 st, N +2.0, x1.25;
+  non-focus -2 st, N -1.0) and 8e items (1)-(4). EARS F0 range, tilt and pause rate: not rendered.
+
+Metrics: section 4 exactly as implemented in `l3/evaluate.py` (MMS_FA spans; prominence =
+nanmean of within-utterance z of duration per phone, pYIN max F0, mean RMS dB; argmax, ties ->
+lowest index; SER `audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim` arousal/valence;
+UTMOS22 strong; Whisper large-v3 WER). Focus correct iff argmax prominence = the writer's
+focus word. Direction correct iff sign(SER(system) - SER(reference)) = sign(target), for
+sentences with |target| >= 0.25 (a zero difference counts as incorrect).
+
+Tests (8c + 8f), exact one-sided McNemar on paired sentences, Holm over four, alpha 0.05; a claim
+is supported iff Holm p < 0.05 AND the accuracy difference >= +10 percentage points:
+1. H1 focus: R+song vs B, set U (36). 2. H1 arousal: R+song vs B, |arousal| >= 0.25.
+3. H2 focus: R+song vs R+shuffled, all 60. 4. A-spb focus: R+song vs R+spb, all 60.
+Secondary, no claim: A-spb arousal (unadjusted p), H2 arousal, valence direction, set M focus,
+accuracies of A and B-unmarked, mean MOS and WER per system. Guardrails next to H1: R+song mean
+WER <= A's + 2 points; mean UTMOS >= A's - 0.30. Plan-following of R+song (E_dur, pause silence
+error, aligner bias, as 8d) reported, not gating. Stopping rule as 8c.
