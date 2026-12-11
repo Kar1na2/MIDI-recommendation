@@ -1109,3 +1109,30 @@ Full claim and HV1/HV2, A-spb as one or two tests).
 Next: F1 per prereg 8: the renderer gate (8b) on R-a and R-b before any hypothesis test. The
 R-a renderer must enforce the 1c focus cap and record pause units before rendering.
 Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/c0a5fbe3-8767-54d1-b084-60820debe18b/scratchpad/verify/
+
+### F1 - done - 2026-12-11
+Did: D9. Registered 8d (gate 8b implementation: +/-3 st summed-then-clipped pitch cap, 150/400 ms
+pauses in aligner units with per-renderer calibration, rate plan, freeze rule) before any F1
+sentence or render, and 8e (renderer additions from development) before any gate render. A
+separate agent wrote 20 fresh gate sentences. Built R-a (Kokoro-82M af_heart, in-model frame,
+F0-curve and energy-curve edits, no WORLD) and R-b (Qwen3-TTS-1.7B ryan, cue text + instruction,
+chunked). Tuned on development data only (calibration + L3 sentences; R-a 8 iterations, R-b 2,
+`phase5_voice/f1/dev_log.md`), froze each, rendered the gate set once, scored 8b. Verifier
+subagent recomputed every number and re-measured R-a pauses from audio: VERIFY PASS.
+Numbers (`phase5_voice/f1/gate8b_ra_gate.json`, `gate8b_rb_gate.json`, n = 20):
+- R-a: pause silence error 0.026; aligner bias -13.8 ms [-23.3, -4.2]; E_dur 0.070 (null 0.200);
+  emphasis 18/20, Wilson LB 0.699 (unmarked 1/20); UTMOS 4.51 -> 4.46 (-0.051); WER 0.000/0.003.
+- R-b: silence error 0.062; bias -22.4 ms [-45.4, 1.2]; phrase-rate error 0.188; emphasis 4/20
+  (LB 0.081); UTMOS 4.07 -> 3.91 (-0.163).
+Gate: 8b R-a PASS (all four), R-b FAIL (pauses, emphasis). Renderer for Full = R-a.
+Caveats: R-a's pause CI lower end (-23.3) is near the -25 bound and its dev-set CI failed with
+the opposite sign (+14.4 [-1.6, 30.7]); the gate pass shows the renderer follows plans on these
+20 sentences, not that MMS_FA pause bias is stable. Emphasis here is the planned word made most
+prominent by the renderer (+3 st, deaccented neighbours); it says nothing yet about whether song
+cues choose better words. Disclosures 1-5 in dev_log.md (none changes a verdict).
+Files changed: prereg.md (8d, 8e), DECISIONS.md, STATUS.md, phase5_voice/f1/* (code, tests,
+settings, calibration, gate sentences/rates, dev log, results). Audio only under audio/voice/f1/.
+Needs owner: nothing new for F1. Open ASKs still block F2's hypothesis tests: section 8 vs section
+4 claim/HV1/HV2; A-spb as one or two Holm tests.
+Next: F2 per 8c on R-a (60-sentence Full test set, song cue registration before its outcome data).
+Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/7b0e6e37-749b-5148-abb2-4eac3d57ed7c/scratchpad/verify/

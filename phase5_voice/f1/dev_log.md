@@ -45,3 +45,16 @@ non-focus F0 -2.0 st, non-focus N -1.0; 8e items (1)-(4).
 R-b FROZEN with the 8d wording (iteration 1, best on dev), trim 15 dB, fade 2 ms, margin 100 ms.
 Dev predicts a fail on emphasis and phrase rate; R-b is still scored on the gate set as 8b requires.
 R-a was frozen and gate-scored before this (gate set rendered only from frozen commits).
+
+## Disclosures from the F1 verifier (written after the gate results; no number changed)
+1. R-a gate audio was rendered from 65dc250 (calibration re-run with the frozen code), not from
+   the freeze commit 28aa18e; code and settings are identical, only `calibration_ra.json` was
+   regenerated (8e: calibration re-run whenever trim/fade change).
+2. R-b dev iteration 2 ran (and was discarded) after R-a's gate result was committed; no R-b
+   gate audio existed then; R-b was frozen at the registered 8d wording.
+3. `calibration_rb.json` was regenerated after the R-b freeze without a commit; byte-identical.
+4. 8d's heading says ~11:40 KST; its commit is 11:22 KST (order unchanged).
+5. The silence criterion is nearly built in (exact-zero inserts); the aligner-bias CI is the
+   binding pause test. R-a's 150 ms pauses alone read -28.7 ms; the 40-pause mean -13.8 passes.
+   On dev the R-a bias was +14.4 [-1.6, 30.7] (fail); on the gate set it is negative. The E_dur
+   null (0.200) follows from the factor plan.
