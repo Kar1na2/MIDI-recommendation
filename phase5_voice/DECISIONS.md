@@ -112,3 +112,28 @@ Prompt (coordinator, verbatim):
 > Gate 4 is FAIL and stays FAIL; that is a recorded failed gate, not a record defect. Judge whether it is disclosed honestly, and report separately whether it should block F1 (F1 replaces the renderer) as a question for the owner, not as part of PASS/FAIL. Also note: D3 flagged that prereg section 8 doesn't say whether it replaces the section 4 Full claim (D > A, D > B) and HV1/HV2; check and report.
 >
 > Hard rules: no gate/threshold changes, no pushing, don't touch the taskk worktree or Task K results (no-peeking), phase 3/4 outputs read-only. Use subagents in parallel per checklist area and a separate verifier subagent before reporting. Report AUDIT PASS or AUDIT FAIL in standard format (### Lite re-audit - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If blocked, stop and say exactly what's missing.
+
+## D5 - 2026-12-11 10:53 KST
+Decision: close D4's re-audit item 3 (AUDIT FAIL, 5e69a4a) by adding two deviations to
+prereg.md Deviations (focus pitch cap breach in the Lite renderer; section 8 heading edit in
+352583c), recomputed from source, and qualifying the list's completeness claim. Records only:
+no code, no re-render, no gate, threshold or number changed. Fresh session (did not do D2/D4).
+Why: no F-phase thread may start until AUDIT L3 passes; D4 failed only on these two missing
+deviations. A separate session re-checks item 3 afterwards.
+Ckpt: `ckpt/D5` on voice/mvp = 5e69a4a (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K state at dispatch: complete 724/728 (93f113f on taskk/resume); not read, not touched.
+Undo: "rewind D5".
+Prompt (coordinator, verbatim):
+> Decision D5: close re-audit item 3 (D4, commit 5e69a4a, AUDIT FAIL). You are a fresh session; you did not do the D2/D4 audits. Edit records only, no code.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md and phase5_voice.md first, especially the "Lite re-audit" (D4) entry. Python path from CLAUDE.md; data paths from paths.toml.
+>
+> First: verify HEAD is 5e69a4a and the tree is clean (else stop and report), then `git tag ckpt/D5`. Append a D5 entry to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D5, undo "rewind D5").
+>
+> Add two deviations to prereg.md Deviations, recomputing from source:
+> 1. Focus pitch cap: registered rules cap the focused word's pitch shift at ±3 st (1c) and 4b says the focus accent stays inside it, but the renderer adds +2 st focus on top of an emotion shift up to +3 st. D4 counted 15 of 30 plans (D and D0 each) over +3 st, up to +5 st; section 1d says 5 of 30. Recount yourself from the render plans, state the true count and max, correct the 1d mention via a note (not by rewriting registered text), and state it was discovered post-outcome. This is a real rule violation in Lite renders, not just paperwork: say so plainly and note it affects D and D0 equally, so it doesn't bias D vs D0 but does breach 4b. Do not re-render or change numbers.
+> 2. Section 8 heading edited after registration (commit 352583c): list what changed and when relative to outcome data.
+> Also remove/qualify any claim that the Deviations list is complete unless you've checked it.
+>
+> Hard rules: no gate/threshold changes, no code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Use a separate verifier subagent. Report in standard format (### D5 deviations - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. Don't re-audit; a separate session re-checks item 3.
