@@ -1047,3 +1047,19 @@ with sentence-bootstrap 95% CI (2,000, `default_rng(20261225)`). Quality: UTMOS2
 (SpeechMOS v1.2.0, 16 kHz), mean marked - mean unmarked over the 20 sentences >= -0.30.
 Reported, not gating: Whisper large-v3 WER (Phase 0 normaliser), measured focus F0 rise, RTF.
 Pass, choice and stop rule: 8b unchanged.
+
+### 8e. F1 renderer additions from development (D9; registered 2026-12-11, before any gate-set render)
+Written after development iterations on the 8d development set only (`phase5_voice/f1/dev_log.md`);
+no gate-set audio exists. 8b criteria, thresholds, sets and pass rule are unchanged. Final values
+are those in `phase5_voice/f1/settings.json` at the freeze commit named in the gate results.
+- R-a: (1) non-focus words may get an F0 offset in [-3, 0] st and an N offset in [-2, 0]
+  (deaccenting); per-frame total F0 change stays within +/-3 st (8d cap, tested); (2) the word
+  before a pause and the word after a pause keep the chunk's own predicted frames at rate 1
+  (x focus factor if the focus), as in the calibration renders; (3) each chunk's edge pad tokens
+  keep the chunk's own prediction; (4) a trailing , ; : is dropped from the text of a chunk that
+  is followed by a pause (the pause is rendered as silence). E_dur targets stay as registered
+  (unmarked MMS_FA duration x 8d factor for every word, including the words in (2)).
+- R-b: before the 8d energy trim, each raw chunk is cut to [first MMS_FA word start - m, last word
+  end + m], m in [0, 200] ms (dev value 100), because Qwen3 adds seconds of noise around short
+  chunks; same comma rule as R-a (4); cue wording may change on the development set.
+- Both: chunk-edge trim and fade within the 8d ranges; calibration re-run whenever they change.
