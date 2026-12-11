@@ -831,3 +831,98 @@ withdrawing either is an ASK. Not fixed here (not in D3 scope): Amendment 1 L3 d
 (demo page, free-text CLI, "Lite results" heading), .gitignore/hook extensions, test 224/225
 (WSL node environment).
 Next: re-audit of items 1, 3 and 4 by a separate thread (not this one).
+
+### Lite re-audit - done - 2026-12-11 10:51 KST
+**AUDIT FAIL** (narrow: checklist item 3 only). D4: thread "Lite re-audit", ckpt/D4 = a57c5a5.
+Separate from D2 (auditor) and D3 (fixer); read-only apart from this entry and DECISIONS.md D4.
+D2's failed items 1 and 4 now PASS; item 3 fails on two deviations missing from the
+Deviations list, which since D3 says "Every change after the first registration is listed here"
+(prereg.md line 561). Same standard D2 applied to 1d. No gate outcome, threshold or Lite number
+is affected.
+
+Did: 3 parallel auditors (A numbers + defaults with own code, never running the d3 scripts;
+B prereg order + deviations + section 8; C hashes, git hygiene, remotes, tests, demo), then a
+separate verifier that re-checked the findings from files (8/8 confirmed, one widened).
+No Task K result read. Scratch: `/tmp/claude-1000/-mnt-d-code-files-personal/34ea3d77-4e1b-515a-aa69-d64c2df92867/scratchpad/{auditA,auditB,auditC,verify}/`.
+
+Numbers (each recomputed; source in brackets)
+- L1: kept words with features 33,251 (`<voice_data>/l1/features/*.json`, `l1/features_summary.json`);
+  songs with kept rate < 0.5: 10 of 112, and the 6 others have no words at all (align data,
+  `l1/bias_report.json`); rap 0.8706 (15,512) vs sung 0.7255 (27,223); SD n 33,248 now labelled.
+  Old values survive only inside quoted audit/correction text.
+- UNSOURCED marks: 5d verifier figures and 1b "0.617" are in no committed file and are marked;
+  1b 5 ms frame-start offset recomputes to 0.6167 (a 5 ms hop gives 0.6229; FAIL either way).
+- Focus: D 5/30, D0 5/30 (U 5+0, 3+2); McNemar discordant 2 vs 2; set M D 0/12; D0 F0-max
+  intended 2/18, planned 5/18 (`l3/results.json`, `<voice_data>/l3/measures_*.json`). Every "2 vs 2"
+  is labelled or has a correction note.
+- Gate 0 run 2: E_dur 0.10942, E_pause 1.38516, null 0.66518, pass false
+  (`e4e01e8:phase5_voice/phase0/gate0_summary.json` kokoro1c); CSV medians 0.10933 / 1.38521;
+  E_pause_sil 1.1083, null 0.8708 (`l3/gate0_run2_silence.json`).
+- Defaults (own code; equal to `d3/*_default_counts.json` field by field): `or 0` 3 words
+  (lengthening -509.95, -1,236.93, -3,317.72; D2's 4th word never reaches `or 0`); phone fallback
+  0/347; F0 missing A 26, B 20, D 7, D0 10 of 347; Gate 4 spans <= 0: 0/347; unstretched 5 of 91.
+  "None changes a gate outcome" holds. Not stated by D3: the nanmean also feeds the primary
+  claim, but it cannot flip it (D>A even at 5 vs 0 is Holm 0.0625).
+- About 40 further log numbers (L1 agreement, missingness, line layer, Gate 1 5d, Gate 2, 5f,
+  pacing, EARS, MOS 4.504/3.907/3.962/3.959, WER, emotion counts, fresh Gate 0, calibration,
+  Gate 4): all MATCH.
+- Integrity: ad2253f..a57c5a5 touches only 4 docs + new `phase5_voice/d3/` (2 read-only
+  scripts writing only their own JSON); every prereg section except "## Deviations" is
+  byte-identical; no threshold edited. Protected set 36,054/36,054 files, 97,763,998,936 bytes,
+  0 mismatches, 0 missing (`phase1_recommendation/reorg/hashes/second_pass_after.json`, full
+  rehash); phase-5 inputs 773/773 (`l1/hash_check.json`). `git ls-files`: 0 audio, weights,
+  .pyc, .lrc; 0 LRCLIB lyric lines (21,635 checked) in the D3 additions; d3 JSON holds ids only.
+  No voice/mvp commit or ckpt/voice-lite-v1 tag on any remote ref.
+- Tests: Python 185/185; Node 39/40 with Linux node (Makefile's node.exe fails on WSL
+  interop); the failure is `test_emotion.mjs:66` 300 vs 323, a `D:/` path bug in
+  `frontend/server.mjs:48` under Linux node; phase 5 changed nothing in frontend/ or
+  phase4_emotion/. 224/225, environment-caused, unchanged since D2.
+
+Checklist
+1. Every number recomputed: PASS.
+2. prereg before outcome data: PASS with the one disclosed exception (1c details committed with
+   runs 1/2 in e4e01e8). Section 6 (Task K set) still owed before F3.
+3. No change without a listed deviation: FAIL.
+   - a. Focus pitch cap. 1c caps the accented word at +/-3 st (prereg line 286); 4b registers the
+     focus accent "inside the 1c caps" (lines 251-253). `l3/renderer.py:90-93` clips the global
+     emotion shift to +/-3 st and adds the +2 st focus on top. The focused word gets > +3 st in
+     15 of 30 plans for D and for D0 (up to +5.0 st; `l3/plans.json`). It is recorded only as
+     "L3 verifier finding (1)" inside 1d (lines 763-768), and that finding counts 5 of 30 (plans
+     whose emotion shift alone is > 3 st), which understates the breach. It is not in the
+     Deviations list. It affects only D/D0 accent size; focus stays at floor; no gate uses it.
+   - b. Commit 352583c edited the section 8 heading time (~23:58 -> 23:52) after registration;
+     the "Timestamp correction" entry covers only the four L3 entries.
+   - Minor (no fail on its own): headings 3b "~20:40", 5f "~21:15", 4c "~22:45" are 13-21 min
+     after their commits (1adf4cd 20:26, 5b4aedd 20:54, 0012910 22:31); 4c's heading reads as
+     after its model output (1ba883d 22:32), though commit order is correct. Deviations gives the
+     right times. "2026-12-09" dates in a few prereg notes are 12-10 KST.
+   - All D3 entries (1c, run 2, 1d, 5e, 3b, 4b, 4c, 5f, 8, corrections, 5d, defaults, tag)
+     present and their commits/times correct.
+4. No silent fallbacks: PASS (all five disclosed with exact counts; no new code).
+5. Tests and hashes: hashes PASS; tests 224/225 PARTIAL (environment).
+6. No audio/weights/lyrics; nothing pushed: PASS. Note: origin's main is at 7dd90cc, which is
+   not in this clone (someone pushed main from elsewhere; not from here, nothing fetched).
+7. Demo follows plan: 30 frozen x D/D0 wavs present; Gate 4 FAIL for D and D0, recorded.
+
+Gate 4 disclosure: honest. Every mention says FAIL; numbers D 0.153/0.60/+26.9 [13.4, 41.2],
+D0 0.137/0.40/+3.8 [-7.9, 17.1] match `l3/results.json`; 1d is disclosed as written after run 3
+failed and as loosening the criterion. Soft spots: the 1d owner note "remaining pause error is
+~30 ms" (D bias CI upper bound 41 ms); STATUS "Lite done (4 days early)" while Gates 0/4 failed
+and Amendment 1 deliverables are missing (no `frontend/voice-demo/`, no free-text CLI, no
+"Lite results" heading; unchanged since D2).
+
+Section 8 scope (D3 flag): confirmed. Section 8 (lines 771-829) never says whether it replaces
+the section 4 Full claim (D > A, D > B) or HV1/HV2; it only reuses section 4's 60-sentence test
+set. Disclosed as unresolved (Deviations lines 681-686, STATUS). Also unaddressed: section 7's
+F1 3-backbone comparison and the section 6 F3 order. Registration note: A-spb is "focus accuracy
+or arousal direction" counted as one test in Holm over four, so its correction is ambiguous;
+fixing that before Full data exists is a new pre-registration, but changing registered H/A-spb
+wording is an owner call.
+
+Files changed: phase5_voice.md (this entry), phase5_voice/DECISIONS.md (D4).
+Needs owner: (1) Should Gate 4 FAIL block F1? My read: no, since F1's job is to replace this
+renderer under the 8b gate, provided F1 reports Gate 4/8b on the new renderer before any Full
+hypothesis test. (2) Does section 8 replace the section 4 Full claim and HV1/HV2, or do they
+stay? (3) Make A-spb two tests (Holm over five) or name one primary measure.
+Next: a small fix thread (not this one): add 3a and 3b to the Deviations list with the 15/30
+count, optionally fix the three heading times by Deviations note; then a re-check of item 3 only.
