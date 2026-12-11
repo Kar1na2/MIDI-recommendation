@@ -38,3 +38,10 @@ set, whose breaks are at word thirds, not natural junctures. Further tuning stop
 is MMS_FA behaviour, and chasing it on dev data would be searching for a pass.
 Frozen R-a settings: trim 20 dB, fade 5 ms, focus +3.0 st, focus N +2.0, focus duration x1.25,
 non-focus F0 -2.0 st, non-focus N -1.0; 8e items (1)-(4).
+
+## R-b, continued
+2. Stronger wording (0.8 "Speak very slowly, drawing the words out."; 1.25 "Speak very quickly, rushing the words."; emphasis "Say the word '<word>' much louder, higher and longer than the other words, with strong emphasis."): 0.062 | +7.2 [-8.5, 21.6] | E_dur 0.246 | 0.245 | 3 (0.035) | 3.92 -> 3.58 (-0.348) | 0.045/0.071. Worse on rate and MOS; emphasis unchanged (focus F0 rise +5.7 st, but the whole phrase rises with it).
+
+R-b FROZEN with the 8d wording (iteration 1, best on dev), trim 15 dB, fade 2 ms, margin 100 ms.
+Dev predicts a fail on emphasis and phrase rate; R-b is still scored on the gate set as 8b requires.
+R-a was frozen and gate-scored before this (gate set rendered only from frozen commits).
