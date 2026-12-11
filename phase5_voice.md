@@ -1048,3 +1048,64 @@ Files changed: phase5_voice/prereg.md (Deviations only), phase5_voice/DECISIONS.
 phase5_voice.md (this entry).
 Needs owner: nothing new (D4's three open ASKs remain).
 Next: separate session re-checks audit item 3 only.
+
+### Lite item-3 recheck 2 - done - 2026-12-11 11:31 KST
+**AUDIT PASS** (item 3). D8: thread "Lite item-3 recheck 2", ckpt/D8 = 7ed80ad. Fresh session
+(did none of D2-D7); read-only apart from this entry and DECISIONS.md D8. Task K not read.
+With item 3 passing, AUDIT L3 passes: D4 found every other item passing (1, 2 with its disclosed
+exception, 4, 6), and no non-.md file has changed since a57c5a5, so those results carry over.
+Standing caveats, unchanged: Gates 0 and 4 FAIL (honestly recorded, so they don't fail the
+audit); tests 224/225 because of the environment; Amendment 1 Lite deliverables missing
+(`frontend/voice-demo/`, free-text CLI).
+
+Did: walked `git log -p` of prereg.md (32 commits) and phase5_voice.md myself, classifying every
+deleted line and every insertion into a registered section. Walked the history of all phase-5
+code (l1, l2, l3, phase0 `.py`) and of the L3 data files (plans, test sentences, B prompts,
+calibration, fresh sentences). Recounted D7 item a from plans.json, calibration.json, file mtimes
+and the audio itself. Diffed cec19fd..7ed80ad. A separate verifier subagent re-checked all 8
+claims and scanned for anything missed: 8/8 CONFIRMED, no undisclosed change that affects scored
+outputs. Its three extra deleted-line commits (9260180, 0de9ac6, 88d4ec9) touch Deviations text only.
+
+Numbers
+- Prereg in-place edits outside Deviations: b9a5b91 status line (before any outcome); 88d4ec9
+  section 4 Gate 4 sentence extended with a non-gating note (listed); 966a636 4b heading and 3
+  L3 bullet times (listed, "Timestamp correction"); 352583c section 8 heading (listed, D5). Post-
+  outcome insertions into registered sections: 475650f, 8cb9a25, d26f69c, 8e6d5c1 are listed, and
+  fb0bda9 is itself a disclosure note. Nothing undisclosed.
+- Code: the only post-outcome changes to scoring or rendering are 9b067c2 `render_d.py`
+  (pause -> `inserted_for`, D7 a) and `evaluate.py` gate4 (D7 b). Others are refactors or
+  were registered before use: e4e01e8, 974455d, 7fe49aa, 5b4aedd, ab8db2f, 1ba883d, 4888376.
+  plans.json changed once (1ba883d, 4c focus, before e082f6e D render). The other L3 data
+  files have never changed.
+- D7 a: 31 D and 31 D0 internal pauses, all 150 ms, 29/30 sentences, last chunk 0
+  (`l3/plans.json`). `inserted_for(150)` = 50.0 (bias 100.9), (400) = 300.7 (`l3/calibration.json`).
+  D wavs 23:17:14-23:17:35, D0 23:17:36-23:17:54, measures 23:19:14/23:19:43. All of these come
+  after 8e6d5c1 23:16:50 and before 9b067c2 23:20:03. The audio confirms it: each of D and D0 has
+  exactly 31 exact-zero runs >= 20 ms, 50.08-50.42 ms (`<voice_audio>/l3/{D,D0}/*.wav`).
+- D7 b-f: all times match (`git log`). 1b is 16 h 47 min after the L0 PASS. E_pause_sil 0.629
+  (`phase0/gate0_silence.json`). 31 of 6,135 lines have spb = 0 (`<voice_data>/l1/lines/`, 118
+  files). The units table is marked "WRITTEN POST-OUTCOME BY D7 ... NOT REGISTERED" (prereg.md
+  line 841), and all its file:line references hold.
+- Gate 4 (`l3/results.json`): D 0.60 / +26.9 ms [13.4, 41.2] / E_dur 0.153; D0 0.40 / +3.8
+  [-7.9, 17.1] / 0.137; both FAIL.
+
+Checklist
+1. Numbers: PASS (D7's new numbers recompute; earlier ones unchanged, no data change).
+3. Deviations: PASS. The material item (the 50 ms D/D0 re-render) is listed with correct timing
+   and effect. b-f are listed and correct. Minor nits, which don't fail the item:
+   - gate4() drops 1d (iii)'s "below its null" for E_dur. This is disclosed only as 1d verifier
+     note (3); the outcome is FAIL either way.
+   - The focus +2 st/+3 dB goes on the Kokoro model-frame span, where 4b says "aligned span".
+     This was fixed before any D render.
+   - `render_d.py:17` is the comment; the call is on line 18.
+4. No silent fallbacks: PASS (no code changed since a57c5a5).
+D7 records only: CONFIRMED. Only 3 .md files changed, insertions only. Every prereg section except
+Deviations is byte-identical to cec19fd and 352583c.
+
+Gate: AUDIT L3 PASS (item 3 closed). F-phase threads may start.
+Files changed: phase5_voice.md (this entry), phase5_voice/DECISIONS.md (D8).
+Needs owner: nothing new (D4's three open ASKs remain: Gate 4 vs F1, section 8 vs section 4
+Full claim and HV1/HV2, A-spb as one or two tests).
+Next: F1 per prereg 8: the renderer gate (8b) on R-a and R-b before any hypothesis test. The
+R-a renderer must enforce the 1c focus cap and record pause units before rendering.
+Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/c0a5fbe3-8767-54d1-b084-60820debe18b/scratchpad/verify/
