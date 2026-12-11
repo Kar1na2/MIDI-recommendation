@@ -558,10 +558,14 @@ F1 compares three backbones on the section 1 protocol; the backbone is switched 
 another one passes Gate 0 and beats the current one on both E_dur and E_pause.
 
 ## Deviations
-None. (Section 3 dataset paragraph added 2026-12-09 fills an item the plan left open
-"fixed when the dataset is chosen", before any data was downloaded. Section 4 non-gating acoustic pause check added the same
-day; it changes no gate. Section 5b added 2026-12-10 KST before any L1 alignment or feature
-output: implementation details that section 5 left open; no threshold or rule changed.)
+Every change after the first registration is listed here (list completed under D3, 2026-12-11;
+the D3 entries are at the end of this list and were written after all Lite outcome data
+existed: they record, they change no gate, threshold or number).
+- 2026-12-09, before any data was downloaded: section 3 dataset paragraph fills an item the plan
+  left open ("fixed when the dataset is chosen").
+- 2026-12-09: section 4 non-gating acoustic pause check added; it changes no gate.
+- 2026-12-10 KST, before any L1 alignment or feature output: section 5b, implementation details
+  that section 5 left open; no threshold or rule changed.
 - 2026-12-10 KST, owner request: section 1b silence-based pause error added (re-check of Gate 0,
   hard requirement for Gate 4), registered before it was computed. This adds a gate criterion
   with the owner's approval; it lowers none.
@@ -629,6 +633,79 @@ output: implementation details that section 5 left open; no threshold or rule ch
   `libritts-emphasis-annotations.json`, sha256 2ac47d39...1fbc, 298 batches, 10,130 annotation
   records, 3,626 utterances, 17 speakers (the paper reports 18). An emphasis model will be
   registered here before it is trained.
+- D3 (2026-12-11) completion of this list. Each item: what changed, and when relative to its
+  outcome data (commit times KST from `git log`).
+  - 1c (owner decision 17:49 per its heading; registered `334b158` 17:56, before any 1c render). Replaces
+    section 1's fallback (post-hoc WORLD/PSOLA editing of the default output) with a chunked
+    Kokoro renderer (exact inserted silence, Kokoro duration control, WORLD stretch/pitch within
+    caps). Its implementation details (the bullet "1c renderer implementation details" above)
+    were written before Gate 0 run 1 but committed together with the run 1 and run 2 results
+    in `e4e01e8` (22:02), so the commit order does not prove they preceded those results.
+  - Gate 0 run 2 numbers (the result this file called "the reported Gate 0 result" before run
+    3), stated here because the file holding them was overwritten by run 3 (`da9c7db`):
+    E_dur 0.109, E_pause 1.385 (null 0.665), pass false
+    (`git show e4e01e8:phase5_voice/phase0/gate0_summary.json`, key `kokoro1c`; medians
+    recomputed from `e4e01e8:phase5_voice/phase0/gate0_words.csv`, 60 words / 10 pauses, in
+    `phase5_voice/d3/l3_default_counts.json` `gate0_run2`);
+    E_pause_sil 1.108 (null 0.871), FAIL (`phase5_voice/l3/gate0_run2_silence.json`).
+    Run 2 FAILED, as did runs 1 and 3.
+  - 1d (owner instruction; registered `e37f8bb` 23:06). Written after Gate 0 run 3 failed
+    (`da9c7db` 22:31) and after D/D0 were rendered (`e082f6e` 22:33), before the 1d calibration,
+    fresh Gate 0 and Gate 4 numbers were committed (23:08-23:20). Whether Gate 4 numbers under the
+    old definition were looked at before 23:06 is not recorded. Change: the pause criterion moves
+    from E_pause / E_pause_sil against the target to (i) silence error against bias-compensated
+    inserted silence and (ii) mean aligner bias with CI inside +/-25 ms, on 20 fresh sentences;
+    Gate 4 uses the same definition. This LOOSENS the pause criterion. Gate 0 and Gate 4 still
+    FAIL under it.
+  - 5e (owner decision 19:33 per its heading; registered `8046ecd` 19:38, after the L1 outcomes (Gate 1 FAIL
+    under 5c and 5d), before any L2 model or LibriTTS file). Replaces section 3's Gate 2
+    (word-level AUROC per target against punctuation on the prominence set, margin >= 0.02) with
+    a break-level F1 test on LibriTTS test-clean (margin >= 0.10), and replaces the section 3
+    fail consequence (speech-trained ceiling model) with a LibriTTS-trained break model plus
+    song pacing only. Also fixes missing-vs-zero and the inference unit (phrase breaks +
+    per-phrase pacing).
+  - 3b (registered `1adf4cd` 20:26, before any EARS audio was analysed (`9e3c9c2` 21:44)). Emotion
+    corpus EARS (owner decision, instead of MSP-Podcast), 30 speakers, NRC VAD values for each
+    emotion, OLS on per-emotion medians; cuteness excluded after reading the lexicon, before the
+    audio (`475650f`), so the model has 21 points, not the "22 points" the text says.
+  - 4b (registered `2538c89` 21:51, after the L2 outcomes, before any L3 sentence or render).
+    Redefines Lite system D (song layer = per-phrase syllables-per-beat pacing only, breaks from
+    5f), adds the ablation D0 and the D vs D0 songs test, names SER / MOS / Whisper / F0 models.
+  - 4c (annotations received 22:29; registered `0012910` 22:31, before modelling (`1ba883d`
+    22:32)). Adds the set-U emphasis model and the rule choosing between it and the
+    last-content-word rule.
+  - 5f (registered in `5b4aedd` 20:54 together with the Gate 2 FAIL result, before any
+    train-clean-100 file was read (`ab8db2f` 21:41)). Fixes the details 5e left open: 5,000
+    train-clean-100 utterances instead of all, threshold rule, and the planner rule (model only
+    if its test-clean F1 >= punctuation's).
+  - 8 (D1; registered `31a94b9` 23:52, after all Lite outcome data, before any Full rendering;
+    no Full output exists). Adds the F-renderer gate (8b) and Full hypotheses H1, H2, A-spb
+    (8c). Section 8 does not say what happens to the section 4 Full primary claim (D > A and
+    D > B on set U) or to HV1/HV2 (section 2), and does not mark them as replaced. Recorded here
+    as unresolved: both still stand as registered; withdrawing or replacing either is an owner
+    decision (ASK), not made by D3.
+  - Correction to section 8's opening sentence (not edited in place): "focus 2 vs 2 of 30, D vs
+    D0" is the McNemar discordant-pair count; focus accuracy is D 5/30 vs D0 5/30
+    (`l3/results.json`). The conclusion (focus at floor) holds.
+  - Correction to the 1d owner-decision note (not edited in place): "duration edits cost -0.66
+    predicted MOS" is chunking plus duration edits together (`l3/chunk_cost.json`
+    `a_fresh_gate0_controlled_minus_default`); chunking alone is -0.03.
+  - 5d disclosure, added to this list: before 5d was registered, LRCLIB word starts of the 41
+    songs had already been compared with MMS_FA onsets under the 0.50 split
+    (`l1/align_diagnostics.json`, L1 run ~00:45 KST). 5d states this in its body.
+  - Undisclosed defaults found by the L3 audit (counts recomputed under D3; code not changed;
+    none changes a gate outcome; details in phase5_voice.md "D3 audit fixes"; sources
+    `phase5_voice/d3/l1_default_counts.json`, `phase5_voice/d3/l3_default_counts.json`):
+    `l1/line_features.py:63` beat position `or 0` (3 kept words in 3 lines, final lengthening
+    of those lines = -510, -1,237, -3,318); `l3/evaluate.py:38` letter-count phone fallback
+    (0 of 347 test-sentence tokens hit it); `l3/evaluate.py:130-132` prominence = mean of the
+    available z-scores (F0 missing for A 26, B 20, D 7, D0 10 of 347 words; intended focus word
+    affected: A 2 (U16, M12), D0 1 (M12)); `l3/evaluate.py:167-170` Gate 4 skips words with a
+    model span <= 0 (0 of 347 for D and D0); `l3/gate0_fresh.py:71` stretches only words inside
+    one speech segment (5 of 91 words needing a stretch skipped).
+  - The tag `voice-lite-v1` (aaa3f58) keeps the pre-D1 wording ("No detectable song
+    contribution", "adds nothing measurable"); tags are not moved. The corrected wording starts
+    at 976ce51.
 
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its

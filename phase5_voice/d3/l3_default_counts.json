@@ -1,0 +1,125 @@
+{
+ "d3": "phase5_voice.md \"D3 audit fixes\"",
+ "letter_fallback": {
+  "tokens_total": 347,
+  "tokens_hit": 0,
+  "rows": []
+ },
+ "partial_z": {
+  "A": {
+   "words_missing": {
+    "dur_per_phone": 0,
+    "f0_max_st": 26,
+    "rms_db": 0
+   },
+   "utterance_measures_dropped": 0,
+   "intended_focus_word_partial": [
+    "U16",
+    "M12"
+   ],
+   "argmax_word_partial": [
+    {
+     "id": "U08",
+     "argmax": 4,
+     "focus_index": 10
+    }
+   ]
+  },
+  "B": {
+   "words_missing": {
+    "dur_per_phone": 0,
+    "f0_max_st": 20,
+    "rms_db": 0
+   },
+   "utterance_measures_dropped": 0,
+   "intended_focus_word_partial": [],
+   "argmax_word_partial": [
+    {
+     "id": "U02",
+     "argmax": 12,
+     "focus_index": 2
+    },
+    {
+     "id": "U06",
+     "argmax": 9,
+     "focus_index": 8
+    },
+    {
+     "id": "M04",
+     "argmax": 9,
+     "focus_index": 1
+    }
+   ]
+  },
+  "D": {
+   "words_missing": {
+    "dur_per_phone": 0,
+    "f0_max_st": 7,
+    "rms_db": 0
+   },
+   "utterance_measures_dropped": 0,
+   "intended_focus_word_partial": [],
+   "argmax_word_partial": []
+  },
+  "D0": {
+   "words_missing": {
+    "dur_per_phone": 0,
+    "f0_max_st": 10,
+    "rms_db": 0
+   },
+   "utterance_measures_dropped": 0,
+   "intended_focus_word_partial": [
+    "M12"
+   ],
+   "argmax_word_partial": [],
+   "f0max_is_intended_focus": {
+    "U": 2,
+    "M": 3
+   },
+   "f0max_is_planned_focus_U": 5
+  }
+ },
+ "gate4_skip": {
+  "D": {
+   "words": 347,
+   "skipped_t_le_0": 0
+  },
+  "D0": {
+   "words": 347,
+   "skipped_t_le_0": 0
+  }
+ },
+ "gate0_fresh_stretch": {
+  "words_total": 247,
+  "words_needing_stretch": 91,
+  "skipped_cross_segment": 5
+ },
+ "gate0_run2": {
+  "summary_e4e01e8_kokoro1c": {
+   "controlled": {
+    "E_dur": 0.10941760593025476,
+    "E_pause": 1.385158708869814,
+    "n_words": 60,
+    "n_pauses": 10
+   },
+   "null_reference": {
+    "E_dur": 0.24999999999999994,
+    "E_pause": 0.6651815091028737,
+    "n_words": 60,
+    "n_pauses": 10
+   },
+   "threshold": 0.2,
+   "pass": false,
+   "aligner": "torchaudio.pipelines.MMS_FA"
+  },
+  "csv_median_word_rel_err": 0.10933148897806763,
+  "csv_median_pause_rel_err": 1.3852083333333334,
+  "silence_1b": {
+   "E_pause_sil": 1.1083333333333334,
+   "null": 0.8708333333333333,
+   "threshold": 0.2,
+   "pass": false
+  },
+  "silence_median_recomputed": 1.1083333333333334
+ }
+}

@@ -331,6 +331,12 @@ Copied verbatim from the owner's message (project chat, 2026-12-09 14:56 UTC).
 >   AUDIT L3 passes.
 > These are ACT decisions: decide, dispatch, and post using the format above.
 
+Correction note (D3, 2026-12-11; the quote above stays verbatim): "Focus accuracy of 2 vs 2 out
+of 30" is the McNemar discordant-pair count of the D vs D0 focus comparison, not accuracy. Focus
+accuracy is D 5/30 vs D0 5/30 (`phase5_voice/l3/results.json`, `systems` focus_U + focus_M). The
+floor conclusion still holds (set M: D 0/12). "The WORLD edits cost about 0.5 MOS" is inferred:
+-0.54 is the whole D vs A predicted-MOS gap.
+
 ## Running log
 
 ### L0 Setup (was Phase 0) - done - 2026-12-10 KST
@@ -377,7 +383,9 @@ against the round-2 `text_sha256` (0 mismatches); re-aligned every word of the 1
 vocal songs on `stems/vocals.wav` with MMS_FA (GPU, 184 s); applied the registered 0.50
 confidence drop. The registered stop rule fired, so no rhythm or text feature was computed
 and Gate 1 was not run. Timing-only diagnostics (no outcome data) were run to inform the
-decision.
+decision. (D3 note: "no outcome data" is too strong. These diagnostics compare MMS_FA onsets
+with LRCLIB word starts and voice-MIDI notes, which later served as Gate 1 reference data in 5c
+and 5d. 5d discloses the LRCLIB look; see prereg Deviations.)
 
 **Numbers**
 - 43,028 words in 880 aligned sections: 9,634 kept, 33,101 below 0.50, 282 unalignable,
@@ -428,7 +436,8 @@ the 0.50 threshold is not lowered.
 **Numbers:** Kokoro-82M controlled E_pause_sil 0.629 (limit 0.20), null 0.871; silent ms per
 pause (after word 3 / 7): s1 0/420, s2 20/110, s3 70/0, s4 150/460, s5 20/340
 (`phase5_voice/phase0/gate0_silence.json`). Independent verifier recomputed all 20 values
-exactly; a 5 ms frame shift gives 0.617, still FAIL.
+exactly; a 5 ms frame shift gives 0.617, still FAIL (UNSOURCED, D3: the 5 ms-shift value is in
+no committed file; the D2 auditor's scratch recompute gave 0.6167).
 **Gate:** Gate 0 under 1b: FAIL. Nothing adjusted. Registered fallback (prereg section 1):
 post-hoc time editing (WORLD/PSOLA), or another backbone in F1.
 **Task K diagnosis:** analysis stopped 2026-12-07T20:31Z a second time: `finish.py` line 272
@@ -459,11 +468,16 @@ features (8th-note resolution) and bias report; independent Gate 1 verifier (own
   chance baseline (kept shifted +0.37 s) 8/30. Most failures are 1-232 beats from any voice
   note (voice track covers only parts of several songs). Restricted to words within 4 beats
   of a voice note: kept 11/14, dropped 9/12 (post hoc, not a gate).
-- Bias (`bias_report.json`): kept rate by song p10 0.51, median 0.79; 10 of 118 songs < 0.5;
-  similar by metrical strength (0.76-0.80) and style. Onset-deviation SD kept 0.55 beat vs
-  0.95 for all MMS-onset words (selection narrows the target).
-- Lite features written for 33,248 kept words (`features_summary.json`); not used until Gate 1
-  passes.
+- Bias (`bias_report.json`): kept rate by song p10 0.51, median 0.79; 10 of 112 songs < 0.5
+  (118 - 112 = 6 songs have no word with an MMS_FA onset); similar by metrical strength
+  (0.76-0.80), but NOT by style: rap 0.871 (15,512 words) vs sung 0.725 (27,223 words), so the
+  agreement rule keeps rap words more often (a real selection bias). Onset-deviation SD kept
+  0.55 beat (n 33,248 kept words with an MMS_FA onset) vs 0.95 for all MMS-onset words
+  (selection narrows the target).
+- Lite features written for 33,251 kept words (`features_summary.json`
+  `kept_words_with_features`); not used until Gate 1 passes.
+- (Corrected under D3, 2026-12-11: "10 of 118" -> "10 of 112", "33,248" -> "33,251", and
+  "similar by ... style" replaced with the rap/sung rates; all from the files named.)
 
 **Gate:** Gate 1 FAIL (11/30 kept words pass, need >= 27). Nothing adjusted. The kept vs dropped
 pass rates (37% vs 30%) do not show that agreement selects better-timed words.
@@ -480,7 +494,9 @@ line-level layer without waiting, as the owner instructed (`line_features.py`).
   0.446 [0.301, 0.563]; chance (kept +0.37 s) 0.068. Median error kept 0.10 beat, dropped 1.02.
 - Secondary 30-word sample: 23/30.
 - Verifier (own code): kept 0.721 [0.625, 0.824], dropped 0.254, diff 0.467, chance 0.066;
-  same verdict. Small count differences come from line matching (it parsed the YAML with
+  same verdict. UNSOURCED (D3): the verifier's output was never committed, so these verifier
+  numbers, "best 0.735" and "~0.84" below exist only in this paragraph. The gate verdict rests
+  on `gate1_lrclib.json`, not on them. Small count differences come from line matching (it parsed the YAML with
   BaseLoader; `yaml.safe_load` in the builder turns words such as "yes"/"no" into booleans,
   which unmatches those lines) and the word order of the split. No reading of the unspecified
   details reaches 0.90 (best 0.735, highest CI bound ~0.84).
@@ -508,7 +524,8 @@ numbers.
   present; consensus = mean of the three z-scores within 1e-12, verifier); 6,135 lines;
   negation in 1,069, contrast in 328, rhyme in 1,953.
 - Verifier: agreement counts, line edges/coverage, missingness and text counts all MATCH
-  (word-by-word status and onsets to 1e-9). Note: `beats_per_bar` is null in beats.json, so
+  (word-by-word status and onsets to 1e-9). Note: `beats_per_bar` is null in beats.json (in 78
+  of the 118 songs; count added under D3), so
   `select_grid` gets None; using the per-song mode instead gives identical beat times in all
   118 songs.
 - Hook (`.githooks/pre-commit`, `check_staged.py`): refused a force-added .mp3, a symlink and an
@@ -559,9 +576,12 @@ Numbers (`phase5_voice/l3/results.json` unless noted):
 - Focus, set U (18; chance 1.5): A 1, B 3, D 5, D0 3. D>A 5 vs 1, Holm p 0.22; D>B 3 vs 1,
   Holm p 0.31. Primary claim not supported (low power, stated up front). Set M (12, focus
   given): A 0, B 1, D 0, D0 2: the +2 st / +3 dB accent rarely makes the word the most
-  prominent (the focus word was the F0 maximum in 3/12 M, 5/18 U for D0).
+  prominent (the focus word was the F0 maximum in 3/12 M, 5/18 U for D0). (D3 correction: the
+  5/18 counts the PLANNED set-U word (emphasis model's choice); for the INTENDED focus word it
+  is 2/18 (`phase5_voice/d3/l3_default_counts.json`, partial_z.D0).)
 - Emotion direction vs A (valence / arousal, of 26 each): B 14 / 26, D 13 / 19, D0 13 / 15.
-- Songs test D vs D0: focus 2 vs 2 (p 1.0); emotion 4 vs 0 (p 0.125); MOS +0.003
+- Songs test D vs D0: focus McNemar discordant pairs 2 vs 2 (p 1.0; focus accuracy D 5/30 vs
+  D0 5/30, from `systems` focus_U + focus_M); emotion discordant pairs 4 vs 0 (p 0.125); MOS +0.003
   [-0.107, 0.110]; WER -0.003 [-0.010, 0.0]. UNINFORMATIVE: Gates 0 and 4 failed (the
   renderer did not follow the plan) and focus is at floor (the renderer cannot express
   emphasis), so this comparison cannot detect a song effect. It does NOT show that the songs
@@ -574,13 +594,15 @@ Numbers (`phase5_voice/l3/results.json` unless noted):
 - Calibration (`calibration.json`): aligner reads silences +100 ms (SD 49) at all lengths;
   silence measure +36 ms.
 - Chunking cost (`chunk_cost.json`): chunks alone -0.03 MOS [-0.05, -0.01]; Gate 0 duration
-  edits -0.66 [-0.79, -0.52].
+  edits -0.66 [-0.79, -0.52]. (D3: the -0.66 is chunking + duration edits together, controlled
+  vs default on the fresh set; edits alone are not measured, about -0.63 by subtraction.)
 - Gate 4 (1d): D FAIL (E_dur 0.153, silence err 0.60, bias +26.9 [13.4, 41.2]); D0 FAIL
   (0.137, 0.40, +3.8 [-7.9, 17.1]).
 - Emphasis model (`emphasis_model.json`): OOF top-1 0.474 vs last-content-word 0.346, chance 0.211.
 Verification: independent subagent recomputed all numbers: match; 3 definition notes in prereg.
 Honest read: the emotion layer moves arousal (D 19/26 vs B 26/26). The renderer did not follow
-the plan (Gates 0 and 4 FAIL), its WORLD pitch edits cost ~0.5 predicted MOS, and it cannot
+the plan (Gates 0 and 4 FAIL), its WORLD pitch edits cost ~0.5 predicted MOS (D3: inferred,
+not measured; -0.54 is the whole D vs A gap, which also includes chunking and speed), and it cannot
 express emphasis (focus at floor), so the song test D vs D0 is uninformative; it does NOT show
 that the songs add nothing.
 For Full: replace WORLD edits with in-model F0/energy control (Kokoro F0 curve), larger or
@@ -734,3 +756,78 @@ F1 replaces that renderer under prereg 8b. My read: the other FAIL items are doc
 fixes that do not change any gate outcome.
 Next: a fix thread (corrections 1a-1e, the Deviations list and header, the run 2 numbers,
 disclosing the evaluate.py rules with counts, STATUS time), then re-audit items 1, 3 and 4.
+
+### D3 audit fixes - done - 2026-12-11 KST
+Did: D3 (thread "D3 audit fixes", ckpt/D3 = ad2253f, verified, not moved). Fixed the
+documentation findings of the L3 audit (D2) without changing any gate, threshold, code path or
+Lite number. Every corrected number recomputed from its source; the counts come from two new
+read-only scripts (`phase5_voice/d3/count_l1_defaults.py`, `count_l3_defaults.py`). Auditor and
+fixer are separate threads; the re-audit is a third thread.
+
+Numbers
+- L1 log (audit 1a-1c): kept words with features 33,251 (`l1/features_summary.json`); songs with
+  kept rate < 0.5: 10 of 112 (`l1/bias_report.json`; 118 - 112 = 6 songs have no word); kept rate rap
+  0.871 (15,512 words) vs sung 0.725 (27,223) (`bias_report.json` by_style). The 33,248 in the
+  old text is the n of the deviation-SD block (kept words with an MMS_FA onset), now labelled so.
+  All in `phase5_voice/d3/l1_default_counts.json`.
+- Audit 1d: the 5d verifier numbers (0.721 [0.625, 0.824], 0.254, 0.467, 0.066, best 0.735,
+  ~0.84) and the 1b "5 ms shift 0.617" are marked UNSOURCED in place (no committed file holds
+  them; not re-run). The verdicts rest on `gate1_lrclib.json` and `gate0_silence.json`.
+- Audit 1e: "focus 2 vs 2" relabelled as McNemar discordant pairs; focus accuracy D 5/30 vs D0
+  5/30 (`l3/results.json` systems focus_U + focus_M). Correction notes added (not edits) after the
+  verbatim Amendment 2 quote and the D1 prompt; section 8 corrected via a Deviations entry.
+  STATUS line reworded.
+- Audit minors: D0 F0-max for the intended set-U word is 2/18 (5/18 was the planned word);
+  `beats_per_bar` null in 78 of 118 songs; "-0.66" = chunking + duration edits together
+  (`l3/chunk_cost.json`); "~0.5 MOS for WORLD edits" marked as inferred (-0.54 is the whole
+  D vs A gap) (`d3/*.json`).
+- Gate 0 run 2 (overwritten file, recovered): E_dur 0.109, E_pause 1.385 (null 0.665), pass
+  false (`git show e4e01e8:phase5_voice/phase0/gate0_summary.json` key kokoro1c; per-word medians
+  0.1093 / 1.385 from `e4e01e8:phase5_voice/phase0/gate0_words.csv`); E_pause_sil 1.108 (null
+  0.871), FAIL (`l3/gate0_run2_silence.json`, median recomputed from its 10 rows).
+- Undisclosed defaults, with counts (`d3/l1_default_counts.json`, `d3/l3_default_counts.json`):
+  - `l1/line_features.py:63` `or 0`: 3 kept words (each the line's last word, end beyond the
+    beat grid) in 3 lines of 3 songs. Those lines' final lengthening = -510, -1,237, -3,318
+    (nonsense values), and they are among the 4,039 lines the L2 pacing model trained on for
+    lengthening (OOF R2 -0.098; the planner uses the median for lengthening, and Lite never
+    renders lengthening). The audit said 4 words; I count 3 (3 end-edge events, 0 start).
+  - `l3/evaluate.py:38` letter-count phone fallback: 0 of 347 test tokens hit it.
+  - `l3/evaluate.py:130-132` mean of available z-scores: F0 missing for A 26, B 20, D 7, D0 10
+    of 347 words (duration and energy never missing; no measure dropped for a whole
+    utterance). The intended focus word lacked F0 in A U16, A M12, D0 M12; the top-prominence
+    word was F0-less in A 1 and B 3 sentences, none of them the intended word.
+  - `l3/evaluate.py:167-170` Gate 4 skips model spans <= 0: 0 of 347 words for D and D0.
+  - `l3/gate0_fresh.py:71` stretch only inside one speech segment: 5 of 91 words that needed a
+    stretch were skipped (247 words).
+  None of these changes a gate outcome: no gate uses lengthening, the phone fallback never fired,
+  Gate 4 skipped nothing, focus accuracy is not a gate, and the 5 unstretched words could only
+  raise the fresh-set E_dur (0.111, the one criterion that passed) while Gate 0 already fails on
+  silence error 0.264. No code was changed.
+- prereg Deviations: "None." removed; added 1c (details committed with run 1/2 results in
+  e4e01e8), Gate 0 run 2 numbers, 1d (written after run 3 failed and after D/D0 renders; loosens
+  the pause criterion; Gates 0 and 4 still FAIL), 5e, 3b, 4b, 4c, 5f (committed with the Gate 2
+  result), 8, the section 8 and 1d corrections, the 5d LRCLIB disclosure, the defaults above,
+  and the tag wording. Each states its commit and time relative to its outcome data.
+
+Gate: no gate re-scored or redefined. Gate 4 stays FAIL (D and D0), Gate 0 stays FAIL; no
+post-hoc demo was made. The tag `voice-lite-v1` (aaa3f58) keeps the pre-D1 wording ("No
+detectable song contribution", "the song layer adds nothing measurable"); tags are not moved or
+recreated; the corrected wording starts at 976ce51.
+Verification: a separate verifier subagent recomputed all 10 checks with its own code: every
+number MATCH (incl. Gate 0 run 2 medians 0.1093 / 1.3852, E_pause_sil 1.1083; defaults 3 words,
+0/347, 26/20/7/10, 0/347, 5 of 91; 78 of 118; 15 commit times). It explained the audit's 4: a
+4th kept word with no grid position sits in a line whose last word is off grid, so `or 0` never
+applies to it; 3 is right. Integrity: only the 4 docs and the new d3/ changed; the Amendment 2
+quote, D1 prompt and prereg section 8 are byte-unchanged; ckpt/D3 = ad2253f, voice-lite-v1 =
+aaa3f58. Its notes: owner-decision clock times (1c 17:49, 5e 19:33) come from the prereg
+headings, not git; "6 songs have no word" is 118 - 112 (no file states it directly).
+
+Files changed: phase5_voice.md, phase5_voice/{DECISIONS.md, prereg.md, STATUS.md},
+phase5_voice/d3/{count_l1_defaults.py, count_l3_defaults.py, l1_default_counts.json,
+l3_default_counts.json}.
+Needs owner: section 8 does not say whether it replaces the section 4 Full primary claim
+(D > A and D > B) and HV1/HV2 (section 2). Both stand as registered until the owner decides;
+withdrawing either is an ASK. Not fixed here (not in D3 scope): Amendment 1 L3 deliverables
+(demo page, free-text CLI, "Lite results" heading), .gitignore/hook extensions, test 224/225
+(WSL node environment).
+Next: re-audit of items 1, 3 and 4 by a separate thread (not this one).
