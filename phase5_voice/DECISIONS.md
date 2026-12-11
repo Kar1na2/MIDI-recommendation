@@ -183,3 +183,24 @@ Prompt (coordinator, verbatim):
 > Don't edit registered text in place; use notes/Deviations entries.
 >
 > Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Separate verifier subagent before reporting. Report in standard format (### D7 deviations - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. Don't re-audit; a separate session re-checks item 3.
+
+## D8 - 2026-12-11 11:12 KST
+Decision: independent re-check of Lite audit item 3 (prereg Deviations) after the D7 fix
+(7ed80ad), plus confirmation that D7 changed records only and that items 1 and 4 still pass.
+Records only: nothing is edited except D8's own records.
+Why: no F-phase thread may start before AUDIT L3 passes; the session that wrote a fix must not
+grade it, so a fresh session (did none of D2-D7) re-checks.
+Ckpt: `ckpt/D8` on voice/mvp = 7ed80ad (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K: not read, not touched.
+Undo: "rewind D8".
+Prompt (coordinator, verbatim):
+> Decision D8: independent re-check of Lite audit item 3 (prereg Deviations) after D7 (commit 7ed80ad). You are a fresh session; you did none of D2-D7. Edit nothing except your own D8 records.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md, phase5_voice.md (D4, D6 recheck and D7 entries) and the audit checklist. Python path from CLAUDE.md; data paths from paths.toml.
+>
+> First: verify HEAD is 7ed80ad, tree clean (else stop), `git tag ckpt/D8`, append D8 entry to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D8, undo "rewind D8").
+>
+> Check item 3: every post-outcome change to registered prereg text, gate/analysis definitions or rendering parameters is listed as a deviation with correct timing. Walk `git log -p` of prereg.md, phase5_voice.md and the render/eval code yourself; don't rely on earlier lists. Verify D7's claims (50 ms vs 150 ms pauses, 31 pauses each in D/D0, timings, b-f, units table marked post-outcome). Confirm D7 changed records only (diff cec19fd..7ed80ad), and items 1 and 4 still pass. Judge materiality honestly: minor wording nits don't fail the item; an undisclosed change that affects scored outputs does.
+>
+> Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Separate verifier subagent. Report AUDIT PASS/FAIL for item 3 (and overall L3 audit status) in standard format (### Lite item-3 recheck 2 - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If FAIL, list exactly what's missing; don't fix it.
