@@ -1085,7 +1085,7 @@ Listed under Deviations as owner-approved. Registered text above is not edited i
   only if Holm-significant AND the difference is >= +10 percentage points (8c). A-spb on arousal
   direction is reported as secondary (same test, unadjusted p shown), with no confirmatory claim.
 
-### 8g. F2 implementation of 8c on R-a (D10; registered 2026-12-11 ~17:25 KST, before any F2 sentence is written, any F2 audio is rendered or any F2 score exists)
+### 8g. F2 implementation of 8c on R-a (D10; registered 2026-12-11 17:12 KST, commit f1142a5, before any F2 sentence is written, any F2 audio is rendered or any F2 score exists)
 Fills in what 8c leaves open, with 8f applied. 8c's hypotheses, test, Holm family (8f), +10 pp
 margin, guardrails and stopping rule are unchanged. Code: `phase5_voice/f2/`; audio under
 `<voice_audio>/f2/` (ignored); measures under `<voice_data>/f2/` (ignored); results
