@@ -1,12 +1,12 @@
-STATUS Full F1 Renderer gate - 2026-12-11 15:30 KST
-Now: F1 done (D9): R-a (Kokoro in-model controls) passes gate 8b, R-b (Qwen3 cues) fails; R-a is the Full renderer
-1. Current phase: F1 Renderer gate (5 of 8) - done (8b R-a PASS, R-b FAIL; verified)
+STATUS Full F2 Song-cue tests on R-a - 2026-12-11 17:50 KST
+Now: F2 running (D10): prereg 8f (owner-approved changes) and 8g (F2 implementation) committed before any F2 data; all six systems rendered; measuring
+1. Current phase: F2 Song-cue tests on R-a (6 of 8)
 2. Done in this phase:
-   - prereg 8d (caps, 150/400 ms pauses, rate plan, freeze rule) and 8e (dev additions) before any gate render
-   - R-a: pause silence err 0.026, bias -13.8 ms [-23.3, -4.2]; E_dur 0.070 (null 0.200); emphasis 18/20 (LB 0.70); MOS -0.05
-   - R-b: bias CI [-45.4, 1.2] FAIL; emphasis 4/20 FAIL; rate err 0.188; MOS -0.16
-   - verifier recomputed all numbers: VERIFY PASS (phase5_voice/f1/gate8b_*_gate.json)
-3. Left in this phase: nothing; caveat: R-a pause CI near bound, dev CI failed
-4. ETA: F1 done 2026-12-11 (3 days early); Full 2026-12-23
-Gates: L0 pass, 1b FAIL . L1 word FAIL -> line . L2 FAIL -> 5f . L3 Gate 0 FAIL, Gate 4 FAIL, AUDIT L3 PASS (D8) . F1 8b PASS (R-a) . F2 pending . F3 pending . F4 pending | Task K: done 724/728 (4 timeouts), analysis complete 2026-12-11 01:47 KST, protected integrity 4/4 pass (commit 93f113f on taskk/resume); worktree kept, not pushed
-Blocked on me: prereg 8 vs section 4 Full claim and HV1/HV2; spb ablation 1 or 2 Holm tests (ASK; these now block F2 hypothesis tests)
+   - prereg 8f: section 8 replaces section 4 Full claim and HV1/HV2; A-spb = one Holm test on focus (owner 17:06 KST)
+   - prereg 8g: systems, planner v2, shuffle, seeds; R+spb = R+song by 8c's definition (no other song cue was registered in F1)
+   - 60 test sentences + B style prompts by separate agents (phase5_voice/f2/test_sentences.json, b_style_prompts.json)
+   - rendered A, R+song, R+spb, R+shuffled (R-a) and B, B-unmarked (Qwen3); R+spb audio identical to R+song 60/60
+3. Left in this phase: measures, four Holm tests, verifier, report
+4. ETA: this phase 2026-12-11 20:00 KST (med confidence: measuring ~20 min, verifier ~30 min); Full 2026-12-23
+Gates: L0 pass, 1b FAIL . L1 word FAIL -> line . L2 FAIL -> 5f . L3 Gate 0 FAIL, Gate 4 FAIL, AUDIT L3 PASS (D8) . F1 8b PASS (R-a) . F2 pending . F3 pending . F4 pending | Task K: done 724/728 (4 timeouts), not read in F2
+Blocked on me: none
