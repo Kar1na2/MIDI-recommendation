@@ -972,3 +972,78 @@ included as the strongest external system.
 - Stopping rule: if nothing beyond syllables per beat survives (A-spb not supported) by the end
   of F2, the write-up reports the null and the product is the best working system with the
   emotion layer, described honestly.
+
+### 8d. F1 implementation of gate 8b (D9; registered 2026-12-11 ~11:40 KST, before any F1 sentence is written or any F1 audio is rendered)
+Fills in what 8b leaves open. Thresholds, criteria and the pass rule of 8b are unchanged.
+
+Sets.
+- Gate set: 20 FRESH sentences written by a separate agent that sees no renderer, model or
+  output (not the Gate 0, 1d, L3 or calibration sets; not lyrics), committed before any render
+  (`phase5_voice/f1/gate_sentences.json`). Each: 12-20 words, one focus word (a content word the
+  writer marks as the word carrying the point), and exactly 2 breaks at natural junctures
+  (after word index b1 and b2, 1-indexed; each of the 3 phrases >= 3 words). The writer does
+  not choose rates.
+- Rate plan: per sentence the 3 phrase rates are a permutation of [0.8, 1.0, 1.25]
+  (speech-rate factors; durations scale by 1/rate), drawn with `default_rng(20261223)`, one
+  `permutation` call per sentence in file order. Pauses: 150 ms at b1, 400 ms at b2, in aligner
+  units (8b -> 1d items 1 and 3).
+- Calibration set (8b "calibration re-run for each renderer"): the 20 1d calibration sentences
+  (`l3/gate0_fresh_sentences.json` "calibration"), 1d item 2 protocol (split after word 5;
+  inserted 100, 150, 250, 400, 700 ms; no duration edits; rate 1), bootstrap
+  `default_rng(20261226)`. Inserted silence for a target = target - that renderer's calibrated
+  aligner bias at that length (linear interpolation, constant beyond the ends), floor 50 ms
+  (1d item 3).
+- Development set: the 20 calibration sentences and the 30 L3 test sentences (already scored
+  in Lite; not part of any Full test). All renderer tuning below uses only these, is logged in
+  `phase5_voice/f1/dev_log.md`, and stops when the renderer code and settings are committed
+  ("frozen"). The gate set is rendered once, from the frozen commit (hash recorded in the
+  results). Any change after the first gate-set render is a listed deviation and the gate is
+  reported as failed for that renderer unless the owner decides otherwise.
+
+Caps enforced in code, with unit tests (`phase5_voice/f1/test_f1.py`), before any render:
+- Pitch: total requested F0 change on any frame within +/-3 st (focus plus any utterance-level
+  shift, summed then clipped; 1c cap). 8b plans carry no emotion shift, so the focus gets at
+  most +3 st.
+- Pauses: plan targets exactly 150 ms (b1) and 400 ms (b2) aligner units; inserted silence from
+  the renderer's own F1 calibration with the 50 ms floor; exact digital zeros.
+- Duration factors per word within [0.6, 1.6] (rate 0.8..1.25 times focus lengthening <= 1.3).
+- Energy: R-a N-curve offset on the focus word within [0, 2.0] (L0 demo: +1.0 -> +1.6 dB).
+
+R-a (Kokoro-82M, voice `af_heart`, in-model only, no WORLD/PSOLA anywhere):
+- Unmarked render: whole sentence, one pass, predicted durations, no edits.
+- Marked render: one chunk per phrase, joined with exact silence (inserted as above). Per word,
+  frames = the word's frames in the unmarked prediction x (1/phrase rate) x (focus factor if
+  focus), split over its phonemes in proportion to the chunk's own prediction (`frames_alloc`);
+  gap tokens inside a chunk scaled by 1/rate. Focus: F0 curve x 2^(st/12) over the focus word's
+  frames (2-frame linear ramps), N offset on the same frames, duration factor. Starting values
+  st = +3.0, N offset +1.0, focus duration factor 1.2; tunable on the development set within
+  the caps.
+- Chunk edges: leading/trailing 10 ms frames <= in-span speech median - T dB trimmed, then
+  F ms linear fades. Start T = 30 dB, F = 10 ms (1d item 3); tunable on the calibration set
+  within T in [15, 40] dB, F in [2, 10] ms, applied identically in calibration and gate renders.
+- E_dur (8b, 1d iii): word target = unmarked MMS_FA duration x factor; observed = marked
+  MMS_FA duration; median |obs - target| / target over all gate words; null = the same with the
+  unmarked render as observed.
+
+R-b (Qwen3-TTS-12Hz-1.7B-CustomVoice, speaker `ryan`, bf16):
+- Unmarked render: whole sentence, `instruct=None`, seed 20261227 + sentence index.
+- Marked render: one generation per phrase with seed 20261228 + 10 x sentence index + phrase
+  index; the focus word written in capitals in its phrase text; instruct = pace sentence for
+  the phrase rate + (in the focus phrase) an emphasis sentence naming the word. Starting
+  wording: 0.8 "Speak slowly.", 1.0 "Speak at a natural, steady pace.", 1.25 "Speak quickly.";
+  emphasis "Put strong stress on the word '<word>'." Wording tunable on the development set.
+  Chunk edges and silence as R-a (same T, F tuned separately on R-b's calibration renders).
+- Phrase rate (8b): syllables (CMUdict via `l2/textfeat.syl`) / (MMS_FA end of the phrase's
+  last word - start of its first word); observed = marked / unmarked phrase rate; criterion
+  median over the 60 phrases of |observed / planned - 1| <= 0.20.
+
+Common measurement (both renderers, voice-eval venv): MMS_FA word spans as `l3/evaluate.py`;
+prominence = section 4 metric exactly as implemented in `l3/evaluate.py` (dur per phone,
+pYIN max F0 65-500 Hz, mean RMS dB, within-utterance z, ties -> lowest index); emphasis rate =
+share of the 20 marked renders whose focus word has the highest prominence, Wilson 95% lower
+bound (z = 1.96); unmarked rate reported, not gating. Pauses as 1d item 4 (i)-(ii) on the 40
+gate pauses: (i) median |1b silent run - inserted| / inserted; (ii) mean (MMS_FA gap - target)
+with sentence-bootstrap 95% CI (2,000, `default_rng(20261225)`). Quality: UTMOS22 strong
+(SpeechMOS v1.2.0, 16 kHz), mean marked - mean unmarked over the 20 sentences >= -0.30.
+Reported, not gating: Whisper large-v3 WER (Phase 0 normaliser), measured focus F0 rise, RTF.
+Pass, choice and stop rule: 8b unchanged.
