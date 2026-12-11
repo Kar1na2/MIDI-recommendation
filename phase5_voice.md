@@ -1136,3 +1136,39 @@ Needs owner: nothing new for F1. Open ASKs still block F2's hypothesis tests: se
 4 claim/HV1/HV2; A-spb as one or two Holm tests.
 Next: F2 per 8c on R-a (60-sentence Full test set, song cue registration before its outcome data).
 Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/7b0e6e37-749b-5148-abb2-4eac3d57ed7c/scratchpad/verify/
+
+### F2 - done (null: no Holm test supported; stopping rule fires) - 2026-12-11 17:41 KST
+Did: D10. Registered prereg 8f (owner-approved 17:06 KST: section 8 replaces the section 4 Full
+claim and HV1/HV2; A-spb = one Holm test on focus) and 8g (F2 implementation) before any F2
+sentence, render or score. Separate agents wrote 60 test sentences (U 36, M 24 = 8 triples) and
+B's style prompts (L3 template). Rendered on R-a (frozen F1 code): A (unmarked), R+song (planner
+v2 = 4b planner: 5f breaks, EARS emotion layer, song syllables-per-beat pacing, 4c focus in set U,
+given focus in set M), R+spb, R+shuffled; on Qwen3: B and B-unmarked. Measured per section 4;
+four Holm tests per 8c/8f. Verifier subagent recomputed every number from the measure files
+without the stats code: VERIFY PASS, no mismatch.
+Numbers (`phase5_voice/f2/results.json`; measures in `<voice_data>/f2/measures_*.json`):
+- H1 focus, set U: R+song 4/36 vs B 4/36, Holm p 1.0. H1 arousal: 37/56 vs 48/56 (-19.6 pp), p 1.0.
+- H2 focus, all 60: R+song 16 vs R+shuffled 6 (+16.7 pp), one-sided p 0.0154, Holm p 0.062: not supported.
+- A-spb focus: 16 vs 16, no discordant pairs, p 1.0. R+spb audio is byte-identical to R+song (60/60):
+  8c's "full song signal" = syllables per beat, because F1 registered no other song cue (stated in 8g before data).
+- Secondary: set M focus R+song 12/24 vs B 2/24 (p 0.003 unadjusted); set U planned focus = intended
+  word in 4/36 (4c model); A 6/36 set U; valence direction R+song 24/47, B 28/47.
+- Guardrails R+song vs A: WER +0.0 points, UTMOS 4.47 vs 4.49 (-0.02): pass. B UTMOS 3.74.
+- Plan-following R+song (not gating): E_dur 0.073 (null 0.141); 14 pauses, silence error 0.113,
+  aligner bias +16.4 ms [-12.5, 44.8]. F0 cap clipped 872/10,604 frames; 3 duration factors clipped; 0 peak-limited.
+Gate: no hypothesis supported (0 of 4); guardrails pass. Stopping rule (8c): A-spb not supported ->
+the write-up reports the null; the product is R-a + emotion layer + emphasis on a given word.
+My read: the renderer can put emphasis where it is told (set M 12/24 vs B 2/24), but nothing
+chooses the right word in set U (planner 4/36, about chance 2.8/36), and B moves arousal more
+(48 vs 37 of 56). H2's lead comes from set M, where shuffling moves a GIVEN focus away; it tests
+the renderer, not songs. No song-derived intention cue was tested, because none exists: word-level
+song timing failed Gate 1 and song breaks failed Gate 2. This does NOT show songs carry no intention
+signal; it shows this pipeline has none to offer.
+Integrity: protected set (19,204 files, phase 3/4 scopes in CLAUDE.md) sha256 aggregate 1926b4a4...
+before and after; no Task K or phase 3/4 output read; f1 tests 8/8 OK; no audio tracked.
+Files changed: prereg.md (8f, 8g, Deviations), DECISIONS.md (D10), STATUS.md, phase5_voice/f2/
+(plan.py, render_ra.py, render_b.py, evaluate.py, test_sentences.json, b_style_prompts.json,
+plans.json, results.json). Audio only under audio/voice/f2/.
+Needs owner: whether to register a NEW song-derived intention cue (would be a new hypothesis, ASK)
+or accept the null and build the product on R-a + emotion layer.
+Next: F3/F4 per owner decision; HV1/HV2 are withdrawn, so F3's Task K step needs re-scoping.
