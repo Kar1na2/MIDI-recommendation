@@ -204,3 +204,34 @@ Prompt (coordinator, verbatim):
 > Check item 3: every post-outcome change to registered prereg text, gate/analysis definitions or rendering parameters is listed as a deviation with correct timing. Walk `git log -p` of prereg.md, phase5_voice.md and the render/eval code yourself; don't rely on earlier lists. Verify D7's claims (50 ms vs 150 ms pauses, 31 pauses each in D/D0, timings, b-f, units table marked post-outcome). Confirm D7 changed records only (diff cec19fd..7ed80ad), and items 1 and 4 still pass. Judge materiality honestly: minor wording nits don't fail the item; an undisclosed change that affects scored outputs does.
 >
 > Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Separate verifier subagent. Report AUDIT PASS/FAIL for item 3 (and overall L3 audit status) in standard format (### Lite item-3 recheck 2 - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If FAIL, list exactly what's missing; don't fix it.
+
+## D9 - 2026-12-11 11:19 KST
+Decision: start Voice Full phase F1, the renderer gate (prereg section 8b) on candidates R-a
+(Kokoro in-model controls) and R-b (Qwen3-TTS-1.7B-CustomVoice driven by cues).
+Why: AUDIT L3 passed at 5398d51 (D8). Lite's D vs D0 was uninformative because its renderer
+could not express emphasis and its WORLD edits cost MOS; no Full hypothesis may be tested
+before a renderer passes 8b.
+Ckpt: `ckpt/D9` on voice/mvp = 5398d51 (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K: done 724/728 per STATUS (not read, not touched by this thread).
+Undo: "rewind D9".
+Prompt (coordinator, verbatim):
+> Decision D9: start Voice Full phase F1, i.e. the renderer gate (prereg section 8 / gate 8b). The L3 audit passed at 5398d51 (D8).
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md, phase5_voice.md (MVP plan, the Full plan pre-registered in D1, the L3 audit entries D2-D8), and phase5_voice/prereg.md (esp. section 8 and Deviations). Python path from CLAUDE.md; data paths only from paths.toml.
+>
+> First: verify HEAD is 5398d51, tree clean (else stop), `git tag ckpt/D9`, append D9 entry to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D9, undo "rewind D9").
+>
+> Goal and two-layer framing: Lite's D vs D0 was uninformative because the renderer couldn't express emphasis (local INTENTION layer) and its WORLD pitch edits cost MOS (MOS 3.96 vs plain Kokoro 4.50). F1 must produce a renderer that can express both layers (global EMOTION: rate, pause, F0 range, energy; local INTENTION: word emphasis, pauses, lengthening) before any song hypothesis is tested. Candidates as registered: R-a Kokoro native controls (verify they exist and work first), R-b Qwen3-TTS-1.7B driven by cues. Stock voices only, no cloning.
+>
+> Coordinator decisions binding on F1:
+> - Gate 4 (Lite) FAIL does not block F1: F1 replaces that renderer, and gate 8b must pass before any Full hypothesis test.
+> - Lite breached the registered focus cap (focus +2 st on top of emotion up to +3 st, giving up to +5 st in 15/30 plans) and used 50 ms instead of 150 ms pauses. Before ANY F1 render, either enforce the registered ±3 st cap and 150 ms pauses in code with tests, or pre-register a different cap/pause in prereg.md (committed before rendering). No silent post-hoc parameter changes; any change after seeing renderer outputs is a listed deviation.
+> - Two owner questions are open (whether section 8 replaces the section 4 claim/HV1/HV2; whether the syllables-per-beat ablation is 1 or 2 Holm tests). They do not block the renderer gate. Do not run any Full hypothesis test or touch Task K song outputs beyond what gate 8b registers. If you reach a point that needs those answers, stop and report.
+> - Task K no-peeking stays in force. Voice GPU jobs must fit beside anything else running. Any single GPU step >12 h, any download >20 GB, or any license/login: stop and ask.
+>
+> Done criteria: gate 8b evaluated exactly as registered (thresholds unchanged), with numbers and source paths; pass or fail reported honestly. If both R-a and R-b fail, stop and report options. Use subagents for parallel work (e.g. R-a vs R-b) and a separate verifier subagent that recomputes key numbers before reporting.
+>
+> Hard rules: commit locally on voice/mvp only, no push/PR, no audio/stems/lyrics/weights/generated speech in git (audio under audio/voice/), phase 3/4 outputs read-only (hash before/after), no silent fallbacks, never lower thresholds. Stop conditions: test fails after 3 fix attempts, protected hash changes, needed model/data unavailable, gate fails.
+>
+> Report (final message, also appended to phase5_voice.md and committed): ### F1 - done|partial|blocked - date; Did / Numbers (with source paths) / Gate: pass|fail with values / Files changed / Needs owner / Next. Update phase5_voice/STATUS.md in the owner's format at phase start and end.
