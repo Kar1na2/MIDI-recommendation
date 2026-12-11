@@ -1049,7 +1049,7 @@ phase5_voice.md (this entry).
 Needs owner: nothing new (D4's three open ASKs remain).
 Next: separate session re-checks audit item 3 only.
 
-### Lite item-3 recheck 2 - done - 2026-12-11 11:31 KST
+### Lite item-3 recheck 2 - done - 2026-12-11 11:17 KST
 **AUDIT PASS** (item 3). D8: thread "Lite item-3 recheck 2", ckpt/D8 = 7ed80ad. Fresh session
 (did none of D2-D7); read-only apart from this entry and DECISIONS.md D8. Task K not read.
 With item 3 passing, AUDIT L3 passes: D4 found every other item passing (1, 2 with its disclosed
