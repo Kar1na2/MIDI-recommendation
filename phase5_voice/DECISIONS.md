@@ -235,3 +235,30 @@ Prompt (coordinator, verbatim):
 > Hard rules: commit locally on voice/mvp only, no push/PR, no audio/stems/lyrics/weights/generated speech in git (audio under audio/voice/), phase 3/4 outputs read-only (hash before/after), no silent fallbacks, never lower thresholds. Stop conditions: test fails after 3 fix attempts, protected hash changes, needed model/data unavailable, gate fails.
 >
 > Report (final message, also appended to phase5_voice.md and committed): ### F1 - done|partial|blocked - date; Did / Numbers (with source paths) / Gate: pass|fail with values / Files changed / Needs owner / Next. Update phase5_voice/STATUS.md in the owner's format at phase start and end.
+
+## D10 - 2026-12-11 17:08 KST
+Decision: owner-approved prereg changes (a) section 8 replaces the section 4 Full claim (D > A,
+D > B) and HV1/HV2, which are withdrawn; (b) the A-spb ablation uses focus as its single primary
+measure (one Holm test), arousal secondary with no confirmatory claim. Then run Voice Full F2 as
+registered in 8c on renderer R-a.
+Why: owner message 2026-12-11 17:06 KST ("Follow through on your recommendations") approves the
+coordinator's two recommendations; section 4/HV1/HV2 were written for a renderer that could not
+express emphasis. F1 passed gate 8b on R-a (eca6cbb), so 8c's tests may run.
+Ckpt: `ckpt/D10` on voice/mvp = eca6cbb (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K: done 724/728 per STATUS; not read by this thread beyond what F2's registration allows.
+Undo: "rewind D10".
+Prompt (coordinator, verbatim):
+> Decision D10 (owner ASK approved: the attached message, "Follow through on your recommendations", approves the coordinator's two recommendations below). Then run Voice Full phase F2.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp, HEAD should be eca6cbb (F1 done, gate 8b PASS on R-a). Read CLAUDE.md, phase5_voice.md (MVP plan, D1 Full plan, F1 entry), phase5_voice/prereg.md (sections 4, 8, 8c-8e, Deviations), and phase5_voice/f1/dev_log.md. Python path from CLAUDE.md; data paths only from paths.toml.
+>
+> Step 1, before ANY F2 outcome data is looked at: verify HEAD/clean tree (else stop), `git tag ckpt/D10`, append D10 to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D10, undo "rewind D10"). Commit to prereg.md, as owner-approved changes listed in Deviations with the owner's message time (2026-12-11 17:06 KST) and stated to be before any Full outcome data:
+>  (a) Section 8 replaces the section 4 Full claim (D > A, D > B) and HV1/HV2; those are withdrawn, because they were written for a renderer that could not express emphasis.
+>  (b) The syllables-per-beat-only ablation (A-spb) uses focus as its single primary measure and is one Holm test; arousal is reported as secondary, with no confirmatory claim.
+>
+> Step 2: run F2 exactly as registered in 8c on renderer R-a: B+song vs B, B+song vs shuffled cues, and the A-spb ablation, with the F2 null stopping rule. Two-layer framing: the question is whether song-derived INTENTION cues (emphasis, pause, lengthening placement beyond meter) add anything beyond syllables per beat, with the EMOTION layer held fixed. Respect prereg 8d (±3 st cap, 150/400 ms pauses) and 8e. Data: Full uses Task K songs (724 of 728 done). Task K's confirmation-set and no-peeking rules stay in force; read only what F2's registration allows. If the stopping rule says null, report the null plainly; don't search for a pass.
+>
+> Constraints: no threshold or gate changes beyond (a) and (b); any other post-outcome change is a listed deviation. No push or PR. Nothing from audio, stems, lyrics, weights or speech goes into git. Phase 3/4 outputs are read-only (hash before and after). Stock voices only. Stop and ask before any GPU step over 12 h, any download over 20 GB, or any license or login. Stop conditions: a test still fails after 3 fixes, a protected hash changes, data is missing, or a gate fails.
+>
+> Use subagents for parallel parts and a separate verifier subagent that recomputes key numbers before you report. Update STATUS.md at phase start and end. Final report (also append it to phase5_voice.md and commit): ### F2 - done|partial|blocked - date; Did / Numbers with source paths / Gate: pass|fail with values / Files changed / Needs owner / Next.

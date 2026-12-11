@@ -852,6 +852,13 @@ D4 named; no exhaustive diff of this file's history against this list has been d
     | D / D0 planner constants 150 / 400 ms | `l3/plan_d.py:19`, `l3/render_d.py:17` | Aligner units (code comment only); inserted 50.0 ms for 150; 400 never occurs in the plans | All 31 D and 31 D0 pauses, 50 ms (item a) |
     | 1d calibration (the mapping) | `l3/calibration.json`, `l3/renderer.py:160-171` | Aligner bias 100.9 ms at 150, 99.3 ms at 400; silence-measure bias 36.5 / 36.0 ms | inserted = target - bias, floor 50 ms |
 
+- 2026-12-11 17:06 KST, OWNER-APPROVED (D10; owner message "Follow through on your
+  recommendations", approving the coordinator's two recommendations), committed before any Full
+  outcome data exists (no F2 sentence, render or score; F1 produced renderer-gate data only):
+  section 8f (a) withdraws the section 4 Full claim (D > A, D > B) and HV1/HV2, replaced by
+  section 8; (b) makes A-spb one Holm test on focus accuracy, arousal secondary with no
+  confirmatory claim. This changes registered hypotheses, with the owner's approval.
+
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its
   0/1 scores over that utterance's annotation records. All 3,626 utterances.
@@ -1063,3 +1070,17 @@ are those in `phase5_voice/f1/settings.json` at the freeze commit named in the g
   end + m], m in [0, 200] ms (dev value 100), because Qwen3 adds seconds of noise around short
   chunks; same comma rule as R-a (4); cue wording may change on the development set.
 - Both: chunk-edge trim and fade within the 8d ranges; calibration re-run whenever they change.
+
+### 8f. Owner-approved changes to the Full claims (D10; owner message 2026-12-11 17:06 KST; committed before any Full outcome data: no F2 sentence, render or score exists)
+Listed under Deviations as owner-approved. Registered text above is not edited in place.
+- (a) Section 8 replaces the section 4 Full claim (D > A and D > B on set-U focus, Holm over
+  two) and HV1/HV2 (sections 2 and 6 item 3). Those are WITHDRAWN for Full: they were written for
+  a renderer that could not express emphasis. Section 4 metric definitions (focus prominence,
+  emotion direction, WER, predicted MOS) and the section 4 guardrails as quoted in 8c still apply
+  where 8c refers to them. Section 6 membership and no-peeking rules still apply to Task K songs.
+- (b) The ablation A-spb (8c: "R+song > R+spb on focus accuracy or arousal direction") uses
+  focus accuracy (all 60 sentences, as H2) as its single primary measure and is ONE test in the
+  Holm family. The Holm family is therefore four tests: H1 focus (set U, 36), H1 arousal,
+  H2 focus (60), A-spb focus (60); alpha 0.05, exact one-sided McNemar, each supports its claim
+  only if Holm-significant AND the difference is >= +10 percentage points (8c). A-spb on arousal
+  direction is reported as secondary (same test, unadjusted p shown), with no confirmatory claim.
