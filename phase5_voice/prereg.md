@@ -750,6 +750,107 @@ D4 named; no exhaustive diff of this file's history against this list has been d
     `0012910` 22:31. The commit times are the registration times; the order relative to
     outcome data is as stated in the D3 entries above (4c's modelling output is `1ba883d`
     22:32, after its registration commit, although its heading time reads later).
+- D7 (2026-12-11 KST) additions found by the D6 re-check (`cec19fd`). Written after all Lite
+  outcome data existed; they record, they change no gate, threshold, code, render or number.
+  Commit times are KST from `git log`; file times are KST mtimes. Registered text is not edited
+  in place. This list is still NOT claimed complete: D7 checked only items a-f and the units
+  table below.
+  - a. MATERIAL. D and D0 pause lengths changed after outcome data; every scored D/D0 metric
+    comes from the changed renders. Registered: 4b sets D/D0 pauses to "150 ms at a non-final
+    break, 400 ms at a sentence end (section 1 targets; ...)" and 1c joins chunks "with exact
+    digital silence of the planned length". The plans (`phase5_voice/l3/plans.json`,
+    constants `l3/plan_d.py:19`) hold 31 internal pauses for D and 31 for D0, all 150 ms, in
+    29 of 30 sentences; no plan has an internal sentence end, so no 400 ms pause occurs (the
+    last chunk's pause is 0). The first D/D0 renders (`e082f6e` 22:33:29) inserted 150 ms as
+    planned. Then, after 1d was registered (`e37f8bb` 23:06:10), the calibration committed
+    (`7fe49aa` 23:08:18), the fresh Gate 0 FAILED (`73fa18b` 23:10:23) and the owner decided
+    to score with Gate 0 FAIL (`8e6d5c1` 23:16:50), `l3/render_d.py` was changed to insert
+    `inserted_for(150)` = 50.0 ms instead (150 - calibrated aligner bias 100.9 ms = 49.1 ms,
+    raised to the 1d floor of 50 ms; `l3/renderer.py:160-171`, `l3/calibration.json`
+    lengths "150"), and all 30 D and 30 D0 sentences were re-rendered: D wavs 23:17:14-23:17:35,
+    D0 wavs 23:17:36-23:17:54 (`<voice_audio>/l3/{D,D0}/`), `<voice_data>/l3/render_D.json`
+    23:17:35 and `render_D0.json` 23:17:54; `<voice_data>/l3/measures_D.json` /
+    `measures_D0.json` (spans, prominence parts, SER, MOS, WER) 23:19:14 / 23:19:43. So all
+    31 D and all 31 D0 pauses were rendered as 50 ms of digital silence, one third of the
+    registered 150 ms. The code change was committed only together with the results
+    (`9b067c2` 23:20:03). Before D7 its only mention was "(inserted 50 ms after 1d
+    calibration)" in the L3 verifier note in 1d (`fb0bda9` 23:22:36); the D3 1d entry above
+    describes only the changed pause criterion, not this render change.
+    Basis claimed in the code: 1d item 3 maps targets "in aligner units" to bias-compensated
+    silence, and `render_d.py:17` treats the planner's 150/400 ms as aligner units (section 1
+    measures a pause as an aligner gap). But 1d was written after D/D0 were first rendered and
+    after Gate 0 run 3 failed, and the units table 1d item 1 requires did not exist when the
+    choice was made (D7 table below). Whatever the reading of 1d, this was a post-outcome
+    change to the registered 4b render.
+    Effect: every scored D and D0 number in `phase5_voice/l3/results.json` (focus accuracy,
+    emotion direction, predicted MOS, WER, guardrails, the D vs D0 songs test, Gate 4) comes
+    from the 50 ms renders. The 150 ms renders were overwritten and no score of them was
+    committed (whether Gate 4 was run on them before 23:06 is not recorded, as D3 says). The
+    change is identical for D and D0 (same plans, same mapping), so it does not bias the D vs
+    D0 songs test. It does change D vs A and D vs B (D's pauses were 50 ms of silence instead
+    of 150 ms; A and B get no inserted pauses), and the Gate 0 comparison: D/D0 Gate 4 compares
+    with the 1d fresh Gate 0 (same mapping, 150 -> 50.0 and 400 -> 300.7 ms;
+    `l3/gate0_fresh.py:16,47`), not with L0 or Gate 0 runs 1-3, which used 150 / 400 ms without
+    bias compensation (L0 as Kokoro gap-token durations, 1c runs 1-3 as inserted silence). Lite numbers stand as computed; nothing is re-rendered. Gate 4 on these renders: D
+    FAIL, D0 FAIL (`results.json` gate4: silence error vs inserted 0.60 / 0.40; aligner bias
+    +26.9 ms [13.4, 41.2] / +3.8 ms [-7.9, 17.1]).
+  - b. Gate 4 code landed in the results commit. `4888376` (22:35:44, "written before results
+    are computed") held a `gate4()` scoring E_dur, E_pause and E_pause_sil against the planned
+    targets (section 1 / 1c definition), with no pass rule. `9b067c2` (23:20:03) rewrote it to
+    the 1d definition (median |1b silent run - inserted| / inserted; mean aligner bias with
+    sentence-bootstrap 95% CI, 2,000, `default_rng(20261220)`; E_dur; pass flag; old 1c numbers
+    kept) and added the Gate 0 FAIL record to the results, in the same commit as
+    `results.json`. The 1d definition itself was registered earlier (`e37f8bb` 23:06:10), but
+    the commit order does not prove the Gate 4 code preceded the Gate 4 results (same situation
+    as the 1c implementation details in the D3 entries).
+  - c. Owner note added to registered 1d. `8e6d5c1` (23:16:50) appended the bullet "Owner
+    decision 2026-12-10 23:16 KST: score L3 with Gate 0 marked FAIL; no further redefinition
+    ..." to 1d, after the fresh Gate 0 FAIL (`73fa18b` 23:10:23) and before the L3 results
+    (`9b067c2` 23:20:03). It changes no gate, threshold or rule: it closes the definition and
+    records the decision to score. Its "-0.66 predicted MOS" is corrected in the D3 entries
+    above.
+  - d. 1b timing against the L0 Gate 0 PASS. At L0, Gate 0 PASSED for Kokoro (results
+    `9260180` 2026-12-10 00:30:33, verified `88d4ec9` 00:34:59; the latter also added the
+    section 4 note that 4 of 5 aligner-measured 150 ms gaps were within 4 dB of speech level).
+    1b was registered in `d26f69c` (17:17:56), about 16 h 47 min after that PASS and after the
+    verifier's level finding, at the owner's request (owner message 16:17); it was computed in
+    `601ea80` (17:19:11): FAIL, E_pause_sil 0.629 (`phase5_voice/phase0/gate0_silence.json`).
+    The same commit `d26f69c` made E_pause_sil <= 0.20 a hard Gate 4 requirement (section 4
+    "Owner go-ahead" line). So 1b re-tested a gate that had already passed, after evidence that
+    the re-test could fail; it TIGHTENS Gate 0 and Gate 4 (adds a criterion, lowers none) and
+    turned the L0 Gate 0 PASS into a FAIL.
+  - e. Clarification added to registered 5e. `8cb9a25` (19:58:41) appended "Clarification
+    (2026-12-10, before L2, after the L1 verifier flagged it): a line with no countable
+    syllables (n_syll = 0 ...) has syllables per beat missing, not 0 (31 lines)" to 5e, 20 min
+    after 5e was registered (`8046ecd` 19:38:22), after the L1 report flagged the 31 lines
+    (`b0e657a` 19:58:32; phase5_voice.md L1 done entry), before any L2 output (`c72e358`
+    20:28:21). Recount: 31 of 6,135 lines have syllables per beat = 0 in
+    `<voice_data>/l1/lines/*.json` (118 files). It extends the missing-vs-zero rule; no gate or
+    threshold changed.
+  - f. Dates. Two registered notes carry "2026-12-09": section 3 "Dataset fixed 2026-12-09"
+    (added in `9260180`, 2026-12-10 00:30:33 KST) and section 4 "Also reported, not gating
+    (added 2026-12-09 after the L0 verifier ...)" (added in `88d4ec9`, 2026-12-10 00:34:59
+    KST). The commits' author dates are US Pacific (-0800, still 12-09 there); this file dates
+    in KST, so read both as 2026-12-10 KST. The same applies to the first two entries of this
+    list ("2026-12-09, before any data was downloaded" and "2026-12-09: section 4 non-gating
+    ...") and to the header line "Parts 2-7 committed 2026-12-09" (`b9a5b91`, 2026-12-10
+    00:09:50 KST). Part 1 "2026-12-09 (f52b4df)" is correct (2026-12-09 23:52:57 KST). Not
+    edited in place. Order relative to outcome data is unchanged: the section 3 paragraph is in
+    the commit that holds the L0 Gate 0 results but concerns no Gate 0 quantity and, per the first
+    entry of this list, precedes any LibriTTS download (not checked by D7); the section 4 note follows the L0 Gate 0 results and changes no gate.
+  - Units table required by 1d item 1. WRITTEN POST-OUTCOME BY D7 (2026-12-11), NOT
+    REGISTERED: it records the units the code actually used in Lite, read from the files named;
+    it was not fixed before any render or score.
+
+    | Pause target source | Code / file | Unit as measured | Use in Lite renders |
+    |---|---|---|---|
+    | L1 song lines: `pause_before_b`, `pause_after_b` | `l1/line_features.py:50-56,77-78` | Aligner: gap between aligned line edges (first/last word kept under 5c, else WhisperX line window), in beats at 8th resolution | None: song pause model has no signal (OOF R2 < 0, 4b) |
+    | LibriTTS Gate 2 / 5f break labels | `l2/gate2_libritts.py:21,56-74`, `l2/libritts_break_model.py:2,29` | Real silence: 1b longest silent run (20 ms frames, 10 ms hop, <= speech median - 20 dB) between MMS_FA word midpoints, pause if >= 150 ms | Break positions only (5f); no length used |
+    | EARS 3b `pause_rate`, `pause_ms` | `l2/ears_layer.py:6-7,41-59` | Real silence: same 1b rule, >= 150 ms | None: pause rate not rendered in Lite (4b) |
+    | Section 1 Gate 0 targets 150 / 400 ms (L0, 1c runs 1-3) | prereg section 1; `phase0/gate0.py`; `l3/gate0_1c.py:36-39` | Aligner: section 1 defines pause = start(word k+1) - end(word k) by MMS_FA; 1c runs inserted 150 / 400 ms of silence as is | Gate 0 only |
+    | 1d fresh Gate 0 targets 150 / 400 ms | `l3/gate0_fresh.py:16,47` | Aligner units (1d item 4); inserted 50.0 / 300.7 ms via `inserted_for` | Gate 0 only |
+    | D / D0 planner constants 150 / 400 ms | `l3/plan_d.py:19`, `l3/render_d.py:17` | Aligner units (code comment only); inserted 50.0 ms for 150; 400 never occurs in the plans | All 31 D and 31 D0 pauses, 50 ms (item a) |
+    | 1d calibration (the mapping) | `l3/calibration.json`, `l3/renderer.py:160-171` | Aligner bias 100.9 ms at 150, 99.3 ms at 400; silence-measure bias 36.5 / 36.0 ms | inserted = target - bias, floor 50 ms |
 
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its

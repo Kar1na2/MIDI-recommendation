@@ -158,3 +158,28 @@ Prompt (coordinator, verbatim):
 > Check item 3 against the checklist: every change to registered prereg text or gate/analysis definitions after outcome data was seen is listed as a deviation, with timing relative to outcome data. Walk `git log -p` of prereg.md and phase5_voice.md yourself; don't rely on D4's list. Recount the focus pitch cap breach from phase5_voice/l3/plans.json (D5: 15/30 D and D0, max +5.0 st). Confirm D5 changed only records (diff 5e69a4a..512539c). Also confirm items 1 and 4 still pass (no regressions).
 >
 > Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Use a separate verifier subagent. Report AUDIT PASS/FAIL for item 3 in standard format (### Lite item-3 recheck - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. If FAIL, list exactly what's missing; don't fix it.
+
+## D7 - 2026-12-11 11:04 KST
+Decision: fix the item-3 gaps found by the D6 recheck (cec19fd, AUDIT FAIL): add deviations
+a (D/D0 pause re-render, material) and b-f (minor) to prereg.md Deviations, plus the 1d item 1
+units table, marked as written post-outcome by D7. Records only: no code, render or number change.
+Why: AUDIT L3 is still failing on item 3, and no F-phase thread may start until it passes. A fresh
+session (did none of D2-D6) writes the fix; a separate session re-checks it.
+Ckpt: `ckpt/D7` on voice/mvp = cec19fd (created by this thread as its first action). Tracked
+tree clean at dispatch (182 pre-existing untracked files outside phase5_voice/, none created here).
+Task K: not read, not touched.
+Undo: "rewind D7".
+Prompt (coordinator, verbatim):
+> Decision D7: fix the item-3 gaps found by the D6 recheck (commit cec19fd, AUDIT FAIL). You are a fresh session; you did none of D2-D6. Records only, no code, no re-renders, no number changes.
+>
+> Repo: /mnt/d/code files/personal/MIDI-recommendation (WSL), branch voice/mvp. Read CLAUDE.md and phase5_voice.md (D4, D5, D6 "Lite item-3 recheck" entries). Python path from CLAUDE.md; data paths from paths.toml.
+>
+> First: verify HEAD is cec19fd, tree clean (else stop), `git tag ckpt/D7`, append D7 entry to phase5_voice/DECISIONS.md (id, time KST, decision, why, this prompt, ckpt/D7, undo "rewind D7").
+>
+> Add to prereg.md Deviations, verifying each from git/files yourself:
+> a (material). Prereg 4b registers 150 ms pauses for D and D0; after 1d, render_d.py inserted 50 ms silence instead; all 31 pauses in D and D0 re-rendered ~23:17 KST, after the fresh Gate 0 FAIL and the owner's decision; code committed with results (9b067c2). State plainly that every scored D/D0 metric comes from these renders, that it applies equally to D and D0 (no D vs D0 bias) but changes D vs A/B and the Gate 0 comparison, and that it was a post-outcome change.
+> b-f (minor). Gate 4 code landed in the results commit; the 8e6d5c1 owner note; 1b timing vs the L0 Gate 0 pass; the 8cb9a25 clarification to 5e; convert the two US-format dates to the file's convention.
+> Units table required by 1d item 1: create it from the code/files as they were used, and mark it clearly as written post-outcome by D7 (not registered).
+> Don't edit registered text in place; use notes/Deviations entries.
+>
+> Hard rules: no gate/threshold/code changes, no pushing, don't touch taskk worktree or Task K results, phase 3/4 read-only. Separate verifier subagent before reporting. Report in standard format (### D7 deviations - done|blocked - date; Did / Numbers with source paths / Gate / Files changed / Needs owner / Next), append to phase5_voice.md, commit locally. Don't re-audit; a separate session re-checks item 3.

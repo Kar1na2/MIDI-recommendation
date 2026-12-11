@@ -1015,3 +1015,36 @@ Needs owner: nothing new (D4's three open ASKs remain).
 Next: a fix thread adds 3a-3f to Deviations (and the 1d units table as a report note); then a
 separate re-check of item 3. Not fixed here.
 Verifier scratch: /tmp/claude-1000/-mnt-d-code-files-personal/72811722-2d17-5aac-b420-e58415f14d8f/scratchpad/verify/
+
+### D7 deviations - done - 2026-12-11 11:11 KST
+D7: thread "D7 deviations", ckpt/D7 = cec19fd. Fresh session (did none of D2-D6). Records only:
+no code, render, gate, threshold or number changed. Task K not read.
+
+Did: verified D6's items a-f from git and files myself, then added a "D7" block to prereg.md
+Deviations (insertions only; no registered text edited) with items a-f and the 1d item 1 units
+table, marked "WRITTEN POST-OUTCOME BY D7, NOT REGISTERED". A separate verifier subagent
+re-checked every claim: all MATCH; its two wording fixes (L0 used Kokoro gap-token durations,
+not inserted silence; mark the cut 4b quote) and one unverifiable sub-claim (section 3 before
+any LibriTTS download, now attributed to the existing entry) were applied.
+
+Numbers
+- a. D/D0 plans: 31 internal pauses each, all 150 ms, 29/30 sentences, none at 400
+  (`phase5_voice/l3/plans.json`). Rendered as `inserted_for(150)` = 50.0 ms (bias 100.9 ms,
+  floor 50; `l3/calibration.json`, `l3/renderer.py:160-171`). Re-render 23:17:14-23:17:54 KST
+  (wav and `<voice_data>/l3/render_{D,D0}.json` mtimes), after e37f8bb 23:06, 73fa18b 23:10,
+  8e6d5c1 23:16; code committed with results 9b067c2 23:20. All scored D/D0 metrics use these
+  renders; equal for D and D0; changes D vs A/B and the Gate 0 comparison; post-outcome.
+- b. gate4() rewritten to 1d in 9b067c2 (results commit); 4888376 22:35 had the 1c version.
+- c. 8e6d5c1 23:16:50 owner note in 1d; no gate change.
+- d. 1b registered d26f69c 17:17:56, 16 h 47 min after the L0 Gate 0 PASS (9260180 00:30:33);
+  FAIL 0.629 (601ea80, `phase0/gate0_silence.json`); tightens Gates 0 and 4.
+- e. 8cb9a25 19:58:41 clarifies 5e; 31/6,135 lines syll/beat = 0 (`<voice_data>/l1/lines/`);
+  before L2 output c72e358 20:28.
+- f. "2026-12-09" in sections 3 and 4 (and header line 4, first two Deviations entries) are
+  2026-12-10 KST (commits 00:09-00:34 KST, author offset -0800).
+
+Gate: none run (records). AUDIT L3 item 3 awaits a separate re-check.
+Files changed: phase5_voice/prereg.md (Deviations only), phase5_voice/DECISIONS.md (D7),
+phase5_voice.md (this entry).
+Needs owner: nothing new (D4's three open ASKs remain).
+Next: separate session re-checks audit item 3 only.
