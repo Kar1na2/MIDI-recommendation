@@ -558,9 +558,13 @@ F1 compares three backbones on the section 1 protocol; the backbone is switched 
 another one passes Gate 0 and beats the current one on both E_dur and E_pause.
 
 ## Deviations
-Every change after the first registration is listed here (list completed under D3, 2026-12-11;
-the D3 entries are at the end of this list and were written after all Lite outcome data
-existed: they record, they change no gate, threshold or number).
+Changes after the first registration are listed here (list extended under D3 and D5,
+2026-12-11; the D3 and D5 entries are at the end of this list and were written after all Lite
+outcome data existed: they record, they change no gate, threshold or number).
+Completeness (D5 qualification): this list is NOT claimed complete. D3 wrote "Every change
+after the first registration is listed here"; the D4 re-audit (5e69a4a) then found two
+omissions, added under D5 below. D5 checked only those two items and the three heading times
+D4 named; no exhaustive diff of this file's history against this list has been done since D4.
 - 2026-12-09, before any data was downloaded: section 3 dataset paragraph fills an item the plan
   left open ("fixed when the dataset is chosen").
 - 2026-12-09: section 4 non-gating acoustic pause check added; it changes no gate.
@@ -706,6 +710,46 @@ existed: they record, they change no gate, threshold or number).
   - The tag `voice-lite-v1` (aaa3f58) keeps the pre-D1 wording ("No detectable song
     contribution", "adds nothing measurable"); tags are not moved. The corrected wording starts
     at 976ce51.
+- D5 (2026-12-11 KST) additions found by the D4 re-audit (5e69a4a). Written after all Lite
+  outcome data existed; they record, they change no gate, threshold, render or number.
+  - Focus pitch cap breached in the Lite D and D0 renders (a rule violation, not only a
+    missing entry). Registered rules: 1c caps the pitch shift of the accented word at +/-3 st;
+    4b registers the focus accent as "+2 st and +3 dB on its aligned span, inside the 1c caps".
+    The renderer (`phase5_voice/l3/renderer.py:90-93`, `world_edit`, in use since `e4e01e8`
+    22:02) clips the whole-utterance emotion F0 shift to +/-3 st and then ADDS the focus
+    shift (+2 st, clipped separately) on the focus word's span, so the focused word's planned
+    shift is clip(emotion, +/-3) + 2 st. Recount from `phase5_voice/l3/plans.json` (D5): the
+    focused word's planned shift exceeds +3 st in 15 of 30 plans for D and in the same 15 of 30
+    for D0 (M01-M06, U01-U08, U15; U15 only just, +3.004), max +5.0 st (U01, U03, U04, U06,
+    U08: emotion shift > 3 st before clipping), min +1.69 st; every plan has a focus word.
+    These are planned shifts from the plans file, not measured F0 (the focus shift ramps in
+    over 20 ms, so the full sum applies inside the word span).
+    D and D0 plans carry identical F0 shifts and focus entries (checked: all 30 equal), so the
+    breach affects both systems equally and does not bias the D vs D0 songs test; it does
+    breach 4b (and 1c) for both, and it also applies to D in the D vs A and D vs B comparisons
+    (the focus accent there was larger than registered). Lite results are left as computed and
+    nothing is re-rendered: Lite focus accuracy stays at floor (D 5/30, D0 5/30,
+    `l3/results.json`), no gate uses the accent size, and Gates 0 and 4 stay FAIL.
+    When discovered: post-outcome. It was first written down as item (1) "Focus pitch cap" of
+    the "L3 verifier findings" note in 1d, committed in `fb0bda9` 23:22, after the L3 results (`9b067c2` 23:20); it was not in
+    this list until D5.
+    Correction to that 1d note (not edited in place): "(5 of 30 D/D0 plans have an emotion
+    shift > 3 st before clipping)" is true as worded but is the count of plans that reach the
+    +5 st maximum, not the count that breach the cap; the breach count is 15 of 30 for D and
+    15 of 30 for D0.
+  - Section 8 heading edited after registration. Section 8 was registered in `31a94b9`
+    (2026-12-10 23:52:59 KST) with the heading time "~23:58 KST". Commit `352583c` (23:53:55
+    KST, "D1: timestamps to commit times") changed only that heading, to "23:52 KST", to match
+    the commit time; no other byte of section 8 has changed since `31a94b9` (diff of section 8,
+    `31a94b9` vs HEAD at D5). Relative to outcome data: after all Lite outcome data; no Full
+    outcome data existed then or at D5 (no Full rendering has been done). The same commit
+    corrected one timestamp each in phase5_voice.md and DECISIONS.md (D1 records, not
+    registered text).
+  - Heading times later than their commits (reported by D4; registered text not edited): 3b
+    "~20:40" vs commit `1adf4cd` 20:26; 5f "~21:15" vs `5b4aedd` 20:54; 4c "~22:45" vs
+    `0012910` 22:31. The commit times are the registration times; the order relative to
+    outcome data is as stated in the D3 entries above (4c's modelling output is `1ba883d`
+    22:32, after its registration commit, although its heading time reads later).
 
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its

@@ -926,3 +926,37 @@ hypothesis test. (2) Does section 8 replace the section 4 Full claim and HV1/HV2
 stay? (3) Make A-spb two tests (Holm over five) or name one primary measure.
 Next: a small fix thread (not this one): add 3a and 3b to the Deviations list with the 15/30
 count, optionally fix the three heading times by Deviations note; then a re-check of item 3 only.
+
+### D5 deviations - done - 2026-12-11 11:00 KST
+D5: thread "D5 deviations", ckpt/D5 = 5e69a4a. Records only; no code, render, gate, threshold
+or Lite number changed. Fresh session (did neither D2 nor D4).
+
+Did: added a D5 block to prereg.md Deviations (focus pitch cap breach; section 8 heading edit
+in 352583c; the three late heading times D4 named) and replaced D3's "Every change ... is listed
+here" with an explicit "not claimed complete" qualification. Corrected the 1d "5 of 30" mention
+by a note, not in place. A separate verifier subagent recomputed every claim from files and
+git: all MATCH; its two wording points (exact quote of the 1d note, 20 ms ramp) were applied.
+
+Numbers
+- Focus word planned pitch shift = clip(emotion shift, +/-3) + 2 st (`l3/renderer.py:90-93`).
+  > +3 st in 15 of 30 plans for D and the same 15 of 30 for D0 (M01-M06, U01-U08, U15 at
+  +3.004); max +5.0 st (U01, U03, U04, U06, U08, the 5 plans whose emotion shift is > 3 st, the
+  1d "5 of 30"); min +1.69 st; 30/30 plans have a focus; D and D0 F0 shift and focus identical in
+  all 30 (`phase5_voice/l3/plans.json`). Planned, not measured F0.
+- Discovered post-outcome: first written in `fb0bda9` 23:22 KST, after L3 results `9b067c2` 23:20.
+- Section 8: registered `31a94b9` 23:52:59 KST with "~23:58"; `352583c` 23:53:55 changed only
+  that heading to "23:52"; section 8 otherwise byte-identical to HEAD; after all Lite outcome
+  data, no Full outcome data exists.
+- Focus accuracy unchanged: D 5/30, D0 5/30 (`l3/results.json`).
+
+Read: the cap breach is a real rule violation in the Lite D and D0 renders (breaches 1c and
+4b). It is identical in D and D0, so it does not bias the D vs D0 songs test, but D's accent in
+D vs A/B was larger than registered. Lite focus stayed at floor anyway; no gate depends on it.
+
+Gate: none run (records). Item 3 re-check is for a separate session.
+Files changed: phase5_voice/prereg.md (Deviations only), phase5_voice/DECISIONS.md (D5),
+phase5_voice.md (this entry).
+Needs owner: nothing new. (D4's open ASKs remain: Gate 4 vs F1, section 8 vs section 4 Full
+claim and HV1/HV2, A-spb as one or two tests.)
+Next: separate re-check of audit item 3. Full renderer (R-a) must enforce the registered
+focus cap, or register a different cap before F1 rendering.
