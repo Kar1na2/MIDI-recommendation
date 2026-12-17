@@ -1,6 +1,6 @@
 """F3 product stages. Each runs in its own venv and adds fields to a job file:
   {"dir": <audio dir>, "items": [{"id", "text", "valence", "arousal", "focus"?, "style"?, "seed"?}]}
-  stage.py text|qwen (voice-qwen) | phrases (voice-feat) | delta (voice-eval) | render (voice-kokoro)  <job.json>
+  stage.py phrases (voice-feat) | qwen (voice-qwen) | delta (voice-eval) | render (voice-kokoro)  <job.json>
 synth.py runs them in order. Every failure raises; nothing is substituted."""
 import json, sys
 from pathlib import Path
@@ -8,31 +8,14 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(HERE)]
 
 
-def text(J):
-    """Style prompt (the L3 template filled for the local LLM) and focus word, only where the caller gave none."""
-    import torch
-    import focus_llm as F
-    cfg = settings(); tpl = (ROOT / 'phase5_voice/l3/b_prompt_template.md').read_text()
-    body, fb = tpl.split('\n---\n')[0], tpl.split('\n\n')[-1].strip()
-    for it in J['items']:
-        if it.get('focus') is None:
-            if cfg['focus_planner'] != 'llm':
-                continue                                  # chosen in `phrases` (text features)
-            it['focus'], it['focus_source'] = F.focus(it['text']), 'llm'
-        else:
-            it.setdefault('focus_source', 'given')
-        if not it.get('style'):
-            given = it['focus_source'] == 'given'
-            block = fb.replace('{focus_word}', it['text'].split(' ')[it['focus']].strip('.,;:!?"')) if given else ''
-            p = body.replace('{text}', it['text']).replace('{valence}', str(it['valence'])).replace('{arousal}', str(it['arousal'])).replace('{focus_block}', block)
-            m = F.load(); ids = m['tok'].apply_chat_template([{'role': 'user', 'content': p}], add_generation_prompt=True, return_tensors='pt').to('cuda')
-            with torch.inference_mode():
-                o = m['m'].generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=160, do_sample=False)
-            it['style'] = m['tok'].decode(o[0, ids.shape[1]:], skip_special_tokens=True).strip(); it['style_source'] = 'local_llm'
-            if not it['style']:
-                raise ValueError(f"{it['id']}: empty style prompt")
-        else:
-            it.setdefault('style_source', 'given')
+NEUTRAL = {'log_rate': 0.0, 'f0_st': 0.0, 'log_range': 0.0, 'level_db': 0.0, 'eq_db': [0.0] * 19}
+
+
+def style_for(v, a):
+    """Nearest cell of style_table.json; None in the neutral cell (then no emotion is transferred)."""
+    t = json.loads((HERE / 'style_table.json').read_text())
+    near = lambda g, x: min(range(len(g)), key=lambda k: (abs(g[k] - x), abs(g[k])))
+    return t['style'][near(t['arousal'], a)][near(t['valence'], v)]
 
 
 def qwen(J):
@@ -40,8 +23,11 @@ def qwen(J):
     set_cache_env()
     import torch, soundfile as sf
     from qwen_tts import Qwen3TTSModel
+    todo = [it for it in J['items'] if it['style']]
+    if not todo:
+        return
     m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', device_map='cuda:0', dtype=torch.bfloat16)
-    for it in J['items']:
+    for it in todo:
         for k, ins, sd in (('prompted', it['style'], 0), ('plain', None, 1000)):
             torch.manual_seed(it['seed'] + sd)
             w, sr = m.generate_custom_voice(text=it['text'], speaker='ryan', language='English', instruct=ins)
@@ -59,6 +45,10 @@ def phrases(J):
     bm = pickle.loads(repo_path('voice_data', 'l2', 'libritts_break_model.pkl').read_bytes())
     for it in J['items']:
         w = it['text'].split(' '); info = word_info(w, nlp); n = len(w)
+        if it.get('style'):
+            it.setdefault('style_source', 'given')
+        else:
+            it['style'], it['style_source'] = style_for(it['valence'], it['arousal']), 'style_table'
         if it.get('focus') is None:
             if cfg['focus_planner'] == 'last_content':
                 it['focus'] = int(last_content(info))
@@ -93,10 +83,11 @@ def delta(J):
     from phase5_voice.phase0.gate0 import set_cache_env
     set_cache_env()
     import transfer as T
-    d = {k: {it['id']: T.describe(x, sr, s) for it, x, sr, s in align_all(J['items'], lambda it: str(Path(J['dir']) / f"{it['id']}.qwen_{k}.wav"))}
+    todo = [it for it in J['items'] if it['style']]
+    d = {k: {it['id']: T.describe(x, sr, s) for it, x, sr, s in align_all(todo, lambda it: str(Path(J['dir']) / f"{it['id']}.qwen_{k}.wav"))}
          for k in ('prompted', 'plain')}
     for it in J['items']:
-        it['delta'] = T.delta(d['prompted'][it['id']], d['plain'][it['id']])
+        it['delta'] = T.delta(d['prompted'][it['id']], d['plain'][it['id']]) if it['style'] else NEUTRAL
 
 
 def render(J):
@@ -115,5 +106,5 @@ def settings():
 
 if __name__ == '__main__':
     p = Path(sys.argv[2]); J = json.loads(p.read_text())
-    {'text': text, 'qwen': qwen, 'phrases': phrases, 'delta': delta, 'render': render}[sys.argv[1]](J)
+    {'qwen': qwen, 'phrases': phrases, 'delta': delta, 'render': render}[sys.argv[1]](J)
     t = p.with_suffix('.tmp'); t.write_text(json.dumps(J, indent=1)); t.rename(p)

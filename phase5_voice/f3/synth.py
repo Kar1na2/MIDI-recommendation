@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parents[1]))
 from phase1_recommendation.paths import repo_path  # noqa: E402
 VENV = '/home/usr/venvs/voice-{}/bin/python'
-STAGES = [('text', 'qwen'), ('phrases', 'feat'), ('qwen', 'qwen'), ('delta', 'eval'), ('render', 'kokoro')]
+STAGES = [('phrases', 'feat'), ('qwen', 'qwen'), ('delta', 'eval'), ('render', 'kokoro')]
 
 
 def run(items, out):

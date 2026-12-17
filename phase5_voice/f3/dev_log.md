@@ -30,3 +30,12 @@ Valence direction stays near chance (23-26 of 47) in every variant.
 4c LibriTTS model 7/54; last content word 6/54; local LLM Qwen3-4B-Instruct-2507 (revision cdbee75f) 6/54
 (`<voice_data>/f3/focus_llm_dev.json`). Chosen by the 8h rule: 4c. None is clearly better than picking a word at random
 (about 1 in 12). So automatic word choice does not work yet; the reliable use is a focus word given by the caller.
+
+## Product pipeline (frozen at the commit that adds this section)
+`synth.py` (command line) and `api.py` (POST /synthesize) run: phrases and focus -> Qwen3 with and without the style prompt ->
+measured difference -> R-a. One sentence takes about 80 s, mostly loading models in separate environments.
+- Without a style prompt from the caller, one of 24 fixed prompts is used (`style_table.json`, nearest valence/arousal); the
+  neutral cell applies no emotion. Writing prompts with the local LLM was dropped: loading it took over 7 minutes.
+- F4 gives D the same per-sentence prompts as B, so F4 does not test the fixed table.
+- The Qwen3 difference comes from one draw of each render, so it is noisy for a single sentence. In the first smoke test
+  (arousal +0.6) it made the speech slower and lower, the wrong way.
