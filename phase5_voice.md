@@ -2,7 +2,8 @@
 
 Folder: [`phase5_voice/`](phase5_voice/). Live status: [`phase5_voice/STATUS.md`](phase5_voice/STATUS.md).
 
-**Status (2026-12-17): MVP in progress (Task V2), phase F4 of L0-F4, stopped at a failed gate.** Final test, 60 fresh
+**Status (2026-12-17): MVP in progress (Task V2), phase F4 of L0-F4: deliverables finished and tagged
+`voice-full-v1`, Gate 4 FAIL, audit corrections applied.** Final test, 60 fresh
 sentences (`phase5_voice/f4/results.json`):
 - When the caller names the word to stress, the product makes it most prominent in 17 of 24, against 1 for a
   prompted Qwen3-TTS (prereg P2, supported). Measured automatically, not by listeners.
@@ -1223,7 +1224,7 @@ arousal 46/56, valence 23/47, given-word focus 13/24, set U focus 2/36, UTMOS 4.
 sentences: 4c 7, last content word 6, local LLM 6 (all near chance); 4c kept.
 Gate: none registered for F3; the 8h selection rules were met. `test_f3.py` 5/5.
 Files changed: `phase5_voice/f3/`, prereg.md 8h. Not checked: the API has not been run; the style table (used when no
-prompt is given) has no test, and in the one smoke run its arousal change went the wrong way.
+prompt is given) has no test, and in the one smoke run (arousal +0.6) it made the speech slower and lower, the wrong way (arousal itself was not scored).
 
 ### F4 Final test - blocked (Gate 4 FAIL) - 2026-12-17
 Did: rendered 60 fresh sentences (U 36, M 24 = 8 triples) in five systems, scored them once as registered in 8h, built the
@@ -1244,7 +1245,11 @@ What this does NOT show: that listeners hear the stress (the metric measures the
 that the product picks the right word by itself; that it matches Qwen3 on emotion; anything about songs.
 Other limits: D hit the 3-semitone cap on 18.7% of frames and the speech-rate limits in 17 of 60 sentences (verifier). In the listening
 test, D vs B pairs use different stock voices, so voice preference is mixed in.
-Deviations from 8h: none found.
+Deviations from 8h (corrected after the audit; this line first said "none found"): the EQ cap (+/-12 dB, active in 27/60 sentences)
+and the speech-rate cap (0.75-1.35, active in 17/60) were in the frozen code but not in 8h. See prereg.md, Deviations.
+Unprompted Qwen3 focus: set U 8/36, set M 4/24, so the style prompt did not help Qwen3 stress the word.
+Prominence uses the scores that exist: words with no measurable F0 (of 655) are A 33, B 29, unprompted Qwen3 49, C 50, D 65;
+the intended word itself in 1, 2, 6, 1 and 5 sentences. Same rule as L3.
 Files changed: `phase5_voice/f4/`; audio and listening page only under `audio/voice/f4/` (ignored).
 Needs owner: how to proceed after the Gate 4 failure; 20 listening pairs (about 15 min).
 Next: on the owner's word, model card, local demo page, tag `voice-full-v1`, then the separate F4 audit. Nothing is tagged yet.
@@ -1258,3 +1263,17 @@ a sad, calm request (fixed style prompt) took 100 s.
 Correction to the licence notes: the MMS_FA aligner, used at run time, is CC BY-NC 4.0, so the pipeline as a whole is
 non-commercial although both speech models are Apache-2.0.
 Gate: F4 stays FAIL on Gate 4. Tag `voice-full-v1` marks the finished deliverables, not a passed gate.
+
+### F4 audit (checklist of Amendment 1) - AUDIT FAIL (narrow), corrections applied - 2026-12-17 19:55 KST
+Who: a separate subagent that did none of the F4 work, started from the F4 thread, not a separate thread as Amendment 1 asks
+(coordinator's instruction, D11-b). Range 33d2bbf..voice-full-v1 (d8ddbbd).
+- Passed: all reported numbers; registration before outcomes; tests (225, 11, 8, 5); 19,204 protected files unchanged (aggregate
+  1926b4a4...); no audio, weights or lyrics tracked; model card wording.
+- B1 (blocking): two caps in the frozen code were not in 8h while the report said "none found". Corrected above, in prereg.md
+  (Deviations) and in the model card. No number, render or threshold changed.
+- B2 (blocking until answered): `origin/voice/mvp` is at 9e86f9a, pushed 2026-12-17 18:49:44 KST. The owner had said at 18:45 that
+  they would push then. The four latest session transcripts on this PC contain no push command. Owner to confirm.
+- Forced alignment of all 60 product clips: word-duration error median 0.081, 90th percentile 0.252; 7 of 20 pauses within
+  25 ms of the 150 ms plan (range 40 to 301 ms). This is the Gate 4 failure seen per sentence.
+- Minor corrections made in the F3/F4 reports, the model card and README.md. `l1/hash_check_5g.json` was written by an uncommitted
+  one-off command; the audit checked its content. The tag `voice-full-v1` keeps the pre-correction text and is not moved.

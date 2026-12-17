@@ -66,7 +66,11 @@ The aligner makes the pipeline as a whole non-commercial. Publishing any clip is
 - English only, one output voice, single sentences. Set M is 8 sentence triples, not 24 independent sentences.
 - Emotion comes from one random Qwen3 draw per sentence, so a single sentence can move the wrong way
   (`phase5_voice/f3/dev_log.md`). In the final test the pitch cap was hit on 18.7% of frames.
-- Without a caller's style prompt, one of 24 fixed prompts is used. That path was not part of the final test.
+- Emotion is capped: tone colour at 12 dB per band (reached in 27 of 60 test sentences) and speed at 0.75 to 1.35 times normal
+  (reached in 17 of 60). These caps were in the code but not in the pre-registration.
+- Without a caller's style prompt, one of 24 fixed prompts is used, except near neutral (about -0.2 to 0.2 on both valence and
+  arousal), where no emotion is applied. That path was not part of the final test.
+- An empty focus word counts as no focus word, so the product picks one; an empty style prompt counts as none.
 - Longer pauses (400 ms) did not occur in the final test.
 - One sentence took 27 to 100 s in trial runs, mostly loading models.
 

@@ -865,6 +865,13 @@ D4 named; no exhaustive diff of this file's history against this list has been d
   control, C without emotion, new tests P1/P2. The F3 emotion-transfer development (10 variants on F2's
   sentences, `phase5_voice/f3/dev_log.md`, commit b18abdb) ran BEFORE 8h was committed; no F4 sentence
   existed then.
+- 2026-12-17 19:55 KST, written AFTER the F4 results, on the F4 audit's finding: 8h says the Qwen3 differences are applied "with
+  fixed scales" under the 8d caps. The frozen product code also had caps that 8h does not name. They were in the code before any
+  F4 render and were not changed after:
+  - EQ gain within +/-12 dB (`f3/transfer.py` `eq`): active in 27 of 60 D sentences (80 of 1,140 bands).
+  - Speech-rate multiplier within 0.75-1.35 (`f3/product.py` `render`): active in 17 of 60 (9 at 0.75, 8 at 1.35).
+  - F0-range term within +/-0.5: no effect, because its scale is 0.
+  Registered 8d caps, for completeness: duration factor 0.6-1.6 clipped 10 words in 10 sentences; 1 render was peak-limited.
 
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its
