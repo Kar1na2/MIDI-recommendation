@@ -1248,3 +1248,13 @@ Deviations from 8h: none found.
 Files changed: `phase5_voice/f4/`; audio and listening page only under `audio/voice/f4/` (ignored).
 Needs owner: how to proceed after the Gate 4 failure; 20 listening pairs (about 15 min).
 Next: on the owner's word, model card, local demo page, tag `voice-full-v1`, then the separate F4 audit. Nothing is tagged yet.
+
+### F4 deliverables after the Gate 4 failure (D11-b) - done - 2026-12-17
+Did: model card (`phase5_voice/MODEL_CARD.md`), local demo page (`frontend/voice-demo/index.html`, all 60 sentences with their plans;
+not deployed and not in `frontend/export_site.mjs`), first run of the API.
+Checks: the page's focus counts are asserted equal to `f4/results.json` when `build.py` runs; all 180 clips load in a headless
+browser. API: two bad requests are refused (422) and a neutral request with a given word returned a wav and its plan in 27 s;
+a sad, calm request (fixed style prompt) took 100 s.
+Correction to the licence notes: the MMS_FA aligner, used at run time, is CC BY-NC 4.0, so the pipeline as a whole is
+non-commercial although both speech models are Apache-2.0.
+Gate: F4 stays FAIL on Gate 4. Tag `voice-full-v1` marks the finished deliverables, not a passed gate.

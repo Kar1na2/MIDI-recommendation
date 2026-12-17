@@ -312,3 +312,11 @@ Who: the coordinator (a Claude session) said yes at 18:45 KST under its ACT auth
 approved committing the test plan that contains it ("go ahead with the test plan", 18:50 KST).
 Why: D11 point 3 was written as "if it does [have onsets]"; it does not, but the stems exist.
 Undo: "rewind D11" (outputs are new ignored files plus the 5g scripts and result in `phase5_voice/l1/`).
+
+### D11-b - 2026-12-17 19:40 KST (sub-decision of D11)
+Decision: Gate 4 of F4 stays FAIL with its exact interval (-25.004 to 26.58 ms against +/-25 ms); no rounding, and no new pause
+test registered after seeing it. Finish the model card and local demo page, tag `voice-full-v1` locally, then audit F4. No push.
+Who: the coordinator (a Claude session), under its ACT authority. The owner had been asked and had not answered yet; this is not
+the owner's approval. No gate, threshold or hypothesis changes.
+Why: same handling as Voice Lite (D3 prompt, written by the coordinator and approved by the owner: "Gate 4 stays FAIL. No redefinition").
+Undo: "rewind D11"; the card and page are new files.
