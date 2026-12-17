@@ -303,3 +303,12 @@ Owner message (verbatim):
 Dispatch note from the coordinator (2026-12-17 18:41 KST), summarised: resume in a new session; tag
 and record D11; check Task K; then points 1-4 above, F3-F4 due Wed Dec 23 (Dec 24 buffer); standing
 hard rules, verifier subagent before any phase is marked done.
+
+### D11-a - 2026-12-17 KST (sub-decision of D11)
+Decision: the pipeline has no vocal-stem note onsets, so compute them with Basic Pitch on the
+separated vocals, CPU only, as the single attempt inside the 2-day cap; 90% bar unchanged; method and
+inclusion rule registered first (prereg 5g); if Gate 1 fails the song null is final, no other tool.
+Who: the coordinator (a Claude session) said yes at 18:45 KST under its ACT authority; the owner then
+approved committing the test plan that contains it ("go ahead with the test plan", 18:50 KST).
+Why: D11 point 3 was written as "if it does [have onsets]"; it does not, but the stems exist.
+Undo: "rewind D11" (outputs are new ignored files plus the 5g scripts and result in `phase5_voice/l1/`).

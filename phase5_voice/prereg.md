@@ -859,6 +859,13 @@ D4 named; no exhaustive diff of this file's history against this list has been d
   section 8; (b) makes A-spb one Holm test on focus accuracy, arousal secondary with no
   confirmatory claim. This changes registered hypotheses, with the owner's approval.
 
+- 2026-12-17 KST (D11; owner message 18:50 KST "go ahead with the test plan"): 5g adds one re-run of
+  Gate 1 on vocal-stem onsets (thresholds unchanged; after the 5c and 5d failures). 8h re-scopes F3/F4
+  (was the section 6 order and the section 4 Full evaluation): no EARS emotion layer, no song-derived
+  control, C without emotion, new tests P1/P2. The F3 emotion-transfer development (10 variants on F2's
+  sentences, `phase5_voice/f3/dev_log.md`, commit b18abdb) ran BEFORE 8h was committed; no F4 sentence
+  existed then.
+
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its
   0/1 scores over that utterance's annotation records. All 3,626 utterances.
@@ -1169,3 +1176,64 @@ Secondary, no claim: A-spb arousal (unadjusted p), H2 arousal, valence direction
 accuracies of A and B-unmarked, mean MOS and WER per system. Guardrails next to H1: R+song mean
 WER <= A's + 2 points; mean UTMOS >= A's - 0.30. Plan-following of R+song (E_dur, pause silence
 error, aligner bias, as 8d) reported, not gating. Stopping rule as 8c.
+
+### 5g. Song re-test: word positions from vocal-stem note onsets, Gate 1 re-run (D11 point 3; registered 2026-12-17 KST, before any vocal onset is computed)
+Background: the pipeline holds no vocal-stem onsets (phase 1 ran Basic Pitch on bass and other only;
+phase 3's `voice` notes come from the full mix and are absent in 35 of 118 songs). Computing them is the
+SINGLE attempt (DECISIONS.md D11-a). No other onset tool, setting or matching rule is tried after a
+result is seen.
+- Onsets: Basic Pitch 0.4.0 with its `predict()` defaults (onset 0.5, frame 0.3, default minimum note
+  length; thresholds as phase 1), on `stems/vocals.wav`, CPU only. Note start times, sorted; an onset
+  less than 50 ms after the previous retained onset is merged into it.
+- Songs: all 118 English vocal songs of L1. No song is excluded for having few or no onsets; its
+  words simply get no match and count as dropped.
+- Syllables: each 5c-kept word's syllables (5b syllable rule, as `l2/textfeat.syl`) are spread evenly
+  over its 5c span (mean of the two aligners); times in beats on the auto grid (`select_grid`).
+- Matching, per lyric line: order-preserving one-to-one assignment of syllables to onsets by dynamic
+  programming; cost of a match = |onset - syllable time| / 0.25 beat, allowed only if < 1; cost of an
+  unmatched syllable = 1; unmatched onsets cost 0. Ties: the earlier onset.
+- A word is "kept" (5g) if it is 5c-kept and its first syllable is matched; its onset is the matched
+  vocal onset. Every other word is "dropped" (onset for scoring = MMS_FA onset, as 5d).
+- Drop rule, unchanged from section 5: if more than 40% of the 43,028 words are dropped, the word
+  layer fails (reported as a Gate 1 failure); Gate 1 is still scored and reported.
+- Gate 1: 5d exactly (41 LRCLIB songs, same word matching, same estimation/test split and seeds, same
+  offset rule with MMS_FA onsets, same 0.25-beat tolerance, chance baseline and bootstrap), with the 5g
+  kept words and onsets. Pass = kept rate >= 0.90 AND kept minus dropped >= 0.10 with CI lower bound
+  > 0 AND the drop rule not fired. Disclosure: 5d results on the same test words are known (kept 0.718).
+- Also reported, not gating: the pass rate of the SAME 5g-kept words with their old 5c onsets (shows
+  whether the onsets helped or only the selection).
+- Pass: one word-level test on Task K songs is registered in its own section before any Task K data
+  is read. Fail: the song null is final; no further variant (owner, D11).
+
+### 8h. F3 and F4 as re-scoped by D11 (registered 2026-12-17 KST, before any F4 sentence exists and before the focus planner is chosen; after the F3 emotion-transfer development in f3/dev_log.md)
+D11: the product is R-a with emotion from the Qwen3 style prompt and emphasis words from the best
+non-song planner; our EARS emotion layer is no longer used. Section 6's Task K steps apply only if 5g
+passes. No song-derived control is in the product.
+
+The Qwen3 prompt acts on Qwen3's own voice, so the emotion is TRANSFERRED: Qwen3 renders the sentence
+with and without the prompt and the measured difference (rate, median F0, F0 range, level, long-term
+spectrum) is applied to R-a with fixed scales. 8d caps hold (+/-3 st per frame in total, word duration
+factor 0.6-1.6). Emphasis as in F1/F2.
+
+F3 choices (development data already scored in Lite or F2; not confirmatory):
+- Emotion scales: most arousal-direction hits (of 56) among the variants in `f3/dev_log.md` with
+  given-word focus >= 12/24 and UTMOS >= A - 0.30 = 4.19. Applied to the ten variants already scored this
+  gives variant e (1, 0.2, 0, 1, 1.5; 46/56, 13/24, 4.308). This rule was written after seeing them.
+  WER of the chosen variant must be <= A + 2 points on the dev set.
+- Focus planner: last content word; 4c model; a local LLM (Qwen3-4B-Instruct-2507, prompt fixed in
+  b18abdb before scoring). Chosen by top-1 agreement with the writer's focus word on the 54 dev set-U
+  sentences (18 L3 + 36 F2); a tie goes to the simpler one (in the order listed).
+- Code, settings and planner are committed ("frozen") before any F4 sentence is rendered.
+
+F4 evaluation: 60 FRESH sentences (section 4 format: U 36, M 24 = 8 triples; separate agent; no exact
+overlap with earlier sets). Systems: A = R-a unmarked; B = Qwen3 + per-sentence LLM prompt (as F2, with
+B-unmarked as its reference); C = rules only (punctuation pauses, accent on the given word in set M and
+on the last content word in set U, no emotion); D = the frozen product (emotion transferred from the same
+style prompts as B). Metrics as section 4 / 8g.
+- Confirmatory, exact one-sided McNemar, Holm over two, alpha 0.05, margin +10 points:
+  P1 focus accuracy, set U (36): D > B. P2 focus accuracy, set M (24, word given): D > B.
+- Descriptive, with 95% sentence-bootstrap CIs (2,000, `default_rng(20261232)`): arousal and valence
+  direction (D vs A; B vs B-unmarked), D - B arousal difference, focus of A and C, MOS, WER.
+- Guardrails: D WER <= A + 2 points; D UTMOS >= A - 0.30. Plan-following (Gate 4) as 8d: E_dur <= 0.20
+  and below null; silence error <= 0.20; aligner bias CI inside +/-25 ms.
+- Owner listening: 20 blinded randomised pairs (10 D vs B, 10 D vs A), descriptive.
