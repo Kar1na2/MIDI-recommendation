@@ -1,8 +1,16 @@
 # Phase 5: voice (Task V)
 
-Folder: [`phase5_voice/`](phase5_voice/) (empty: `.gitkeep` only).
+Folder: [`phase5_voice/`](phase5_voice/). Live status: [`phase5_voice/STATUS.md`](phase5_voice/STATUS.md).
 
-**Status: planned; V0 work reverted 2026-12-08.** There are no results. The V0 attempt (design,
+**Status (2026-12-17): MVP in progress (Task V2), phase F3 of L0-F4.** So far:
+- The renderer R-a (Kokoro-82M with in-model pitch, energy and duration control) passed its gate: 18
+  of 20 planned words most prominent (`phase5_voice/f1/gate8b_ra_gate.json`).
+- On 24 test sentences with a given focus word it was right in 12, against 2 for a prompted Qwen3-TTS;
+  Qwen3-TTS moved arousal the right way more often, 48 vs 37 of 56 (`phase5_voice/f2/results.json`).
+- No benefit from song data has been shown. A rate-only song cue adds nothing over prompted Qwen3;
+  song-derived word emphasis is untested. Failed gates are in the running log below.
+
+**Earlier V0 work, reverted 2026-12-08.** The V0 attempt (design,
 preregistration and a first feature extractor, 2026-12-02 → 12-03, `388e019`, `b4d0a40`) was
 deliberately undone on 2026-12-08 and will restart from scratch. It survives only in history:
 - tag `backup-2026-12-08/codex/library-replication`

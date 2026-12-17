@@ -11,8 +11,9 @@ Understand a personal library of liked songs from the audio itself:
 3. The latest completed phase asked what those sections express in words, voice and background
    audio, on the 325-song MVP.
 
-Next comes Task K, which replicates that test on the rest of the library. It is being rewritten
-from scratch. A voice phase is planned after it.
+Task K, which replicates that test on the rest of the library, finished its run on 2026-12-11 (724 of
+728 songs); its report is on the local branch `taskk/resume`, not here. The current phase builds a
+text-to-speech prototype that controls emotion and word emphasis (phase 5, in progress).
 
 ## Timeline
 From git. Details and evidence are in `meta/REORG_PLAN.md@26f8de8` §3.
@@ -24,7 +25,8 @@ From git. Details and evidence are in `meta/REORG_PLAN.md@26f8de8` §3.
 | 2026-11-05 → 11-17 | 3 pipeline / MVP | backend `pipeline/`; full-library batch (11-07/08); MVP-300 (11-09); MVP-325 and `9630443` analysis_v2 (11-10) |
 | 2026-11-12 → 11-22 | 4 emotion on 325 songs | `234f010` round 1 (11-12); `e812719`/`7484df2` round 2 (11-15/17); display data (11-21/22) |
 | 2026-11-22 → 12-07 | next: Task K | first attempt `2a635b5` … `91e3427`, stopped with an error 12-07; removed 12-08 for a rewrite |
-| 2026-12-02 → 12-03 | 5 voice (Task V) | V0 design, undone 12-08; planned to restart |
+| 2026-12-02 → 12-03 | 5 voice (Task V) | V0 design, undone 12-08 |
+| 2026-12-09 → now | 5 voice (Task V2) | Text-to-speech MVP, in progress |
 | 2026-12-08, 12-09 | reorganisation | phase folders, then seven root directories; branch `reorg/phases` from `91e3427` |
 
 Phases 2 and 3 overlap: the onion rings came from the phase-3 pipeline's first multi-song run.
@@ -41,7 +43,8 @@ Phases 2 and 3 overlap: the onion rings came from the phase-3 pipeline's first m
 - **[Phase 4: emotion models on 325 songs](phase4_emotion.md).** Preregistered emotion rounds 1
   and 2 on words, voice and background. The latest completed phase.
   - Its "Next" section covers Task K, the library replication (incomplete; to be rewritten).
-- **[Phase 5: voice](phase5_voice.md).** Planned; the V0 work was reverted on 2026-12-08.
+- **[Phase 5: voice](phase5_voice.md).** In progress: a text-to-speech MVP with
+  pre-registered tests. The emphasis renderer passed its gate; no benefit from song data has been shown.
 
 ## Directories
 | Directory | What |
@@ -52,7 +55,7 @@ Phases 2 and 3 overlap: the onion rings came from the phase-3 pipeline's first m
 | [`phase2_onion/`](phase2_onion/) | Phase 2 experiments, instrumental catalog, audio host, onion pilot |
 | [`phase3_pipeline/`](phase3_pipeline/) | The pipeline backend, its tests, MVP runs, per-song `outputs/`, Genius cache |
 | [`phase4_emotion/`](phase4_emotion/) | Emotion rounds 1 and 2 on the 325-song MVP |
-| [`phase5_voice/`](phase5_voice/) | Empty placeholder for the planned voice phase |
+| [`phase5_voice/`](phase5_voice/) | Text-to-speech MVP: code, preregistration, decisions and results |
 
 `paths.toml` is the only place data locations are defined. Code reads them through
 `phase1_recommendation/paths.py` (Node: `paths.cjs`). Run modules from the repo root, e.g.
@@ -71,7 +74,7 @@ flowchart LR
     J --> M[phase3_pipeline/mvp_325 + analysis_v2]
     J --> E[phase4_emotion<br/>words · voice · background]
     E -.-> K[next: Task K<br/>library replication, to be rewritten]
-    E -.-> VO[phase5_voice<br/>planned]
+    E -.-> VO[phase5_voice<br/>in progress]
     J --> F[frontend/<br/>local app + Pages export]
     E --> F
 ```
