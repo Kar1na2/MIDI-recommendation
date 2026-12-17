@@ -26,7 +26,7 @@ def bpos(bt, t):
     return i + (t - bt[i]) / (bt[i + 1] - bt[i])
 
 
-def main():
+def main(agreed='l1/agreed', out_name='gate1_lrclib.json', prereg='phase5_voice/prereg.md section 5d'):
     inv = {r['track_id']: r for r in csv.DictReader(open(HERE.parent / 'inventory' / 'per_song.csv'))}
     root = Path(repo_path('voice_data')).parents[1]
     ids = sorted(f.stem for f in repo_path('voice_data', 'l1/align').glob('*.json'))
@@ -49,7 +49,7 @@ def main():
                                for w in (l.get('words') or []) for _ in str(w.get('text', '')).split()]}
                    for l in (y.get('lines') or [])]
         al = json.loads(repo_path('voice_data', 'l1/align', f'{t}.json').read_text())
-        ag = json.loads(repo_path('voice_data', 'l1/agreed', f'{t}.json').read_text())['words']
+        ag = json.loads(repo_path('voice_data', agreed, f'{t}.json').read_text())['words']
         secs = {s['section_id']: s for s in al['sections'] if s.get('status') == 'ok'}
         lines = defaultdict(list)
         for i, w in enumerate(al['words']):
@@ -121,7 +121,7 @@ def main():
         pool = by[t]['kept']
         for k in sorted(s2.choice(len(pool), size=min(3, len(pool)), replace=False)):
             sec.append(pool[int(k)])
-    out = {'prereg': 'phase5_voice/prereg.md section 5d', 'english_songs_with_word_starts': len(cand),
+    out = {'prereg': prereg, 'english_songs_with_word_starts': len(cand),
            'songs_qualifying_duration_2s': len(qual), 'songs_scored': len(songs), 'counts': dict(cnt),
            'test_words': {'kept': len(K), 'dropped': len(D)},
            'chance_baseline_kept_shift_0.37s': rate(K, 'shift_pass'),
@@ -130,7 +130,7 @@ def main():
            'gate1': gate,
            'secondary_30': {'songs': sec_songs, 'n': len(sec), 'passed': sum(r['pass'] for r in sec)},
            'per_song': per_song}
-    (HERE / 'gate1_lrclib.json').write_text(json.dumps(out, indent=1))
+    (HERE / out_name).write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != 'per_song'}, indent=1))
 
 
