@@ -1193,3 +1193,22 @@ Next: F3/F4 per owner decision; HV1/HV2 are withdrawn, so F3's Task K step needs
 
 Wording rule from D11 for the write-up: F2 leaves song-derived intention UNTESTED (not "songs carry
 no intention"); the F2 result is "a rate-only cue adds nothing over prompted Qwen3".
+
+### D11 song re-test (prereg 5g) - done (Gate 1 FAIL; the song null is final) - 2026-12-17 KST
+Did: checked for vocal-stem note onsets (the pipeline had none), computed them with Basic Pitch 0.4.0
+defaults on the 118 vocal stems (CPU), matched them to syllables and re-ran Gate 1 once, as registered
+in 5g (ef46b17) with code committed before any onset existed (02c989e; one import fix after that, no logic change).
+Numbers (`phase5_voice/l1/gate1_5g.json`, `gate1_5g_old_onsets.json`, `onset_words_summary.json`):
+- Kept words within one 16th note of LRCLIB: 0.717 [0.626, 0.808]; needed 0.90. Before (5d): 0.718.
+- Dropped words 0.561 [0.444, 0.678]; difference 0.157 [0.062, 0.257] (this criterion passes); chance 0.062.
+- 57.3% of the 43,028 words dropped (18,382 kept); the limit is 40%, so the drop rule also fails.
+- The same kept words with their old onsets score 0.740, so the vocal onsets did not improve timing.
+Gate: Gate 1 FAIL (kept rate and drop rule). Thresholds unchanged. No Task K data was read. By the owner's
+D11 rule no further variant is tried and no word-level song test is registered.
+What this does and does not show: word timing in these songs was measured three ways (5c, 5d, 5g) and never reached
+the bar, so whether artists' word placement carries intention was never tested. LRCLIB, the reference, has timing
+errors of its own that are not measured here. The final null is "no usable song cue", not "songs carry no intention".
+Integrity: 773 protected inputs unchanged (`l1/hash_check_5g.json`).
+Files changed: prereg.md (5g), DECISIONS.md (D11-a), l1/{vocal_onsets,onset_words}.py, gate1_lrclib.py (output name as
+an argument; 5d result reproduces byte for byte), hash_inputs.py (parallel), the JSON files above.
+Needs owner: nothing. Next: the product track only.

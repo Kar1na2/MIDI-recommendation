@@ -12,6 +12,11 @@ from phase1_recommendation.paths import repo_path  # noqa: E402
 TOL, MERGE_S, STOP = 0.25, 0.050, 0.40
 
 
+def bpos(bt, t):      # same as gate1_lrclib.bpos (that module needs PyYAML, which voice-feat lacks)
+    i = bisect.bisect_right(bt, t) - 1
+    return None if i < 0 or i + 1 >= len(bt) else i + (t - bt[i]) / (bt[i + 1] - bt[i])
+
+
 def merge(on):
     out = []
     for t in sorted(on):
@@ -44,7 +49,6 @@ def match(syl, ons):
 def build():
     from textfeat import syl, tok
     from phase3_pipeline.pipeline.beats import select_grid
-    from gate1_lrclib import bpos
     inv = {r['track_id']: r for r in csv.DictReader(open(ROOT / 'phase5_voice/inventory/per_song.csv'))}
     dirs = [repo_path('voice_data', 'l1', d) for d in ('agreed_5g', 'agreed_5g_old')]
     for d in dirs:

@@ -23,6 +23,7 @@ F2 reference: prompted Qwen3 arousal 48/56, given-word focus 2/24, UTMOS 3.74; F
 
 Reading: copying Qwen3's pitch shift uses up the pitch cap and costs emphasis. The spectrum shape carries much of the arousal.
 Ten variants were tried on the same 60 sentences, so differences of 1-3 items are within noise and the best row is optimistic.
+WER of the chosen variant e: 0.0041 (A 0.0027), inside the +2 point limit.
 Valence direction stays near chance (23-26 of 47) in every variant.
 
 ## Focus planner, set U (word not given), 54 dev sentences (18 L3 + 36 F2)
