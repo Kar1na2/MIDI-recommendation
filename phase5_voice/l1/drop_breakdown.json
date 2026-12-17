@@ -1,0 +1,181 @@
+{
+ "prereg": "phase5_voice/prereg.md section 5c step 1",
+ "words": 43028,
+ "dropped": 33394,
+ "drop_rate": 0.776099284187041,
+ "by_text_category": {
+  "no_asr_reference": {
+   "words": 18697,
+   "dropped": 13809,
+   "drop_rate": 0.7385676846552923,
+   "share_of_all_dropped": 0.41351739833503026
+  },
+  "text_match": {
+   "words": 13777,
+   "dropped": 10187,
+   "drop_rate": 0.739420773753357,
+   "share_of_all_dropped": 0.3050548002635204
+  },
+  "text_mismatch": {
+   "words": 1019,
+   "dropped": 856,
+   "drop_rate": 0.8400392541707556,
+   "share_of_all_dropped": 0.025633347307899623
+  },
+  "whisperx_text": {
+   "words": 9535,
+   "dropped": 8542,
+   "drop_rate": 0.8958573675930781,
+   "share_of_all_dropped": 0.25579445409354973
+  }
+ },
+ "by_style": {
+  "rap": {
+   "words": 15609,
+   "dropped": 11153,
+   "drop_rate": 0.7145236722403742,
+   "share_of_all_dropped": 0.33398215248248186
+  },
+  "sung": {
+   "words": 27391,
+   "dropped": 22213,
+   "drop_rate": 0.810959804315286,
+   "share_of_all_dropped": 0.6651793735401569
+  },
+  "unknown": {
+   "words": 28,
+   "dropped": 28,
+   "drop_rate": 1.0,
+   "share_of_all_dropped": 0.0008384739773612027
+  }
+ },
+ "cross_text_x_style": {
+  "text_match|sung": {
+   "words": 7959,
+   "dropped": 6280
+  },
+  "text_match|rap": {
+   "words": 5790,
+   "dropped": 3879
+  },
+  "text_match|unknown": {
+   "words": 28,
+   "dropped": 28
+  },
+  "text_mismatch|sung": {
+   "words": 535,
+   "dropped": 463
+  },
+  "text_mismatch|rap": {
+   "words": 484,
+   "dropped": 393
+  },
+  "whisperx_text|sung": {
+   "words": 6610,
+   "dropped": 5911
+  },
+  "whisperx_text|rap": {
+   "words": 2925,
+   "dropped": 2631
+  },
+  "no_asr_reference|sung": {
+   "words": 12287,
+   "dropped": 9559
+  },
+  "no_asr_reference|rap": {
+   "words": 6410,
+   "dropped": 4250
+  }
+ },
+ "by_status": {
+  "kept": 9634,
+  "dropped_conf": 33101,
+  "unalignable": 282,
+  "align_failed": 11
+ },
+ "repeat_or_tag_lines": {
+  "lines": 0,
+  "of_lines": 6135
+ },
+ "missing_text": {
+  "songs": 113,
+  "median_share": 0.0,
+  "songs_share_ge_0.25": 0
+ },
+ "per_song_drop_rate_quantiles": [
+  0.6957060521790817,
+  0.8058160338610194,
+  0.8914335664335664
+ ],
+ "artists": 94,
+ "artists_top10_by_dropped": {
+  "KISS OF LIFE": {
+   "words": 1349,
+   "dropped": 1193,
+   "drop_rate": 0.8843587842846553,
+   "share_of_all_dropped": 0.03572498053542553
+  },
+  "Connor Price": {
+   "words": 1919,
+   "dropped": 1186,
+   "drop_rate": 0.618030224075039,
+   "share_of_all_dropped": 0.03551536204108523
+  },
+  "aespa": {
+   "words": 1192,
+   "dropped": 1126,
+   "drop_rate": 0.9446308724832215,
+   "share_of_all_dropped": 0.03371863208959693
+  },
+  "BABYMONSTER": {
+   "words": 1307,
+   "dropped": 1095,
+   "drop_rate": 0.837796480489671,
+   "share_of_all_dropped": 0.03279032161466132
+  },
+  "Kendrick Lamar": {
+   "words": 1499,
+   "dropped": 1030,
+   "drop_rate": 0.6871247498332221,
+   "share_of_all_dropped": 0.030843864167215667
+  },
+  "Rihanna": {
+   "words": 959,
+   "dropped": 883,
+   "drop_rate": 0.9207507820646507,
+   "share_of_all_dropped": 0.026441875786069352
+  },
+  "Meghan Trainor": {
+   "words": 969,
+   "dropped": 839,
+   "drop_rate": 0.8658410732714138,
+   "share_of_all_dropped": 0.025124273821644606
+  },
+  "Future": {
+   "words": 989,
+   "dropped": 838,
+   "drop_rate": 0.8473205257836198,
+   "share_of_all_dropped": 0.025094328322453136
+  },
+  "50 Cent": {
+   "words": 807,
+   "dropped": 650,
+   "drop_rate": 0.80545229244114,
+   "share_of_all_dropped": 0.01946457447445649
+  },
+  "21 Savage": {
+   "words": 756,
+   "dropped": 649,
+   "drop_rate": 0.8584656084656085,
+   "share_of_all_dropped": 0.019434628975265017
+  }
+ },
+ "rule": {
+  "recall_min": 0.5,
+  "rap_syllables_per_s": 4.0
+ },
+ "decision": {
+  "text_mismatch_share_of_dropped": 0.025633347307899623,
+  "text_fix_first": false
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "prereg": "phase5_voice/prereg.md 5e (1)",
+ "junctures": 42148,
+ "breaks": 5255,
+ "artists": 94,
+ "params": {
+  "max_iter": 300,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31,
+  "random_state": 20261212
+ },
+ "threshold_max_f1_oof": 0.33,
+ "oof_f1_at_threshold": 0.64236204878927,
+ "oof_auroc": 0.9203112619534934,
+ "songs_punctuation_only_f1": 0.06315357801927414,
+ "note": "threshold fixed here, before any LibriTTS data is scored"
+}

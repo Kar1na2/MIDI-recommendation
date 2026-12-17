@@ -3,72 +3,46 @@ __pycache__/
 *.pyc
 .env
 
-# Local media, environments, and tool builds
+# Audio: /audio holds local media only (paths.toml [audio]) and is never tracked. The 75 MP3s
+# tracked in docs/audio until 2026-12-09 now live untracked in audio/site-previews/.
 /audio/
-/k-indie/
-/stems/
-/midi/
-/merged/
+
+# Ignored working data, logs and local toolchain builds inside the phases (paths.toml [data], [tools]).
+# The authored design notes under phase1_recommendation/data/output/analysis/*.md stay local too: they
+# left the index in e812719 (2026-11-15); their last tracked copies are at e812719^.
+/phase1_recommendation/data/
+/phase1_recommendation/logs/
+/phase1_recommendation/tools/adtlib-env/
+/phase1_recommendation/tools/python3.7-base/
+/phase1_recommendation/tools/vamp-build/vamp-plugin-sdk/
+/phase1_recommendation/tools/vamp-build/nnls-chroma/
+/phase1_recommendation/tools/vamp-plugins/
+/phase1_recommendation/archive/liked_songs.json
+/phase1_recommendation/ground_truth_anchor/*/*.wav
+/phase1_recommendation/ground_truth_anchor/*/*.mid
+/phase2_onion/data/
+/phase2_onion/logs/
+/phase3_pipeline/outputs/
+/phase3_pipeline/genius_cache/
+/phase3_pipeline/logs/
+
+# Local per-file hash manifests of the protected outputs (both reorganisations)
+/phase1_recommendation/reorg/hashes/
+
+# Environments and credentials caches
 .venv/
 .cache
 .spotify-cache*
-/liked-audio/
-/archive/liked_songs.json
-/run-logs/
-tools/adtlib-env/
-tools/python3.7-base/
-tools/vamp-build/vamp-plugin-sdk/
-tools/vamp-build/nnls-chroma/
-tools/vamp-plugins/
-/chords/
-/corrected/
-# Exception: the analysis design docs under output/analysis/ are authored
-# reasoning/methodology (which empirical choice was made and why, bugs
-# found and fixed), not regenerable pipeline output like the rest of
-# output/ - checked in for the same reason ground_truth/ is, below. The
-# CSVs alongside them (chord_sequences.csv, note_similarity_matrix.csv,
-# etc.) stay ignored - regenerable via `make build-chord-sequences` /
-# `make run-note-alignment` / etc. from the committed scripts. Git can't
-# re-include a file whose parent directory is itself ignored, so /output/
-# is excluded one level down (/output/*), not as a whole directory, to
-# leave room for these nested re-includes.
-/output/*
-!/output/analysis/
-/output/analysis/*
-!/output/analysis/*.md
-# The Meaningless Love experiment report and Tidal sketch are authored,
-# reproducible review artifacts; its audio diagnostics and intermediate CSVs
-# remain local generated analysis output.
-!/output/analysis/meaningless_love/
-/output/analysis/meaningless_love/*
-!/output/analysis/meaningless_love/*.md
-!/output/analysis/meaningless_love/*.tidal
-# The arpeggio transcription/search report is authored review material; keep
-# downloaded models, transcriptions, reference scores, and CSVs local.
-!/output/analysis/arpeggio_experiment/
-/output/analysis/arpeggio_experiment/*
-!/output/analysis/arpeggio_experiment/REPORT.md
-ground_truth_anchor/*/*.wav
-ground_truth_anchor/*/*.mid
 
-# Generated local review catalog. Private lyrics/models remain under output/.
-/preview/rhythm-layers/data.json
-/preview/rhythm-layers/diagnostics/
+# Long-running batch state and logs
+/phase3_pipeline/batch/*.pid
+/phase3_pipeline/batch/daemon.log
+/phase3_pipeline/library/*.pid
+/phase3_pipeline/library/daemon.log
 
-# Retired outputs stay on disk, including authored historical review artifacts.
-/output/
-/docs/data/
-/preview/rhythm-layers/
-/instrumentals/audio/
-/instrumentals/stems/
-/instrumentals/.partial/
-/instrumentals/catalog.json
-/instrumentals/catalog.sqlite*
-/midi_backup_pre_onset_fix/
-
-# New model caches, private lyric text, diagnostic crops and analysis results.
-/outputs/
-/data/genius_html/
+# Frontend: generated export (frontend/export_site.mjs) and scratch beside the pages-deploy worktree
+/frontend/site-export/
+/frontend/scratch/
 
 # Local tools and caches
 /.codex-attachments/
@@ -81,11 +55,12 @@ ground_truth_anchor/*/*.mid
 **/scratch/
 **/vendor/
 
-# Generated media and model weights
+# Generated media and model weights (no exceptions: no audio is tracked)
 *.wav
 *.flac
 *.mp3
 *.m4a
+*.ogg
 *.parquet
 *.safetensors
 *.bin
@@ -93,88 +68,7 @@ ground_truth_anchor/*/*.mid
 *.ckpt
 *.onnx
 *.pb
-# Existing published audio is intentionally tracked.
-!/docs/audio/163braces-lyrics-music-video.mp3
-!/docs/audio/1nonly-meaningless-love-official-music-video.mp3
-!/docs/audio/aespa-wda-whole-different-animal-feat-g-dragon-mv.mp3
-!/docs/audio/alice-u-official-video.mp3
-!/docs/audio/art-clip-youra-rawww.mp3
-!/docs/audio/bad-boy.mp3
-!/docs/audio/beast-on-rainy-days-lyrics-eng-rom-han.mp3
-!/docs/audio/bridge-collective-the-wonderful-blood.mp3
-!/docs/audio/broken.mp3
-!/docs/audio/creepy-nuts-mirage-official-music-video-op-theme-to-call-of.mp3
-!/docs/audio/dancing-in-my-closet-feat.mp3
-!/docs/audio/download.mp3
-!/docs/audio/emotional-oranges-not-worth-it-audio.mp3
-!/docs/audio/fendi-2.mp3
-!/docs/audio/g0nny-last-scene-mv.mp3
-!/docs/audio/get-up.mp3
-!/docs/audio/glass-animals-take-a-slice-lyrics.mp3
-!/docs/audio/halcali-summer-official-music-video.mp3
-!/docs/audio/heize-and-july-feat-dean-dj-friz-mv.mp3
-!/docs/audio/heize-jenga-feat-gaeko-mv.mp3
-!/docs/audio/heize-love-virus-feat-i-m-mv.mp3
-!/docs/audio/honey-see-you-isterif-turkce-ceviri.mp3
-!/docs/audio/honeymoon-un-deux-trois-piano-version.mp3
-!/docs/audio/ice-cube.mp3
-!/docs/audio/im-ballin.mp3
-!/docs/audio/imagine-dragons-bones-official-music-video.mp3
-!/docs/audio/imagine-dragons-natural.mp3
-!/docs/audio/imagine-dragons-sharks-official-music-video.mp3
-!/docs/audio/infinite-requiem-deoksoon.mp3
-!/docs/audio/irias-live-or-die.mp3
-!/docs/audio/irving-berlin-puttin-on-the-ritz.mp3
-!/docs/audio/kanye-west-heartless.mp3
-!/docs/audio/kanye-west-power.mp3
-!/docs/audio/kanye-west-stronger.mp3
-!/docs/audio/karma.mp3
-!/docs/audio/last-surprise.mp3
-!/docs/audio/live-cilp-between-walls-agwi-suyo.mp3
-!/docs/audio/live-cilp-lano-agwi-suyo.mp3
-!/docs/audio/live-clip-luina-agwi-suyo.mp3
-!/docs/audio/lyrics-dean-dayfly-ft-sulli-rad-museum.mp3
-!/docs/audio/lyrics-video.mp3
-!/docs/audio/mac-miller-self-care.mp3
-!/docs/audio/meovv-ddi-ro-ri-mv.mp3
-!/docs/audio/metric-lost-kitten-official-lyric-video.mp3
-!/docs/audio/milena-night-train.mp3
-!/docs/audio/minecraft-ost-pigstep-flyxthekid-remix.mp3
-!/docs/audio/mv-hyukoh-wi-ing-wi-ing.mp3
-!/docs/audio/mv-jannabi-for-lovers-who-hesitate.mp3
-!/docs/audio/mv-punch-sometimes.mp3
-!/docs/audio/mv-youra-mimi.mp3
-!/docs/audio/my-broken-heart.mp3
-!/docs/audio/no-jam.mp3
-!/docs/audio/nocturne-in-b-flat-minor-op-9-no-1.mp3
-!/docs/audio/off-the-feed.mp3
-!/docs/audio/olivia-marsh-paraglider-official-mv.mp3
-!/docs/audio/ph-1-54321-feat-haewon-of-nmixx-color-coded-lyrics.mp3
-!/docs/audio/pinyin-lyricsawalk-music.mp3
-!/docs/audio/quarto-de-hotel-vibed-out.mp3
-!/docs/audio/riches.mp3
-!/docs/audio/riddle-feat-khundi-panda.mp3
-!/docs/audio/rua-young-yesh.mp3
-!/docs/audio/sennarinkontinuummusic-videoto-be-hero-x.mp3
-!/docs/audio/so-yoon-x-phum-viphurit-wings-official-mv.mp3
-!/docs/audio/song.mp3
-!/docs/audio/starjunk-95-state-your-name.mp3
-!/docs/audio/still-with-you.mp3
-!/docs/audio/sunshine.mp3
-!/docs/audio/the-marias-hush.mp3
-!/docs/audio/the-rod-4k-lyrics.mp3
-!/docs/audio/time-to.mp3
-!/docs/audio/visualizer-milena-oh-rosy.mp3
-!/docs/audio/when-night-is-falling.mp3
-!/docs/audio/why-do-we-fall-in-love.mp3
-!/docs/audio/yaeji-raingurl.mp3
-!/docs/audio/youra-ral-9002-feat-heize-color-coded-lyrics-hanromeng.mp3
 
-# Long-running batch state and logs
-/batch/*.pid
-/batch/daemon.log
-/library/*.pid
-/library/daemon.log
-
-# Generated by frontend/export_site.mjs
-/frontend/site-export/
+# Phase 5 voice: working data, corpora, model weights (generated speech lives in ignored /audio/voice/)
+/phase5_voice/data/
+/phase5_voice/model_cache/

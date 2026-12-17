@@ -1,0 +1,71 @@
+{
+ "kokoro": {
+  "controlled": {
+   "E_dur": 0.11015051440655288,
+   "E_pause": 0.19742445231132316,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "null_reference": {
+   "E_dur": 0.24999999999999994,
+   "E_pause": 0.6651815091028737,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "threshold": 0.2,
+  "pass": true,
+  "aligner": "torchaudio.pipelines.MMS_FA",
+  "wer_controlled": 0.016666666666666666,
+  "whisper": "faster-whisper large-v3 fp16 (CTranslate2)",
+  "wer_default": 0.0,
+  "control_demo": {
+   "sentence": 1,
+   "word": "money",
+   "f0_scale": 1.25,
+   "requested_f0_change_semitones": 3.863137138648348,
+   "word_f0_change_semitones": 3.1853410546553107,
+   "others_f0_change_semitones": -0.0394261330359795,
+   "n_offset": 1.0,
+   "word_rms_change_db": 1.5898486886723653,
+   "others_rms_change_db": -0.19826196031329246,
+   "f0_tracker": "Praat autocorrelation pitch via parselmouth, 5 ms step, 75-600 Hz"
+  },
+  "rtf_default": 0.01794717066867608,
+  "rtf_controlled_incl_prediction_pass": 0.02790616014962797,
+  "peak_vram_mb": {
+   "kokoro_torch_allocated": 669.9,
+   "mms_fa_torch_allocated": 1333.3,
+   "whisper_device_used_delta_nvidia_smi": 4138,
+   "note": "torch numbers = torch.cuda.max_memory_allocated (excludes CUDA context); Whisper = nvidia-smi memory.used peak minus idle baseline (1157 MiB), 500 ms sampling"
+  },
+  "weights": {
+   "tts": "hexgrad/Kokoro-82M (Apache-2.0), voice af_heart",
+   "aligner": "torchaudio MMS_FA",
+   "asr": "Systran/faster-whisper-large-v3 (MIT)"
+  },
+  "dev_sentences_interface_check": {
+   "E_dur": 0.0627,
+   "E_pause": 0.1491,
+   "null_E_dur": 0.25,
+   "null_E_pause": 0.3986,
+   "note": "2 non-registered sentences, run before the registered set; scores in phase5_voice/data/phase0/kokoro/dev_score.txt (ignored)"
+  }
+ },
+ "kokoro1c": {
+  "controlled": {
+   "E_dur": 0.10979927611959583,
+   "E_pause": 0.4471570285926872,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "null_reference": {
+   "E_dur": 0.24999999999999994,
+   "E_pause": 0.6651815091028737,
+   "n_words": 60,
+   "n_pauses": 10
+  },
+  "threshold": 0.2,
+  "pass": false,
+  "aligner": "torchaudio.pipelines.MMS_FA"
+ }
+}

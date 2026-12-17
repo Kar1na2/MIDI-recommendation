@@ -5,16 +5,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCSV } from './model.mjs';
+import paths from '../phase1_recommendation/paths.cjs';
+const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
 const webRoot = path.dirname(fileURLToPath(import.meta.url));
-const root = path.dirname(webRoot);
-const originals = new Set(parseCSV(fs.readFileSync(path.join(root, 'mvp/sample.csv'), 'utf8')).map(s => s.id));
+const root = paths.ROOT;
+const originals = new Set(parseCSV(fs.readFileSync(paths.repoPath('mvp', 'sample.csv'), 'utf8')).map(s => s.id));
 if (originals.size !== 300) throw new Error(`Expected 300 original songs, got ${originals.size}.`);
-const extraRows = parseCSV(fs.readFileSync(path.join(root, 'mvp_325/summary.csv'), 'utf8')).filter(s => s.cohort === 'pilot');
+const extraRows = parseCSV(fs.readFileSync(paths.repoPath('mvp_325', 'summary.csv'), 'utf8')).filter(s => s.cohort === 'pilot');
 if (extraRows.length !== 25 || new Set(extraRows.map(s => s.track_id)).size !== 25 || extraRows.some(s => originals.has(s.track_id))) throw new Error('The 25 additional song IDs are missing, duplicated, or overlap the original catalog.');
 const extra = [], skipped = [];
 for (const row of extraRows) {
-  const dir = path.join(root, 'mvp_325/songs', row.track_id);
+  const dir = paths.repoPath('mvp_325', 'songs', row.track_id);
   try {
     const read = name => JSON.parse(fs.readFileSync(path.join(dir, name + '.json'), 'utf8'));
     const report = read('report'), beats = read('beats'), patterns = read('patterns');
@@ -33,7 +35,7 @@ for (const row of extraRows) {
 }
 const extraIds = new Set(extra.map(s => s.id));
 const ids = new Set([...originals, ...extraIds]);
-function songDir(id) { return extraIds.has(id) ? path.join(root, 'mvp_325/songs', id) : path.join(root, 'outputs', id); }
+function songDir(id) { return extraIds.has(id) ? paths.repoPath('mvp_325', 'songs', id) : paths.repoPath('outputs', id); }
 const staticFiles = new Map(['index.html', 'styles.css', 'app.mjs', 'model.mjs', 'player.mjs', 'summaries.mjs', 'emotion.mjs', 'emotion_view.mjs', 'emotion_readings.mjs', 'music_readings.mjs'].map(f => ['/' + f, path.join(webRoot, f)]));
 staticFiles.set('/', path.join(webRoot, 'index.html'));
 const dataFiles = new Set(['report.json', 'beats.json', 'lyrics.json', 'patterns.json', 'layers.json']);
@@ -42,9 +44,10 @@ function sourceAudio(id, dir = songDir(id)) {
   const record = JSON.parse(fs.readFileSync(path.join(dir, 'tuning.json'), 'utf8'));
   const source = record.data?.source_audio_path;
   if (typeof source !== 'string' || !source.startsWith('/mnt/d/')) throw new Error('The source MP3 has no supported explicit /mnt/d/ path.');
-  const absolute = path.resolve('D:/', source.slice('/mnt/d/'.length));
-  const rel = path.relative(path.join(root, 'liked-audio'), absolute);
-  if (rel.startsWith('..') || path.isAbsolute(rel) || path.extname(absolute).toLowerCase() !== '.mp3') throw new Error('The registered source is outside liked-audio or is not an MP3.');
+  // Recorded before the reorganisations (liked-audio/...): resolve to today's location via the path map.
+  const absolute = paths.currentPath(path.resolve('D:/', source.slice('/mnt/d/'.length)));
+  const rel = path.relative(paths.repoPath('liked_audio'), absolute);
+  if (rel.startsWith('..') || path.isAbsolute(rel) || path.extname(absolute).toLowerCase() !== '.mp3') throw new Error('The registered source is outside audio/originals/liked or is not an MP3.');
   return absolute;
 }
 function sendError(res, status, message) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ error: message })); }
@@ -54,7 +57,7 @@ const server = http.createServer((req, res) => {
   try {
     if (url.pathname === '/catalog/additions') { res.writeHead(200, {'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store'}); return res.end(JSON.stringify({extra, skipped})); }
     if (staticFiles.has(url.pathname)) file = staticFiles.get(url.pathname);
-    else if (['/mvp/sample.csv', '/mvp/summary.csv'].includes(url.pathname)) file = path.join(root, url.pathname.slice(1));
+    else if (['/mvp/sample.csv', '/mvp/summary.csv'].includes(url.pathname)) file = paths.repoPath('mvp', path.basename(url.pathname));  // URL keeps its /mvp/ prefix
     else {
       const emotion = url.pathname.match(/^\/data\/emotion\/([A-Za-z0-9]+)(\.readings)?\.json$/);
       const match = url.pathname.match(/^\/outputs\/([A-Za-z0-9]+)\/([^/]+)$/);

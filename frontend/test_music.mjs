@@ -4,9 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { musicCalibration, buildMusicSections, featureReading, musicAgreement, movement, musicSummary, isMusicFeature, energyWords } from './music_readings.mjs';
+import paths from '../phase1_recommendation/paths.cjs';
+const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const folder = path.join(root, 'frontend/data/emotion');
+const root = paths.ROOT;
+const folder = paths.repoPath('frontend', 'data/emotion');
 const id = '6QIY4JAyzPH6UuFsyndaPs';
 const read = async filename => JSON.parse(await fs.readFile(filename, 'utf8'));
 const attitude = () => read(path.join(folder, `${id}.readings.json`));
@@ -22,7 +24,7 @@ test('ATTITUDE Bridge 1 preserves all three model scores, a calm consensus and s
     assert.equal(bridge.models[role].windows.length, bridge.consensusWindows.length);
     assert.ok(bridge.models[role].windows.every(p => p.start_s >= 128.02 && p.start_s < 140.42000000000002));
   }
-  const source = await read(path.join(root, 'emotion_r2/songs', id, 'sections.json'));
+  const source = await read(paths.repoPath('emotion_r2', 'songs', id, 'sections.json'));
   const row = source.sections.find(s => s.section_id === 'lyric-0007');
   for (const role of ['M1', 'M2', 'M3']) {
     assert.equal(bridge.models[role].raw, row.raw[`${role}_arousal`]);
@@ -96,13 +98,13 @@ test('model disagreement identifies the differing model without using a mood mix
 
 test('model notes, explanation values and feature references come from supplied files', async () => {
   const models = await read(path.join(folder, 'models.json'));
-  const source = await read(path.join(root, 'emotion_r2/models_amended.json'));
+  const source = await read(paths.repoPath('emotion_r2', 'models_amended.json'));
   for (const role of ['M1', 'M2', 'M3']) {
     const target = models.models.find(m => m.role === role), original = source.models.find(m => m.role === role);
     assert.equal(target.id, original.id); assert.equal(target.card, original.card);
     assert.equal(target.trainingData, original.training_data || null);
   }
-  const checks = (await read(path.join(root, 'emotion_r2/validation/explanation_checks.json'))).background_arousal;
+  const checks = (await read(paths.repoPath('emotion_r2', 'validation/explanation_checks.json'))).background_arousal;
   for (const feature of models.musicContext.leadingFeatures) {
     const original = checks.full.permutation_importance.find(f => f.feature === feature.feature);
     assert.equal(feature.meanR2Drop, original.mean_r2_drop);

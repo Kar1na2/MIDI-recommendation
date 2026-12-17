@@ -8,8 +8,10 @@ import { buildEmotionData, localCatalog, sourceFolder, dataFolder } from './buil
 import { sectionWindow, selectedEmotionSections, overlaps, describeValue, missingLabel, curvePaths, corpusCallout } from './emotion.mjs';
 import { percentile, percentileBand, makeCalibration, buildSongReadings, wordsAgreement, musicTrend, readingWords, togetherLabel } from './emotion_readings.mjs';
 import { renderEmotion, updateEmotionTime, appendEmotionDetails } from './emotion_view.mjs';
+import paths from '../phase1_recommendation/paths.cjs';
+const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const root = paths.ROOT;
 const section = (overrides = {}) => ({ section_id: 'lyric-0000', label: 'Verse 1', start_s: 2.25, end_s: 7.75, set: 'primary', words_valence_z: null, background_arousal_z: 0,
   experimental: { voice_valence: null, voice_arousal: null, background_valence: null }, available_models: { words_valence: 0, background_arousal: 3, voice_valence: 0, voice_arousal: 0 }, confidence: null, reasons: [], relation: null, ...overrides });
 
@@ -55,7 +57,7 @@ test('coverage agrees with the actual frontend catalog, scores and instrumental 
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (data) withFile++;
     if (data?.sections.some(s => [s.words_valence_z, s.background_arousal_z, s.experimental.voice_arousal, s.experimental.voice_valence].some(Number.isFinite))) withScores++;
-    const folder = song.summary.cohort === 'pilot' ? 'mvp_325/songs' : 'outputs';
+    const folder = song.summary.cohort === 'pilot' ? rel('mvp_325', 'songs') : rel('outputs');
     try {
       const report = JSON.parse(await fs.readFile(path.join(root, folder, song.id, 'report.json'), 'utf8'));
       if (report.ring1_source === 'instrumental' && !report.lyric_sections?.length) instrumentals++;
@@ -69,7 +71,7 @@ test('coverage agrees with the actual frontend catalog, scores and instrumental 
 test('Genius markers are copied only from existing supplied categories', async () => {
   const manifest = JSON.parse(await fs.readFile(path.join(dataFolder, 'manifest.json'), 'utf8'));
   const id = '01prGWjCTxKBxJc400zwvQ';
-  const source = JSON.parse(await fs.readFile(path.join(root, 'emotion_r2/songs', id, 'sections.json'), 'utf8'));
+  const source = JSON.parse(await fs.readFile(paths.repoPath('emotion_r2', 'songs', id, 'sections.json'), 'utf8'));
   assert.deepEqual(manifest.tracks[id].geniusSections, Object.fromEntries(source.sections.filter(s => ['chorus', 'verse'].includes(s.genius_category)).map(s => [s.section_id, s.genius_category])));
   assert.equal(manifest.tracks[id].geniusSections['lyric-0001'], undefined);
 });
@@ -347,7 +349,7 @@ test('generated display data never embeds a source section-text string', async (
   assert.equal(ids.length, 325);
   for (const id of ids) {
     let privateData;
-    try { privateData = JSON.parse(await fs.readFile(path.join(root, 'emotion_r2/private', `${id}.json`), 'utf8')); }
+    try { privateData = JSON.parse(await fs.readFile(paths.repoPath('emotion_r2', 'private', `${id}.json`), 'utf8')); }
     catch (error) { if (error.code === 'ENOENT') continue; throw error; }
     const display = await Promise.all([`${id}.json`, `${id}.readings.json`].map(name => fs.readFile(path.join(dataFolder, name), 'utf8').then(JSON.parse)));
     const strings = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -391,7 +393,7 @@ test('all Part B missing-text sections retain null scores, energy, uncertainty a
     const [emotion, readings, registered] = await Promise.all([
       fs.readFile(path.join(dataFolder, name), 'utf8').then(JSON.parse),
       fs.readFile(path.join(dataFolder, `${id}.readings.json`), 'utf8').then(JSON.parse),
-      fs.readFile(path.join(root, 'emotion_r2/display/l1_readings', `${id}.json`), 'utf8').then(JSON.parse)
+      fs.readFile(paths.repoPath('emotion_r2', 'display/l1_readings', `${id}.json`), 'utf8').then(JSON.parse)
     ]);
     const displayById = new Map(registered.sections.map(row => [row.section_id, row]));
     for (const source of emotion.sections) {

@@ -7,15 +7,17 @@ import { makeCalibration, buildSongReadings } from './emotion_readings.mjs';
 import { musicCalibration, calibrationSummary as musicCalibrationSummary, buildMusicSections, isMusicFeature } from './music_readings.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import paths from '../phase1_recommendation/paths.cjs';
+const rel = (...a) => paths.relPath(...a).split(path.sep).join('/');
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-export const sourceFolder = path.join(root, 'emotion_r2/digest/frontend_data');
-export const dataFolder = path.join(root, 'frontend/data/emotion');
+const root = paths.ROOT;
+export const sourceFolder = path.join(root, rel('emotion_r2', 'digest/frontend_data'));
+export const dataFolder = path.join(root, rel('frontend', 'data/emotion'));
 
 export async function localCatalog() {
   process.env.BEPOP_AUDIT = '1';
   const { extra } = await import('./server.mjs');
-  const [sample, summary] = await Promise.all(['sample', 'summary'].map(name => fs.readFile(path.join(root, 'mvp', `${name}.csv`), 'utf8')));
+  const [sample, summary] = await Promise.all(['sample', 'summary'].map(name => fs.readFile(path.join(root, rel('mvp'), `${name}.csv`), 'utf8')));
   return [...buildCatalog(sample, summary), ...extra];
 }
 
@@ -32,7 +34,7 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
     // Copy bytes, including all nulls and source section boundaries.
     await fs.writeFile(path.join(destination, `${data.track_id}.json`), bytes);
     let sections = [];
-    try { sections = JSON.parse(await fs.readFile(path.join(metadataRoot, 'emotion_r2/songs', data.track_id, 'sections.json'), 'utf8')).sections; }
+    try { sections = JSON.parse(await fs.readFile(path.join(metadataRoot, rel('emotion_r2', 'songs'), data.track_id, 'sections.json'), 'utf8')).sections; }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     entries.push({ data, sections });
     tracks[data.track_id] = {
@@ -47,11 +49,11 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
   await fs.writeFile(path.join(destination, 'calibration.json'), JSON.stringify(calibrationSummary, null, 2) + '\n');
   const musicReference = musicCalibration(entries);
   await fs.writeFile(path.join(destination, 'musicCalibration.json'), JSON.stringify(musicCalibrationSummary(musicReference), null, 2) + '\n');
-  const windowFolder = path.join(root, 'frontend/scratch/music-windows');
+  const windowFolder = path.join(root, rel('frontend_scratch', 'music-windows'));
   let windowExport = { availableSongs: 0, failedSongs: {}, windows: 0, readerError: 'Window export unavailable for this build root.' };
   if (metadataRoot === root) {
     const linuxPath = value => value.replaceAll('\\', '/').replace(/^([A-Za-z]):/, (_, drive) => `/mnt/${drive.toLowerCase()}`);
-    const pythonArgs = [linuxPath(path.join(root, 'frontend/read_music_windows.py')), '--root', linuxPath(root), '--destination', linuxPath(windowFolder)];
+    const pythonArgs = [linuxPath(path.join(root, rel('frontend', 'read_music_windows.py'))), '--root', linuxPath(root), '--destination', linuxPath(windowFolder)];
     try {
       const { stdout } = process.platform === 'win32'
         ? await promisify(execFile)('wsl.exe', ['-d', 'Ubuntu-22.04', '--exec', '/home/usr/venvs/midi/bin/python', '-B', ...pythonArgs], { windowsHide: true, maxBuffer: 1024 * 1024 })
@@ -65,7 +67,7 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
   let models = [];
   let musicContext = null;
   try {
-    const manifest = JSON.parse(await fs.readFile(path.join(metadataRoot, 'emotion_r2/models_amended.json'), 'utf8'));
+    const manifest = JSON.parse(await fs.readFile(path.join(metadataRoot, rel('emotion_r2', 'models_amended.json')), 'utf8'));
     models = manifest.models.filter(model => ['T1', 'T3', 'L1', 'M1', 'M2', 'M3'].includes(model.role)).map(model => ({
       role: model.role,
       id: model.id,
@@ -82,11 +84,11 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
     if (new Set(models.map(model => model.role)).size !== 6) throw new Error('Expected the six Words and Music model manifest entries.');
   } catch (error) { if (error.code !== 'ENOENT') throw error; }
   try {
-    const checks = JSON.parse(await fs.readFile(path.join(metadataRoot, 'emotion_r2/validation/explanation_checks.json'), 'utf8')).background_arousal;
-    musicContext = { source: 'emotion_r2/validation/explanation_checks.json', sections: checks.n_sections, songs: checks.n_songs, r2: checks.full.oof_r2,
+    const checks = JSON.parse(await fs.readFile(path.join(metadataRoot, rel('emotion_r2', 'validation/explanation_checks.json')), 'utf8')).background_arousal;
+    musicContext = { source: rel('emotion_r2', 'validation/explanation_checks.json'), sections: checks.n_sections, songs: checks.n_songs, r2: checks.full.oof_r2,
       leadingFeatures: checks.full.permutation_importance.filter(feature => isMusicFeature(feature.feature)).slice(0, 5).map(feature => ({ feature: feature.feature, meanR2Drop: feature.mean_r2_drop, positiveFolds: feature.positive_folds, folds: feature.fold_r2_drops.length })) };
   } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  await fs.writeFile(path.join(destination, 'models.json'), JSON.stringify({ source: 'emotion_r2/models_amended.json', models, musicContext }, null, 2) + '\n');
+  await fs.writeFile(path.join(destination, 'models.json'), JSON.stringify({ source: rel('emotion_r2', 'models_amended.json'), models, musicContext }, null, 2) + '\n');
   const musicCoverage = { songsWithSections: 0, sections: 0, scoredSections: 0, sectionsWithAllModels: 0, sectionsWithFeatures: 0, sectionsWithWindows: 0, windowExport };
   for (const entry of entries) {
     const readOptional = async filename => {
@@ -95,9 +97,9 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
     };
     const id = entry.data.track_id;
     const [probabilities, l1, descriptions] = await Promise.all([
-      readOptional(`emotion_r2/display/text_model_probs/${id}.json`),
-      readOptional(`emotion_r2/scores/L1/${id}.json`),
-      readOptional(`emotion_r2/display/l1_readings/${id}.json`)
+      readOptional(rel('emotion_r2', `display/text_model_probs/${id}.json`)),
+      readOptional(rel('emotion_r2', `scores/L1/${id}.json`)),
+      readOptional(rel('emotion_r2', `display/l1_readings/${id}.json`))
     ]);
     for (const source of [probabilities, l1, descriptions]) if (source && source.track_id !== id) throw new Error(`Mismatched track ID for ${id}`);
     for (const section of descriptions?.sections || []) {
@@ -108,7 +110,7 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
     const reading = buildSongReadings(entry.data, entry.sections, calibration, { probabilities, l1, descriptions });
     let windows = { status: 'unavailable', sections: {} };
     if (metadataRoot === root && !windowExport.readerError) {
-      windows = await readOptional(`frontend/scratch/music-windows/${id}.json`) || windows;
+      windows = await readOptional(rel('frontend_scratch', `music-windows/${id}.json`)) || windows;
     }
     reading.music = buildMusicSections(entry, musicReference, windows);
     const musicSections = Object.values(reading.music.sections);
@@ -123,14 +125,14 @@ export async function buildEmotionData({ source = sourceFolder, destination = da
   const withFile = songs.filter(s => tracks[s.id]);
   const instrumentals = [];
   for (const song of songs) {
-    const folder = song.summary?.cohort === 'pilot' ? 'mvp_325/songs' : 'outputs';
+    const folder = song.summary?.cohort === 'pilot' ? rel('mvp_325', 'songs') : rel('outputs');
     try {
       const report = JSON.parse(await fs.readFile(path.join(metadataRoot, folder, song.id, 'report.json'), 'utf8'));
       if (report.ring1_source === 'instrumental' && !report.lyric_sections?.length) instrumentals.push(song.id);
     } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
   const manifest = {
-    source: 'emotion_r2/digest/frontend_data',
+    source: rel('emotion_r2', 'digest/frontend_data'),
     tracks,
     coverage: {
       frontendSongs: songs.length,

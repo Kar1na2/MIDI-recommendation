@@ -1,0 +1,1120 @@
+{
+ "description": "Old -> new repo-relative paths of the 2026-12-08 phase reorganisation (branch reorg/phases, base 91e3427). Entries ending in \"/\" are directory prefixes; the longest matching prefix wins. phase1_recommendation.paths.remap() applies this map, e.g. to the repo-relative names inside protected snapshots such as analysis_v2/v1_snapshot.json.",
+ "base_commit": "91e3427",
+ "moves": [
+  {
+   "old": "archive/",
+   "new": "phase1_recommendation/archive/",
+   "reason": "Spotify liked/playlist import, YouTube download, v0 Basic Pitch prototype (2026-07-23..10-30)"
+  },
+  {
+   "old": "lib/",
+   "new": "phase1_recommendation/lib/",
+   "reason": "chord/note similarity + alignment library (77b4e49, 2026-09-13)"
+  },
+  {
+   "old": "scripts/",
+   "new": "phase1_recommendation/scripts/",
+   "reason": "v1 stage scripts: separation, transcription, chords, correction, export, evaluation, analysis, webexport (77b4e49)"
+  },
+  {
+   "old": "ground_truth/",
+   "new": "phase1_recommendation/ground_truth/",
+   "reason": "hand-labelled transcription ground truth (2026-09-05)"
+  },
+  {
+   "old": "ground_truth_anchor/",
+   "new": "phase1_recommendation/ground_truth_anchor/",
+   "reason": "anchor excerpts for transcription evaluation (2026-09-05; media ignored)"
+  },
+  {
+   "old": "docs/",
+   "new": "phase1_recommendation/bepop_site/",
+   "reason": "bepop static site: similarity UI (875026a, 2026-09-14) + phase-2 experiment/layer pages; docs/data travels with it"
+  },
+  {
+   "old": "docs/history/LIKED_SONGS_IMPORT_NOTES.md",
+   "new": "phase1_recommendation/history/LIKED_SONGS_IMPORT_NOTES.md",
+   "reason": "1,128-song liked import notes (78c514b)"
+  },
+  {
+   "old": "LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md",
+   "new": "phase1_recommendation/reports/LIKED_SONGS_ANALYSIS_REPORT_2026-10-30.md",
+   "reason": "phase-1 corpus results; written by scripts/analysis/generate_corpus_report.py"
+  },
+  {
+   "old": "ROADMAP.md",
+   "new": "phase1_recommendation/ROADMAP.md",
+   "reason": "phase-1 product roadmap (2026-10-07), incl. rights-cleanup plan"
+  },
+  {
+   "old": "scripts/amt/",
+   "new": "phase2_onion/scripts/amt/",
+   "reason": "YourMT3 AMT experiment (2026-11-05, legacy-pipelines tag)"
+  },
+  {
+   "old": "scripts/midi_pipeline/",
+   "new": "phase2_onion/scripts/midi_pipeline/",
+   "reason": "MIDI-first migration experiment (2026-11-05)"
+  },
+  {
+   "old": "scripts/rhythm_layers/",
+   "new": "phase2_onion/scripts/rhythm_layers/",
+   "reason": "rhythm-harmony layer preview (2026-11-04/05)"
+  },
+  {
+   "old": "scripts/instrumentals/",
+   "new": "phase2_onion/scripts/instrumentals/",
+   "reason": "instrumental layer explorer pipeline (acf076c, 2026-11-03)"
+  },
+  {
+   "old": "instrumental-audio-host/",
+   "new": "phase2_onion/instrumental_audio_host/",
+   "reason": "Cloudflare Worker hosting instrumental previews (2026-11-03/04); renamed to an identifier"
+  },
+  {
+   "old": "annotations/",
+   "new": "phase2_onion/annotations/",
+   "reason": "hand listening notes moved out of rhythm_layers (2026-11-04)"
+  },
+  {
+   "old": "pilot/",
+   "new": "phase2_onion/pilot/",
+   "reason": "25-song onion pilot state and reworks (2026-11-07; v1-snapshot inputs)"
+  },
+  {
+   "old": "ONION_PILOT_REPORT.md",
+   "new": "phase2_onion/ONION_PILOT_REPORT.md",
+   "reason": "onion pilot results; written by tools/write_onion_pilot_report_final.py"
+  },
+  {
+   "old": "docs/ATTITUDE_RESULTS.md",
+   "new": "phase2_onion/reference_songs/ATTITUDE_RESULTS.md",
+   "reason": "ATTITUDE reference-song run (2026-11-07; v1-snapshot input)"
+  },
+  {
+   "old": "docs/MEANINGFUL_LOVE_RESULTS.md",
+   "new": "phase2_onion/reference_songs/MEANINGFUL_LOVE_RESULTS.md",
+   "reason": "Silo reference-song run (2026-11-07; v1-snapshot input)"
+  },
+  {
+   "old": "docs/ATTITUDE_DIAGNOSTICS.png",
+   "new": "phase2_onion/reference_songs/ATTITUDE_DIAGNOSTICS.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/ATTITUDE_PARAGRAPHS.png",
+   "new": "phase2_onion/reference_songs/ATTITUDE_PARAGRAPHS.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/attitude_pipeline_results.png",
+   "new": "phase2_onion/reference_songs/attitude_pipeline_results.png",
+   "reason": "figure for ATTITUDE_RESULTS"
+  },
+  {
+   "old": "docs/PIPELINE_HISTORY.md",
+   "new": "phase2_onion/legacy_audit/PIPELINE_HISTORY.md",
+   "reason": "audit of v0-v2 pipelines before the new pipeline (eb8d891, 2026-11-05)"
+  },
+  {
+   "old": "docs/LEGACY_INVENTORY.json",
+   "new": "phase2_onion/legacy_audit/LEGACY_INVENTORY.json",
+   "reason": "file/hash inventory behind PIPELINE_HISTORY.md"
+  },
+  {
+   "old": "docs/LEGACY_REMOVALS.json",
+   "new": "phase2_onion/legacy_audit/LEGACY_REMOVALS.json",
+   "reason": "removal list from the same audit"
+  },
+  {
+   "old": "docs/history/",
+   "new": "phase2_onion/history/",
+   "reason": "AMT / MIDI-first experiment write-ups (2026-11-05)"
+  },
+  {
+   "old": "tools/refresh_attitude_lyrics.py",
+   "new": "phase2_onion/tools/refresh_attitude_lyrics.py",
+   "reason": "reference-song tool (2026-11-06)"
+  },
+  {
+   "old": "tools/refresh_attitude_results.py",
+   "new": "phase2_onion/tools/refresh_attitude_results.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/meaningful_love_sources.py",
+   "new": "phase2_onion/tools/meaningful_love_sources.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/write_meaningful_love_report.py",
+   "new": "phase2_onion/tools/write_meaningful_love_report.py",
+   "reason": "reference-song tool (2026-11-07)"
+  },
+  {
+   "old": "tools/preflight_check.py",
+   "new": "phase2_onion/tools/preflight_check.py",
+   "reason": "onion pilot preflight (2026-11-07)"
+  },
+  {
+   "old": "tools/followup_regression.py",
+   "new": "phase2_onion/tools/followup_regression.py",
+   "reason": "onion follow-up regression (2026-11-07)"
+  },
+  {
+   "old": "tools/onion_gate.py",
+   "new": "phase2_onion/tools/onion_gate.py",
+   "reason": "onion gate 1 (2026-11-07)"
+  },
+  {
+   "old": "tools/write_onion_gate_report.py",
+   "new": "phase2_onion/tools/write_onion_gate_report.py",
+   "reason": "onion gate report (2026-11-07)"
+  },
+  {
+   "old": "tools/select_onion_pilot.py",
+   "new": "phase2_onion/tools/select_onion_pilot.py",
+   "reason": "onion pilot selection (2026-11-07)"
+  },
+  {
+   "old": "tools/run_onion_pilot.py",
+   "new": "phase2_onion/tools/run_onion_pilot.py",
+   "reason": "onion pilot runner (2026-11-07)"
+  },
+  {
+   "old": "tools/export_onion.py",
+   "new": "phase2_onion/tools/export_onion.py",
+   "reason": "onion site export (2026-11-07)"
+  },
+  {
+   "old": "tools/rework_pilot_lyrics.py",
+   "new": "phase2_onion/tools/rework_pilot_lyrics.py",
+   "reason": "pilot lyric rework (2026-11-07)"
+  },
+  {
+   "old": "tools/rework_pilot_ring2.py",
+   "new": "phase2_onion/tools/rework_pilot_ring2.py",
+   "reason": "pilot ring-2 rework (2026-11-07)"
+  },
+  {
+   "old": "tools/write_onion_pilot_report_final.py",
+   "new": "phase2_onion/tools/write_onion_pilot_report_final.py",
+   "reason": "onion pilot report writer (2026-11-07)"
+  },
+  {
+   "old": "pipeline/",
+   "new": "phase3_pipeline/pipeline/",
+   "reason": "beat-grid rhythm + lyric-section pipeline package (2026-11-05..10; tracked 75a8327)"
+  },
+  {
+   "old": "tests/",
+   "new": "phase3_pipeline/tests/",
+   "reason": "pipeline/onion/MVP/library backend tests (144)"
+  },
+  {
+   "old": "tools/mvp_inspect.py",
+   "new": "phase3_pipeline/tools/mvp_inspect.py",
+   "reason": "MVP environment probe (2026-11-07)"
+  },
+  {
+   "old": "tools/whisperx_probe.py",
+   "new": "phase3_pipeline/tools/whisperx_probe.py",
+   "reason": "WhisperX fallback probe (2026-11-07)"
+  },
+  {
+   "old": "tools/final_backend_checks.py",
+   "new": "phase3_pipeline/tools/final_backend_checks.py",
+   "reason": "MVP backend checks (2026-11-07)"
+  },
+  {
+   "old": "frontend/",
+   "new": "phase3_pipeline/frontend/",
+   "reason": "local review app + pages exporter (2026-11-10; emotion lanes added 2026-11-21); scratch/ stays"
+  },
+  {
+   "old": "batch/",
+   "new": "phase3_pipeline/batch/",
+   "reason": "full-library batch state (2026-11-07/08)"
+  },
+  {
+   "old": "BATCH_REPORT.md",
+   "new": "phase3_pipeline/batch/BATCH_REPORT.md",
+   "reason": "batch report; written by pipeline/batch_report.py (v1-snapshot input)"
+  },
+  {
+   "old": "mvp/",
+   "new": "phase3_pipeline/mvp/",
+   "reason": "MVP random-300 run state and report (2026-11-09; v1-snapshot input)"
+  },
+  {
+   "old": "mvp_325/",
+   "new": "phase3_pipeline/mvp_325/",
+   "reason": "MVP-325 (300 random + 25 pilot) - PROTECTED"
+  },
+  {
+   "old": "analysis_v2/",
+   "new": "phase3_pipeline/analysis_v2/",
+   "reason": "registered alignment test (9630443, 2026-11-10) - PROTECTED"
+  },
+  {
+   "old": "songs.yaml",
+   "new": "phase3_pipeline/songs.yaml",
+   "reason": "per-song pipeline inputs read by pipeline/config.py"
+  },
+  {
+   "old": "requirements-whisperx.txt",
+   "new": "phase3_pipeline/requirements-whisperx.txt",
+   "reason": "pins for the separate WhisperX venv, read by pipeline/__main__.py"
+  },
+  {
+   "old": "docs/REPORT_SCHEMA.md",
+   "new": "phase3_pipeline/REPORT_SCHEMA.md",
+   "reason": "joined song report schema (2026-11-05)"
+  },
+  {
+   "old": "emotion/",
+   "new": "phase4_emotion/emotion/",
+   "reason": "emotion round 1 (1a086f4, 2026-11-12) - PROTECTED"
+  },
+  {
+   "old": "emotion_r2/",
+   "new": "phase4_emotion/emotion_r2/",
+   "reason": "emotion round 2 + display (e812719..7484df2, 2026-11-21/22); Task K parts removed 2026-12-08"
+  },
+  {
+   "old": "docs/REPO_STATE.md",
+   "new": "meta/REPO_STATE.md",
+   "reason": "unresolved publication/history decisions; read by emotion_r2 review-bundle builders"
+  }
+ ],
+ "removed": [
+  {
+   "old": "PROJECT_OVERVIEW.md",
+   "how": "git rm",
+   "reason": "superseded: ROADMAP.md says it supersedes it; built-work summary folded into phase1 README"
+  },
+  {
+   "old": "PIPELINE_MAP.md",
+   "how": "git rm",
+   "reason": "stale 2026-09-12 operational snapshot; folded into phase1 README (code mentions are comments only)"
+  },
+  {
+   "old": "RUN_REPORT_2026-09-12.md",
+   "how": "git rm",
+   "reason": "stale run report; numbers folded into phase1 README"
+  },
+  {
+   "old": "REPOSITORY_GUIDE.md",
+   "how": "git rm",
+   "reason": "superseded by README, phase READMEs and paths.toml"
+  },
+  {
+   "old": "REPRODUCIBILITY.md",
+   "how": "git rm",
+   "reason": "folded into README (setup/tests) and phase3/phase4 READMEs (methodology limits)"
+  },
+  {
+   "old": "docs/history/README_legacy.md",
+   "how": "git rm",
+   "reason": "superseded legacy README (already archived copy)"
+  },
+  {
+   "old": "docs/history/REPOSITORY_GUIDE_legacy.md",
+   "how": "git rm",
+   "reason": "superseded legacy guide (already archived copy)"
+  },
+  {
+   "old": "PUBLICATION_REVIEW.md",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "stale local review list of pre-reorg paths for a publication commit that was never made"
+  },
+  {
+   "old": "docs/RETIRED_PAGES.md",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "stale note on pages retired from the pages branch; summarised in phase3 README"
+  },
+  {
+   "old": "docs/app.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "untracked copy of the 2026-11-10 pages homepage; tracked on branch pages (dc638a1) and regenerated by frontend/export_site.mjs"
+  },
+  {
+   "old": "docs/model.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/player.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/styles.css",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/summaries.mjs",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "same duplicate as docs/app.mjs"
+  },
+  {
+   "old": "docs/app-data/",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "generated export data duplicated on branch pages; not read by any code"
+  },
+  {
+   "old": "tools/__pycache__/",
+   "how": "moved to MIDI-recommendation-removed-2026-12-08/",
+   "reason": "bytecode cache of the split tools/ dir (ignored, regenerable)"
+  },
+  {
+   "old": "emotion_r2/replication/",
+   "how": "git rm (26 tracked) + mv of untracked/ignored state to the removed-files folder",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/REPLICATION_NOTES.md",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/REPLICATION_PROGRESS.md",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/replication_development_snapshot.json",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/select_replication.py",
+   "how": "git rm",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "emotion_r2/replication_sample.json",
+   "how": "mv to the removed-files folder (untracked)",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch)"
+  },
+  {
+   "old": "library/",
+   "how": "mv to the removed-files folder (untracked run state); paths.toml key `library` points at root library/ again",
+   "reason": "Task K removed 2026-12-08 at the user's request (to be redone from scratch); per-song outputs stay in outputs/"
+  }
+ ],
+ "unchanged": [
+  {
+   "path": "README.md",
+   "reason": "root README (rewritten in Phase 4)"
+  },
+  {
+   "path": "CLAUDE.md",
+   "reason": "root working rules"
+  },
+  {
+   "path": "Makefile",
+   "reason": "root config"
+  },
+  {
+   "path": "pyproject.toml",
+   "reason": "root config"
+  },
+  {
+   "path": "uv.lock",
+   "reason": "root config"
+  },
+  {
+   "path": ".gitignore",
+   "reason": "root config"
+  },
+  {
+   "path": ".python-version",
+   "reason": "root config"
+  },
+  {
+   "path": ".claude/",
+   "reason": "Claude Code project settings (tool config)"
+  },
+  {
+   "path": ".env",
+   "reason": "local credentials, ignored"
+  },
+  {
+   "path": ".cache",
+   "reason": "local Spotify token cache, ignored"
+  },
+  {
+   "path": ".spotify-cache-liked",
+   "reason": "local Spotify token cache, ignored; importer default --cache-path"
+  },
+  {
+   "path": ".venv/",
+   "reason": "local environment, ignored"
+  },
+  {
+   "path": ".uv-cache-codex/",
+   "reason": "package cache, ignored"
+  },
+  {
+   "path": ".pytest_cache/",
+   "reason": "test cache, ignored"
+  },
+  {
+   "path": ".codex-attachments/",
+   "reason": "prompt attachments, ignored"
+  },
+  {
+   "path": "liked-audio/",
+   "reason": "source MP3s (6.7 GB, ignored); paths.toml liked_audio"
+  },
+  {
+   "path": "audio/",
+   "reason": "original 68-song audio (ignored); paths.toml audio"
+  },
+  {
+   "path": "k-indie/",
+   "reason": "K-indie playlist audio (ignored); paths.toml k_indie"
+  },
+  {
+   "path": "stems/",
+   "reason": "v1 Demucs stems (162 GB, ignored); paths.toml stems"
+  },
+  {
+   "path": "midi/",
+   "reason": "v1 Basic Pitch/ADTLib MIDI (ignored); paths.toml midi"
+  },
+  {
+   "path": "merged/",
+   "reason": "v1 merged MIDI (ignored); paths.toml merged"
+  },
+  {
+   "path": "chords/",
+   "reason": "v1 Chordino output (ignored); paths.toml chords"
+  },
+  {
+   "path": "corrected/",
+   "reason": "v1 corrected MIDI (ignored); paths.toml corrected"
+  },
+  {
+   "path": "output/",
+   "reason": "v1/v1b/v1c generated analysis (8.4 GB, ignored); paths.toml legacy_output"
+  },
+  {
+   "path": "outputs/",
+   "reason": "per-song pipeline outputs (192 GB, ignored; v1-snapshot inputs); paths.toml outputs"
+  },
+  {
+   "path": "run-logs/",
+   "reason": "v1 run logs (ignored); paths.toml run_logs"
+  },
+  {
+   "path": "preview/",
+   "reason": "rhythm-layer preview output (ignored); paths.toml rhythm_preview"
+  },
+  {
+   "path": "instrumentals/",
+   "reason": "instrumental catalog audio/stems (21.6 GB, ignored) + its source_overrides.json; paths.toml instrumentals"
+  },
+  {
+   "path": "data/",
+   "reason": "Genius API/HTML caches and queue (cache); paths.toml genius_cache"
+  },
+  {
+   "path": "docs/audio/",
+   "reason": "tracked published audio: PENDING COPYRIGHT REMEDIATION, left exactly in place"
+  },
+  {
+   "path": "onion-site/",
+   "reason": "separate git worktree of branch onion-home (registered with a Windows path)"
+  },
+  {
+   "path": "frontend/scratch/",
+   "reason": "holds the pages-deploy worktree of branch pages + V0 history-rewrite scratch (ignored)"
+  },
+  {
+   "path": "tools/adtlib-env/",
+   "reason": "Python 3.7 ADTLib drum env: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/python3.7-base/",
+   "reason": "Python 3.7 base for ADTLib: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/vamp-build/",
+   "reason": "Chordino/NNLS Vamp build (README tracked): local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  },
+  {
+   "path": "tools/vamp-plugins/",
+   "reason": "built Vamp plugins: local toolchain build kept at root because venv shebangs/symlinks and CMake caches embed absolute tools/ paths"
+  }
+ ],
+ "second_pass": {
+  "description": "Old -> new repo-relative paths of the 2026-12-09 second pass (7 root directories). \"old\" is the 2026-12-08 name. phase1_recommendation.paths.remap() applies the first pass, then this one; remap_since_first() applies only this one.",
+  "base_commit": "26f8de8",
+  "moves": [
+   {
+    "old": "liked-audio/",
+    "new": "audio/originals/liked/",
+    "reason": "Spotify liked-songs MP3s; paths.toml liked_audio"
+   },
+   {
+    "old": "liked-audio/download_manifest.json",
+    "new": "phase1_recommendation/data/downloads/download_manifest.json",
+    "reason": "download records are not audio; paths.toml download_records"
+   },
+   {
+    "old": "liked-audio/_download_failures.tsv",
+    "new": "phase1_recommendation/data/downloads/_download_failures.tsv",
+    "reason": "download records are not audio"
+   },
+   {
+    "old": "liked-audio/download.log",
+    "new": "phase1_recommendation/data/downloads/download.log",
+    "reason": "download records are not audio"
+   },
+   {
+    "old": "audio/",
+    "new": "audio/originals/corpus-68/",
+    "reason": "original 68-song corpus MP3s; paths.toml corpus_audio (was key audio)"
+   },
+   {
+    "old": "k-indie/",
+    "new": "audio/originals/k-indie/",
+    "reason": "K-indie playlist MP3s (audio, not MIDI); paths.toml k_indie"
+   },
+   {
+    "old": "stems/",
+    "new": "audio/separated/v1-stems/",
+    "reason": "v1 Demucs stems; paths.toml stems"
+   },
+   {
+    "old": "stems/_failures.log",
+    "new": "phase1_recommendation/logs/separate_stems_failures.log",
+    "reason": "log, not audio; paths.toml phase1_logs"
+   },
+   {
+    "old": "instrumentals/audio/",
+    "new": "audio/originals/instrumentals/",
+    "reason": "instrumental-version MP3s; paths.toml instrumental_audio"
+   },
+   {
+    "old": "instrumentals/stems/",
+    "new": "audio/separated/instrumentals/",
+    "reason": "instrumental stems; paths.toml instrumental_stems"
+   },
+   {
+    "old": "instrumentals/.partial/separation/",
+    "new": "audio/separated/instrumentals/.partial/separation/",
+    "reason": "interrupted separation work dir (audio)"
+   },
+   {
+    "old": "instrumentals/",
+    "new": "phase2_onion/data/instrumentals/",
+    "reason": "instrumental catalog (json/sqlite/overrides); paths.toml instrumentals"
+   },
+   {
+    "old": "docs/audio/",
+    "new": "audio/site-previews/",
+    "reason": "75 MP3s untracked (git rm --cached) 2026-12-09; paths.toml site_previews (was published_audio)"
+   },
+   {
+    "old": "run-logs/",
+    "new": "phase1_recommendation/logs/",
+    "reason": "v1 run logs (2026-10-29/30); paths.toml phase1_logs"
+   },
+   {
+    "old": "midi/",
+    "new": "phase1_recommendation/data/midi/",
+    "reason": "v1 Basic Pitch / ADTLib MIDI (phase-1 transcription scripts)"
+   },
+   {
+    "old": "merged/",
+    "new": "phase1_recommendation/data/merged/",
+    "reason": "v1 merged MIDI (phase-1 merge_stems)"
+   },
+   {
+    "old": "chords/",
+    "new": "phase1_recommendation/data/chords/",
+    "reason": "v1 Chordino output (phase-1 extract_chords)"
+   },
+   {
+    "old": "corrected/",
+    "new": "phase1_recommendation/data/corrected/",
+    "reason": "v1 corrected MIDI (phase-1 correct_notes)"
+   },
+   {
+    "old": "output/",
+    "new": "phase1_recommendation/data/output/",
+    "reason": "v1/v1b/v1c analysis written by phase-1 scripts; paths.toml legacy_output"
+   },
+   {
+    "old": "tools/",
+    "new": "phase1_recommendation/tools/",
+    "reason": "local ADTLib / Python 3.7 / Vamp builds, used only by phase-1 transcription and chords"
+   },
+   {
+    "old": "output/amt/",
+    "new": "phase2_onion/data/amt/",
+    "reason": "YourMT3 experiment (phase-2 scripts/amt); paths.toml amt_output"
+   },
+   {
+    "old": "output/midi_pipeline/",
+    "new": "phase2_onion/data/midi_pipeline/",
+    "reason": "MIDI-first experiment (phase-2 scripts/midi_pipeline); paths.toml midi_pipeline_output"
+   },
+   {
+    "old": "output/analysis/rhythm_layers/",
+    "new": "phase2_onion/data/analysis/rhythm_layers/",
+    "reason": "phase-2 scripts/rhythm_layers output; paths.toml phase2_analysis"
+   },
+   {
+    "old": "output/analysis/meaningful_love_other/",
+    "new": "phase2_onion/data/analysis/meaningful_love_other/",
+    "reason": "phase-2 rhythm_layers/diagnose_other output"
+   },
+   {
+    "old": "output/analysis/instrumentals/",
+    "new": "phase2_onion/data/analysis/instrumentals/",
+    "reason": "phase-2 scripts/instrumentals output"
+   },
+   {
+    "old": "output/analysis/RHYTHM_VOCAL_PREVIEW_REPORT.md",
+    "new": "phase2_onion/data/analysis/RHYTHM_VOCAL_PREVIEW_REPORT.md",
+    "reason": "phase-2 rhythm_layers report"
+   },
+   {
+    "old": "output/analysis/rhythm-vocal-preview.png",
+    "new": "phase2_onion/data/analysis/rhythm-vocal-preview.png",
+    "reason": "phase-2 rhythm_layers figure"
+   },
+   {
+    "old": "output/analysis/MEANINGFUL_LOVE_OTHER_DIAGNOSTIC.md",
+    "new": "phase2_onion/data/analysis/MEANINGFUL_LOVE_OTHER_DIAGNOSTIC.md",
+    "reason": "phase-2 diagnose_other report"
+   },
+   {
+    "old": "output/analysis/INSTRUMENTAL_PATTERN_ANALYSIS_REPORT.md",
+    "new": "phase2_onion/data/analysis/INSTRUMENTAL_PATTERN_ANALYSIS_REPORT.md",
+    "reason": "phase-2 instrumentals report"
+   },
+   {
+    "old": "phase1_recommendation/bepop_site/data/instrumentals/",
+    "new": "phase2_onion/data/instrumental_layers/",
+    "reason": "phase-2 instrumental layer analysis kept when the bepop site was deleted; paths.toml instrumental_layers"
+   },
+   {
+    "old": "outputs/",
+    "new": "phase3_pipeline/outputs/",
+    "reason": "per-song pipeline outputs (v1-snapshot inputs); paths.toml outputs"
+   },
+   {
+    "old": "data/",
+    "new": "phase3_pipeline/genius_cache/",
+    "reason": "Genius API/HTML caches + queue (lyric text, ignored); paths.toml genius_cache"
+   },
+   {
+    "old": "library/",
+    "new": "phase3_pipeline/library/",
+    "reason": "library-runner state location (runner is phase3_pipeline/pipeline/library.py); paths.toml library"
+   },
+   {
+    "old": "phase3_pipeline/frontend/",
+    "new": "frontend/",
+    "reason": "source + export of the live Pages site (pages @ 4af4daf); paths.toml frontend"
+   },
+   {
+    "old": "meta/path_map.json",
+    "new": "phase1_recommendation/reorg/path_map.json",
+    "reason": "read by phase1_recommendation/paths.py; paths.toml path_map"
+   },
+   {
+    "old": "meta/hashes/",
+    "new": "phase1_recommendation/reorg/hashes/",
+    "reason": "local protected-output hash manifests (ignored); paths.toml reorg_hashes"
+   },
+   {
+    "old": "meta/REPO_STATE.md",
+    "new": "phase4_emotion/REPO_STATE.md",
+    "reason": "Task G audit cited by round-2 bundles; paths.toml repo_state"
+   },
+   {
+    "old": "phase1_recommendation/README.md",
+    "new": "phase1_recommendation.md",
+    "reason": "phase document at the root"
+   },
+   {
+    "old": "phase2_onion/README.md",
+    "new": "phase2_onion.md",
+    "reason": "phase document at the root"
+   },
+   {
+    "old": "phase3_pipeline/README.md",
+    "new": "phase3_pipeline.md",
+    "reason": "phase document at the root"
+   },
+   {
+    "old": "phase4_emotion/README.md",
+    "new": "phase4_emotion.md",
+    "reason": "phase document at the root"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "audio/originals/",
+    "reason": "new audio layout: guards against re-mapping by the audio/ rule"
+   },
+   {
+    "path": "audio/separated/",
+    "reason": "new audio layout"
+   },
+   {
+    "path": "audio/site-previews/",
+    "reason": "new audio layout"
+   },
+   {
+    "path": "frontend/scratch/",
+    "reason": "pages-deploy worktree and build intermediates stay in place"
+   }
+  ],
+  "removed": [
+   {
+    "old": "phase1_recommendation/bepop_site/",
+    "how": "git rm (15 tracked files)",
+    "reason": "2026-09 bepop similarity site (frontend effort, not the live site); last tracked at 26f8de8"
+   },
+   {
+    "old": "phase1_recommendation/scripts/webexport/",
+    "how": "git rm (11 tracked files)",
+    "reason": "bepop site data exporter; read_midi moved to scripts/analysis/search_classical_apex.py"
+   },
+   {
+    "old": "phase2_onion/scripts/rhythm_layers/build_preview.py",
+    "how": "git rm",
+    "reason": "rhythm-layer preview player/export/diagnostic (frontend experiment); make test-extra 12 -> 11"
+   },
+   {
+    "old": "phase2_onion/scripts/rhythm_layers/diagnose_other.py",
+    "how": "git rm",
+    "reason": "rhythm-layer preview player/export/diagnostic (frontend experiment); make test-extra 12 -> 11"
+   },
+   {
+    "old": "phase2_onion/scripts/rhythm_layers/serve_preview.py",
+    "how": "git rm",
+    "reason": "rhythm-layer preview player/export/diagnostic (frontend experiment); make test-extra 12 -> 11"
+   },
+   {
+    "old": "phase2_onion/scripts/rhythm_layers/test_player.cjs",
+    "how": "git rm",
+    "reason": "rhythm-layer preview player/export/diagnostic (frontend experiment); make test-extra 12 -> 11"
+   },
+   {
+    "old": "phase2_onion/scripts/rhythm_layers/validate_preview.py",
+    "how": "git rm",
+    "reason": "rhythm-layer preview player/export/diagnostic (frontend experiment); make test-extra 12 -> 11"
+   },
+   {
+    "old": "meta/README.md",
+    "how": "git rm",
+    "reason": "folded into phase1_recommendation.md / CLAUDE.md; cite as meta/README.md@26f8de8"
+   },
+   {
+    "old": "meta/REORG_PLAN.md",
+    "how": "git rm",
+    "reason": "folded into phase1_recommendation.md / CLAUDE.md; cite as meta/REORG_PLAN.md@26f8de8"
+   },
+   {
+    "old": "meta/protected_hashes.json",
+    "how": "git rm",
+    "reason": "folded into phase1_recommendation.md / CLAUDE.md; cite as meta/protected_hashes.json@26f8de8"
+   },
+   {
+    "old": "phase3_pipeline/frontend/pages-release",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 3621 files, 155704476 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase3_pipeline/frontend/screenshots",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 15205 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase3_pipeline/frontend/site-export",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1624 files, 138728393 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase3_pipeline/frontend/UPDATE_REPORT.md",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 2705 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/build_contradiction_review.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 8207 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/commit-backend-publish.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 7168 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/commit-music.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1305 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/commit-pages.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 47038 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/commit-publish.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 55297 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/commit.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 689 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/make-test.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 33205 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/node-test.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 3867 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/server-error.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 0 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/server.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 85 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/server.pid",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 7 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/site-export-publish",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2282 files, 252343369 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/site-export-publish2",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2283 files, 252328465 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/site-export-publish3",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2283 files, 252343283 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/site-export-publish4",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2283 files, 252343464 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/site-export-publish5",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2283 files, 252343440 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/snapshot-final.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 405 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/test_readonly.sh",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 767 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0-callback-probe.git",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 20 files, 64898 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0-content-filter.log",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1590 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0-export",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2283 files, 252360013 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0-rewrite.git",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 32 files, 302983 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_content_removed.tsv",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1045 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_contradiction_summary.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 422 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_feature_smoke.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 659 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_feature_smoke.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1714 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_history_after.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 3 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_history_before.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 33271 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_history_content_verify.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 50 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_history_inventory.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1868 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_history_tags_verify.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 50 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_blob_callback.pybody",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 708 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_content_callback.pybody",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 1062 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_file_callback.pybody",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 487 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_mark_callback.pybody",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 814 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_mark_probe.pybody",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 346 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_scan.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 886890 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_scan.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 3213 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_lyric_shingles.txt",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 14930647 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_runtime_projection.json",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 257 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_runtime_projection.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 962 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0_verify_history_content.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 2011 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v0bin",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 4206 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v1_inventory.mjs",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 2152 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v1_push_package.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 6639 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/v1_task_k_prepare.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 848 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/verify_pages_export.mjs",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 2258 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "frontend/scratch/verify_snapshots.mjs",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 2757 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase1_recommendation/bepop_site/data",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1210 files, 35296627 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase1_recommendation/scripts/webexport",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 13 files, 145296 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "phase2_onion/tools/export_onion.py",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 1 files, 5142 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "preview",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 5 files, 4031331 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   },
+   {
+    "old": "onion-site",
+    "how": "mv to MIDI-recommendation-removed-2026-12-08/ (untracked; 2074 files, 268967191 bytes)",
+    "reason": "frontend effort or scratch other than the live site source"
+   }
+  ]
+ }
+}

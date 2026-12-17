@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root: this file runs as a script
+from phase1_recommendation.paths import rel_path
 
 
 def main():
@@ -17,9 +19,9 @@ def main():
     destination = Path(args.destination).resolve()
     if sys.executable != '/home/usr/venvs/midi/bin/python':
         raise RuntimeError('Use /home/usr/venvs/midi/bin/python')
-    if not destination.is_relative_to(root / 'frontend'):
-        raise RuntimeError('Window display exports must stay under frontend/')
-    sys.path.insert(0, str(root / 'emotion/vendor'))
+    if not destination.is_relative_to(root / rel_path('frontend')) and not destination.is_relative_to(root / rel_path('frontend_scratch')):
+        raise RuntimeError('Window display exports must stay under the frontend or its scratch folder')
+    sys.path.insert(0, str(root / rel_path('emotion_vendor')))
     try:
         import pyarrow.parquet as parquet
     except ImportError as error:
@@ -30,11 +32,11 @@ def main():
     wanted += [f'{model}_{dimension}{suffix}' for model in ('M1', 'M2', 'M3')
                for dimension in ('arousal', 'valence') for suffix in ('', '_z')]
     summary = {'availableSongs': 0, 'failedSongs': {}, 'windows': 0}
-    for song in sorted((root / 'emotion_r2/digest/frontend_data').glob('*.json')):
+    for song in sorted((root / rel_path('emotion_r2', 'digest/frontend_data')).glob('*.json')):
         if song.stem in {'corpus', 'schema'}:
             continue
         try:
-            path = root / 'emotion_r2/songs' / song.stem / 'curves.parquet'
+            path = root / rel_path('emotion_r2', 'songs') / song.stem / 'curves.parquet'
             columns = set(parquet.read_schema(path).names)
             records = parquet.read_table(path, columns=[name for name in wanted if name in columns]).to_pylist()
             sections = {}

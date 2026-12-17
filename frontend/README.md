@@ -2,11 +2,11 @@
 
 From the repository root, run `node frontend/server.mjs` using Windows Node.js,
 then open http://127.0.0.1:8771/. The server is read-only and serves exact MP3s
-from `liked-audio/` using their recorded source paths. Nothing is published.
+from `audio/originals/liked/` using their recorded source paths. Nothing is published.
 
 Search combines the original 300-song list with eligible pilot entries from
-`mvp_325/summary.csv`. Per-song files for additions come from
-`mvp_325/songs/<id>/`; original files come from `outputs/<id>/`. Catalog
+`phase3_pipeline/mvp_325/summary.csv`. Per-song files for additions come from
+`phase3_pipeline/mvp_325/songs/<id>/`; original files come from `phase3_pipeline/outputs/<id>/`. Catalog
 membership is checked at startup. Ineligible additions and their reasons are
 shown for matching searches and listed in `UPDATE_REPORT.md`. Sources and lyric
 labels remain as supplied; unverified `Unlabeled N` labels display as `Vocal

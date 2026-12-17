@@ -1,0 +1,33 @@
+{
+ "prereg": "phase5_voice/prereg.md 5e (2)",
+ "lines": 6135,
+ "params": {
+  "max_iter": 300,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 15,
+  "random_state": 20261212
+ },
+ "targets": {
+  "syll_per_beat": {
+   "n": 4325,
+   "artists": 94,
+   "oof_r2": 0.05394825157619387,
+   "mean_baseline_r2": -0.011843670138025342,
+   "target_median": 2.354380630808844
+  },
+  "final_lengthening": {
+   "n": 4039,
+   "artists": 94,
+   "oof_r2": -0.09790292326672723,
+   "mean_baseline_r2": -0.0004490969136023981,
+   "target_median": 1.6602911476411295
+  },
+  "pause_after_b": {
+   "n": 3164,
+   "artists": 92,
+   "oof_r2": -0.022566787214275852,
+   "mean_baseline_r2": -0.002289722798078264,
+   "target_median": 0.0
+  }
+ }
+}
