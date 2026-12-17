@@ -5,7 +5,7 @@ import json, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT))
 from phase1_recommendation.paths import repo_path  # noqa: E402
-MODEL, REV = 'Qwen/Qwen3-4B-Instruct-2507', None
+MODEL, REV = 'Qwen/Qwen3-4B-Instruct-2507', 'cdbee75f17c01a7cc42f958dc650907174af0554'
 PROMPT = '''Someone says this sentence aloud, once, with no earlier context. Exactly one word gets the strongest stress: the word that carries the point the speaker most wants to make.
 
 Words, numbered:

@@ -26,4 +26,6 @@ Ten variants were tried on the same 60 sentences, so differences of 1-3 items ar
 Valence direction stays near chance (23-26 of 47) in every variant.
 
 ## Focus planner, set U (word not given), 54 dev sentences (18 L3 + 36 F2)
-4c LibriTTS model 7/54; last content word 6/54. Local LLM: pending.
+4c LibriTTS model 7/54; last content word 6/54; local LLM Qwen3-4B-Instruct-2507 (revision cdbee75f) 6/54
+(`<voice_data>/f3/focus_llm_dev.json`). Chosen by the 8h rule: 4c. None is clearly better than picking a word at random
+(about 1 in 12). So automatic word choice does not work yet; the reliable use is a focus word given by the caller.
