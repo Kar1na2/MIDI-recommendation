@@ -2,13 +2,15 @@
 
 Folder: [`phase5_voice/`](phase5_voice/). Live status: [`phase5_voice/STATUS.md`](phase5_voice/STATUS.md).
 
-**Status (2026-12-17): MVP in progress (Task V2), phase F3 of L0-F4.** So far:
-- The renderer R-a (Kokoro-82M with in-model pitch, energy and duration control) passed its gate: 18
-  of 20 planned words most prominent (`phase5_voice/f1/gate8b_ra_gate.json`).
-- On 24 test sentences with a given focus word it was right in 12, against 2 for a prompted Qwen3-TTS;
-  Qwen3-TTS moved arousal the right way more often, 48 vs 37 of 56 (`phase5_voice/f2/results.json`).
-- No benefit from song data has been shown. A rate-only song cue adds nothing over prompted Qwen3;
-  song-derived word emphasis is untested. Failed gates are in the running log below.
+**Status (2026-12-17): MVP in progress (Task V2), phase F4 of L0-F4, stopped at a failed gate.** Final test, 60 fresh
+sentences (`phase5_voice/f4/results.json`):
+- When the caller names the word to stress, the product makes it most prominent in 17 of 24, against 1 for a
+  prompted Qwen3-TTS (prereg P2, supported). Measured automatically, not by listeners.
+- When it must choose the word itself it does no better: 6 of 36 against 7 (P1, not supported); the plain voice scores 11.
+- It moves arousal the right way in 43 of 55, less often than prompted Qwen3-TTS (50 of 55). Valence is at chance (27 of 53).
+- Gate 4 (plan-following) failed on one criterion, the confidence interval of pause timing.
+- A rate-only song cue adds nothing over prompted Qwen3 (F2). Song-derived word emphasis is untested: word timing
+  never passed its measurement gate. Failed gates are in the running log below.
 
 **Earlier V0 work, reverted 2026-12-08.** The V0 attempt (design,
 preregistration and a first feature extractor, 2026-12-02 → 12-03, `388e019`, `b4d0a40`) was
@@ -1212,3 +1214,37 @@ Integrity: 773 protected inputs unchanged (`l1/hash_check_5g.json`).
 Files changed: prereg.md (5g), DECISIONS.md (D11-a), l1/{vocal_onsets,onset_words}.py, gate1_lrclib.py (output name as
 an argument; 5d result reproduces byte for byte), hash_inputs.py (parallel), the JSON files above.
 Needs owner: nothing. Next: the product track only.
+
+### F3 Product build - done - 2026-12-17
+Did: emotion transfer from prompted Qwen3-TTS to R-a (`f3/transfer.py`), planner choice, CLI, API, tests; frozen in 40e62c3
+before any F4 render.
+Numbers (`phase5_voice/f3/dev_log.md`; development sentences already scored earlier, best of ten variants, so optimistic):
+arousal 46/56, valence 23/47, given-word focus 13/24, set U focus 2/36, UTMOS 4.308, WER 0.0041. Planner on 54 dev
+sentences: 4c 7, last content word 6, local LLM 6 (all near chance); 4c kept.
+Gate: none registered for F3; the 8h selection rules were met. `test_f3.py` 5/5.
+Files changed: `phase5_voice/f3/`, prereg.md 8h. Not checked: the API has not been run; the style table (used when no
+prompt is given) has no test, and in the one smoke run its arousal change went the wrong way.
+
+### F4 Final test - blocked (Gate 4 FAIL) - 2026-12-17
+Did: rendered 60 fresh sentences (U 36, M 24 = 8 triples) in five systems, scored them once as registered in 8h, built the
+blinded listening page. A separate verifier recomputed every number with its own code: no mismatch.
+Numbers (`phase5_voice/f4/results.json`; A = plain R-a voice, B = prompted Qwen3, C = rules only, D = product):
+- P1 focus, set U: D 6/36 vs B 7/36, Holm p 0.73: NOT supported. A 11/36, C 5/36; chance about 3/36. The planner chose the
+  writer's word in 5/36; D stressed its own planned word in 24/36.
+- P2 focus, set M (word given): D 17/24 vs B 1/24 (+66.7 points), Holm p 0.00003: supported. C 16/24, A 3/24. D leads in all 8 triples (verifier).
+- Arousal direction: D 43/55 vs B 50/55 (-12.7 points [-25.5, 0.0]). C, which has no emotion control, scores 31/55, so chance is not the
+  right floor for D. Valence: D 27/53, B 32/53, C 26/53.
+- UTMOS: D 4.32, A 4.49, B 3.69 (different voices). WER: D 0.7%, A 0.7%, B 1.5%.
+- Guardrails, D vs A: UTMOS -0.17 (limit -0.30), WER +0.0 points (limit +2): pass.
+Gate: Gate 4 FAIL. Duration error 0.081 (<= 0.20 and below null 0.140) and silence error 0.113 (<= 0.20) pass. Aligner bias is
+-1.3 ms with 95% CI [-25.004, 26.58]; the registered limit is inside +/-25 ms, so it fails at both ends. There are 20 pauses, all
+150 ms commas. Sensitivity (verifier, not used for the gate): 17.5% of 200 other bootstrap seeds would pass; with 20,000
+resamples the registered seed still fails. The data are too few to show the bias is within 25 ms; they do not show a clear offset.
+What this does NOT show: that listeners hear the stress (the metric measures the same duration, pitch and energy that D edits);
+that the product picks the right word by itself; that it matches Qwen3 on emotion; anything about songs.
+Other limits: D hit the 3-semitone cap on 18.7% of frames and the speech-rate limits in 17 of 60 sentences (verifier). In the listening
+test, D vs B pairs use different stock voices, so voice preference is mixed in.
+Deviations from 8h: none found.
+Files changed: `phase5_voice/f4/`; audio and listening page only under `audio/voice/f4/` (ignored).
+Needs owner: how to proceed after the Gate 4 failure; 20 listening pairs (about 15 min).
+Next: on the owner's word, model card, local demo page, tag `voice-full-v1`, then the separate F4 audit. Nothing is tagged yet.
