@@ -315,7 +315,8 @@ Undo: "rewind D11" (outputs are new ignored files plus the 5g scripts and result
 
 ### D11-b - 2026-12-17 19:40 KST (sub-decision of D11)
 Decision: Gate 4 of F4 stays FAIL with its exact interval (-25.004 to 26.58 ms against +/-25 ms); no rounding, and no new pause
-test registered after seeing it. Finish the model card and local demo page, tag `voice-full-v1` locally, then audit F4. No push.
+test registered after seeing it. Finish the model card and local demo page, tag `voice-full-v1` locally, then "start the F4 audit as a separate
+verifier pass" (coordinator's words; run as a subagent of the F4 thread, not a separate thread as in Amendment 1). No push.
 Who: the coordinator (a Claude session), under its ACT authority. The owner had been asked and had not answered yet; this is not
 the owner's approval. No gate, threshold or hypothesis changes.
 Why: same handling as Voice Lite (D3 prompt, written by the coordinator and approved by the owner: "Gate 4 stays FAIL. No redefinition").

@@ -871,7 +871,7 @@ D4 named; no exhaustive diff of this file's history against this list has been d
   - EQ gain within +/-12 dB (`f3/transfer.py` `eq`): active in 27 of 60 D sentences (80 of 1,140 bands).
   - Speech-rate multiplier within 0.75-1.35 (`f3/product.py` `render`): active in 17 of 60 (9 at 0.75, 8 at 1.35).
   - F0-range term within +/-0.5: no effect, because its scale is 0.
-  Registered 8d caps, for completeness: duration factor 0.6-1.6 clipped 10 words in 10 sentences; 1 render was peak-limited.
+  Registered caps (8d, 8g), for completeness: duration factor 0.6-1.6 clipped 10 words in 10 sentences; 1 render was peak-limited.
 
 ### 4c. Set-U emphasis model (registered 2026-12-10 ~22:45 KST, before the annotations are modelled)
 - Data: the owner-provided LibriTTS emphasis annotations (above). Target per word = mean of its

@@ -1269,11 +1269,17 @@ Who: a separate subagent that did none of the F4 work, started from the F4 threa
 (coordinator's instruction, D11-b). Range 33d2bbf..voice-full-v1 (d8ddbbd).
 - Passed: all reported numbers; registration before outcomes; tests (225, 11, 8, 5); 19,204 protected files unchanged (aggregate
   1926b4a4...); no audio, weights or lyrics tracked; model card wording.
+- Failed items: 3 and 4 (B1 and undisclosed defaults) and 7 (the recorded Gate 4 failure). Item 6: files pass, push open (B2).
+- Not checked: whether the writer agents were independent, the state of the remote, web licences, and re-running the MOS, WER and
+  emotion models.
 - B1 (blocking): two caps in the frozen code were not in 8h while the report said "none found". Corrected above, in prereg.md
   (Deviations) and in the model card. No number, render or threshold changed.
 - B2 (blocking until answered): `origin/voice/mvp` is at 9e86f9a, pushed 2026-12-17 18:49:44 KST. The owner had said at 18:45 that
-  they would push then. The four latest session transcripts on this PC contain no push command. Owner to confirm.
+  they would push then. This session posted the push command for the owner at 18:49:09, 35 s before the push. No Bash
+  command in the 55 session and subagent transcripts on this PC modified since about 6 Dec runs a push (checked by the auditor).
+  Owner to confirm.
 - Forced alignment of all 60 product clips: word-duration error median 0.081, 90th percentile 0.252; 7 of 20 pauses within
   25 ms of the 150 ms plan (range 40 to 301 ms). This is the Gate 4 failure seen per sentence.
 - Minor corrections made in the F3/F4 reports, the model card and README.md. `l1/hash_check_5g.json` was written by an uncommitted
   one-off command; the audit checked its content. The tag `voice-full-v1` keeps the pre-correction text and is not moved.
+- Re-check by the same auditor (2026-12-17 19:57 KST, commit 1b669cb): corrections PASS; its five wording fixes are applied here. B2 is still open.
