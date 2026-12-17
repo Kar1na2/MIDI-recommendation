@@ -262,3 +262,44 @@ Prompt (coordinator, verbatim):
 > Constraints: no threshold or gate changes beyond (a) and (b); any other post-outcome change is a listed deviation. No push or PR. Nothing from audio, stems, lyrics, weights or speech goes into git. Phase 3/4 outputs are read-only (hash before and after). Stock voices only. Stop and ask before any GPU step over 12 h, any download over 20 GB, or any license or login. Stop conditions: a test still fails after 3 fixes, a protected hash changes, data is missing, or a gate fails.
 >
 > Use subagents for parallel parts and a separate verifier subagent that recomputes key numbers before you report. Update STATUS.md at phase start and end. Final report (also append it to phase5_voice.md and commit): ### F2 - done|partial|blocked - date; Did / Numbers with source paths / Gate: pass|fail with values / Files changed / Needs owner / Next.
+
+## D11 - 2026-12-17 18:50 KST
+Decision (owner, "change D11", 2026-12-12 11:16 KST): neither option (a) nor (b) as first written.
+Explain the F2 "song cues"; product track F3-F4 on R-a with emotion from the Qwen3 style prompt and
+emphasis words from the best non-song planner, own emotion layer stopped; one CPU-only song
+re-test (max 2 days) with a word-level test only if Gate 1 passes; fixed write-up wording.
+Why: F2 was a null (`phase5_voice/f2/results.json`) that tested no song-derived intention cue.
+Ckpt: `ckpt/D11` on voice/mvp = 33d2bbf (created by this thread as its first action). Tracked tree
+clean at dispatch. No D11 work existed before: the previous thread's session died when the PC
+restarted and never received D11 (no commit after 33d2bbf, no ckpt/D11 tag).
+Task K: finished 2026-12-11 01:47 KST (724/728, 4 timeouts; phase5_voice.md "Task K - done"); no
+process or tmux session runs and none is needed. Nothing was restarted. No Task K result read.
+Undo: "rewind D11".
+Owner message (verbatim):
+> change D11: Not (a) or (b) as written.
+>
+> 1. Before anything else, explain in 3 lines what the "song cues" in the
+>    16 vs 6 test were made of, given that no song-derived cue reached F2.
+>
+> 2. Product track (ACT): F3-F4 build on R-a. Emotion comes from the Qwen3
+>    style prompt (it wins 48/56). Stop work on our own emotion layer. Keep
+>    the emphasis renderer (12/24 vs 2/24). Emphasis words for now come from
+>    the best non-song planner.
+>
+> 3. Song test (ACT, CPU only, at most 2 days, runs alongside and never
+>    delays F3-F4): Gate 1 failed on measurement. Check whether the pipeline
+>    has note onsets from the vocal stem. If it does, rebuild word-level
+>    beat positions from those onsets aligned to syllables, and re-run
+>    Gate 1. If Gate 1 passes, register ONE word-level test on the Task K
+>    songs before looking at their data: do beat-deviation emphasis cues
+>    pick the focus word better than the non-song planner, against a
+>    shuffled-cue control? If Gate 1 fails again, or the test fails, the
+>    song null is final and the write-up says it was tested properly.
+>    No further variants.
+>
+> 4. Write-up wording: F2 is "untested", not "songs carry no intention".
+>    The F2 result is "a rate-only cue adds nothing over prompted Qwen3".
+
+Dispatch note from the coordinator (2026-12-17 18:41 KST), summarised: resume in a new session; tag
+and record D11; check Task K; then points 1-4 above, F3-F4 due Wed Dec 23 (Dec 24 buffer); standing
+hard rules, verifier subagent before any phase is marked done.

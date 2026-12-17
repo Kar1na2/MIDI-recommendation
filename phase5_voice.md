@@ -1172,3 +1172,16 @@ plans.json, results.json). Audio only under audio/voice/f2/.
 Needs owner: whether to register a NEW song-derived intention cue (would be a new hypothesis, ASK)
 or accept the null and build the product on R-a + emotion layer.
 Next: F3/F4 per owner decision; HV1/HV2 are withdrawn, so F3's Task K step needs re-scoping.
+
+### D11 point 1: what the F2 "song cues" were - 2026-12-17 KST
+1. Only one number per phrase came from songs: predicted syllables per beat, used as a speech-rate
+   factor (0.85-1.15). It never enters the choice of the stressed word (`f2/plan.py`: set M focus =
+   the given word, set U focus = the LibriTTS-trained 4c model; breaks = LibriTTS model).
+2. "Shuffled" moved the stressed word itself, so 16 vs 6 compares stress on the planned word with
+   stress on a random one: set M 12 vs 0 (the word was GIVEN), set U 4 vs 6 (`f2/results.json`).
+3. So 16 vs 6 shows that the renderer puts stress where it is told. It is not evidence about songs;
+   47 of 60 plans have a single phrase, where the rate factor is one constant for the whole sentence
+   (`f2/plans.json`).
+
+Wording rule from D11 for the write-up: F2 leaves song-derived intention UNTESTED (not "songs carry
+no intention"); the F2 result is "a rate-only cue adds nothing over prompted Qwen3".
