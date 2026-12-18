@@ -13,7 +13,8 @@ Understand a personal library of liked songs from the audio itself:
 
 Task K, which replicates that test on the rest of the library, finished its run on 2026-12-11 (724 of
 728 songs); its report is on the local branch `taskk/resume`, not here. The current phase builds a
-text-to-speech prototype that controls emotion and word emphasis (phase 5, in progress).
+text-to-speech prototype that stresses a chosen word and shifts emotion, the latter less reliably than
+prompted Qwen3-TTS (phase 5, in progress).
 
 ## Timeline
 From git. Details and evidence are in `meta/REORG_PLAN.md@26f8de8` §3.
@@ -42,9 +43,12 @@ Phases 2 and 3 overlap: the onion rings came from the phase-3 pipeline's first m
   MVP, and the registered lyric/rhythm alignment test.
 - **[Phase 4: emotion models on 325 songs](phase4_emotion.md).** Preregistered emotion rounds 1
   and 2 on words, voice and background. The latest completed phase.
-  - Its "Next" section covers Task K, the library replication (incomplete; to be rewritten).
+  - Its "Next" section covers Task K, the library replication. That run has since finished (see above).
 - **[Phase 5: voice](phase5_voice.md).** In progress: a text-to-speech MVP with
-  pre-registered tests. The emphasis renderer passed its gate; no benefit from song data has been shown.
+  pre-registered tests. It stresses a word it is given (17 of 24 test sentences, against 1 for prompted
+  Qwen3-TTS) but can't choose the word itself (6 of 36; the plain voice gets 11). The final test failed its
+  plan-following gate on pause timing. A rate-only song cue adds nothing over prompted Qwen3; song-derived
+  intention is untested. See the [model card](phase5_voice/MODEL_CARD.md).
 
 ## Directories
 | Directory | What |
@@ -73,7 +77,7 @@ flowchart LR
     L --> J
     J --> M[phase3_pipeline/mvp_325 + analysis_v2]
     J --> E[phase4_emotion<br/>words · voice · background]
-    E -.-> K[next: Task K<br/>library replication, to be rewritten]
+    E -.-> K[Task K<br/>library replication, on branch taskk/resume]
     E -.-> VO[phase5_voice<br/>in progress]
     J --> F[frontend/<br/>local app + Pages export]
     E --> F

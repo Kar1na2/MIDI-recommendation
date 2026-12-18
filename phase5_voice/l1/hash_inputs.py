@@ -51,7 +51,10 @@ def main(tag):
         (ROOT / 'phase5_voice' / 'l1' / 'hash_check.json').write_text(json.dumps(res, indent=1) + '\n')
         print(json.dumps(res, indent=1))
         return
-    m = {str(p.relative_to(ROOT)): sha(p) for p in files()}
+    from concurrent.futures import ThreadPoolExecutor
+    fs = files()
+    with ThreadPoolExecutor(8) as ex:
+        m = {str(p.relative_to(ROOT)): h for p, h in zip(fs, ex.map(sha, fs), strict=True)}
     (d / f'hashes_{tag}.json').write_text(json.dumps(m, indent=0, sort_keys=True) + '\n')
     print(tag, len(m), 'files')
 

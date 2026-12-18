@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Voice demo: stress and emotion in synthetic speech</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#d5d8d6,#3a403d);--soft:light-dark(#5a625e,#a5ada9);--mark:light-dark(#0b6b57,#6fd1ba);--bg:light-dark(#fff,#151817);--ink:light-dark(#1a1e1c,#e8ecea)}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px;text-wrap:balance}h2{font-size:20px;margin:40px 0 8px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14px}
+.note{border:1px solid var(--mark);border-radius:6px;padding:12px 16px;margin:20px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{border-color:var(--mark);color:var(--mark);font-weight:600}
+article{border-top:1px solid var(--line);padding:18px 0}.t{font-size:20px;margin:0 0 4px}.t u{text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:600}
+.r{display:grid;grid-template-columns:180px minmax(0,1fr) 190px;gap:12px;align-items:center;margin:8px 0}audio{width:100%;height:36px}.r small{color:var(--soft)}.hit{color:var(--mark)!important;font-weight:600}
+@media(max-width:640px){.r{grid-template-columns:1fr;gap:4px}}
+</style></head><body>
+<h1>Synthetic speech that stresses the word you choose</h1>
+<p>The product reads a sentence in a stock voice, stresses a word you name, and shifts the mood. This page plays all 60 sentences of the final test, not a selection.</p>
+<p class="note"><b>Taking the blinded listening test? Do that first.</b> This page names each system, so hearing it first would give the test away.</p>
+<h2>What the final test found</h2>
+<table><thead><tr><th>Measured automatically</th><th>Product</th><th>Prompted Qwen3-TTS</th><th>Plain voice</th></tr></thead><tbody>
+<tr><td>Stresses the word it is given</td><td>17 of 24</td><td>1 of 24</td><td>3 of 24</td></tr>
+<tr><td>Stresses the intended word when it has to choose</td><td>6 of 36</td><td>7 of 36</td><td>11 of 36</td></tr>
+<tr><td>Moves energy (arousal) the right way</td><td>43 of 55</td><td>50 of 55</td><td>reference</td></tr>
+<tr><td>Moves mood (valence) the right way</td><td>27 of 53</td><td>32 of 53</td><td>reference</td></tr></tbody></table>
+<p><b>Limits.</b> It can't choose the right word by itself. Its emotion is weaker than Qwen3's, and mood is at chance level. One check failed: the pause-timing interval was -25.004 to 26.58 ms, and it had to stay within 25 ms either way. No listener has confirmed these scores yet. Whether word placement in songs carries intention is untested, and nothing here uses song data.</p>
+<p class="soft">Sources: phase5_voice/f4/results.json and phase5_voice/MODEL_CARD.md. The plain voice and the product use one stock voice (Kokoro af_heart) and Qwen3 uses another (ryan).</p>
+<h2>Listen</h2>
+<div class="tabs"><button data-s="M" aria-pressed="true">Word given (24)</button><button data-s="U" aria-pressed="false">Product chooses (36)</button></div>
+<p class="soft" id="about"></p><p class="soft">“On target” and “Strongest word” come from the automatic score, not from listeners.</p><div id="list"></div>
+<script src="data.js"></script><script>
+const L=document.getElementById('list'),N={D:'Product',B:'Prompted Qwen3-TTS',A:'Plain voice'},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
+clean=w=>w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,''),level=(x,a)=>Math.abs(x)<.25?a[1]:x<0?a[0]:a[2];
+function show(s){for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===s);
+document.getElementById('about').textContent=s==='M'?'The same sentence appears with three different stressed words. The underlined word is the one the product was told to stress.':'The underlined word is the one the sentence\'s writer had in mind. The product did not know it.';
+L.replaceChildren(...DEMO.rows.filter(r=>r.set===s).map(r=>{const a=el('article'),t=el('p','t');r.words.forEach((w,i)=>{if(i)t.append(' ');t.append(i===r.target?el('u','',w):w)});a.append(t);
+const p=[`Target: ${level(r.valence,['negative','neutral','positive'])} mood, ${level(r.arousal,['low','normal','high'])} energy`,`speed ${r.rate}×`];if(s==='U')p.push(`product chose “${clean(r.words[r.planned])}”`);for(const[i,m]of r.pauses)p.push(`${m} ms pause after “${clean(r.words[i])}”`);a.append(el('p','soft',p.join(' · ')));
+for(const k of'DBA'){const d=el('div','r'),u=el('audio');u.controls=true;u.preload='none';u.src=r.wav[k];u.setAttribute('aria-label',`${N[k]}: ${r.words.join(' ')}`);const ok=r.top[k]===r.target;d.append(el('span','',N[k]),u,el('small',ok?'hit':'',`${ok?'On target':'Strongest word'}: “${clean(r.words[r.top[k]])}”`));a.append(d)}return a}))}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));show('M');
+addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true);
+</script></body></html>
